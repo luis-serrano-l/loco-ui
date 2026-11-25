@@ -75,7 +75,7 @@ jobs:
     - name: Tests (cli feature)
       run: cargo test -p loco-ui --features cli --bin cargo-lui --test install
 
-  # Blitz layout assertions and the screenshots in tests/shots/.
+  # Blitz layout assertions and the screenshots in target/shots/.
   shots:
     runs-on: ubuntu-latest
     steps:

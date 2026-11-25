@@ -13,8 +13,8 @@ CI also runs clippy at every feature level, rustdoc, the docs.rs build, the 1.88
 `cargo package`, `cargo deny`, the installer test and headless Firefox. You do not need to
 run those locally.
 
-Never format Rust by hand: run `cargo fmt --all`. If a change moves a screenshot under
-`tests/shots/`, commit the PNG only when the change is intended.
+Never format Rust by hand: run `cargo fmt --all`. Blitz screenshots land in the untracked
+`target/shots/`; only the gallery copies in `docs/examples/` are committed, and only on purpose.
 
 ## The rule that matters most
 

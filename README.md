@@ -186,7 +186,7 @@ headings, which the command palette in the header searches from every page.
 
 `loco-ui-test` renders every route through [Blitz](https://github.com/DioxusLabs/blitz)
 (Stylo + Taffy + vello_cpu, no script engine) and writes a PNG per route and capability level
-to `tests/shots/`, which is also the proof that every route works with no script. What Blitz
+to `target/shots/` (not tracked), which is also the proof that every route works with no script. What Blitz
 cannot render is listed with issue links in `FINDINGS.md`. `scripts/browser-check.mjs` drives
 headless Firefox through geckodriver to check the enhancement script (in-place counter, tabs,
 search as you type, in-place table sort, wizard steps, live range output, theme).
@@ -634,7 +634,7 @@ examples/admin/             admin panel on plain Axum + SQLite (users, roles, au
 loco-ui-test/src/lib.rs   Page: render a route through Blitz, assert layout, screenshot
 loco-ui-test/tests/       every route rendered and captured; layout assertions
 loco-ui-test/examples/probe.rs   render any HTML file through Blitz, print boxes
-tests/shots/                PNG per route and capability level, from Blitz
+docs/examples/              the /examples gallery's Blitz shots of the two example apps
 scripts/verify.sh           the local verification pass (CI runs the slow checks)
 scripts/check-script.sh     the <script> grep, shared by verify.sh, CI and the commit hook
 loco-ui/src/_template.rs.txt  a component skeleton with a TODO per convention (not packaged)

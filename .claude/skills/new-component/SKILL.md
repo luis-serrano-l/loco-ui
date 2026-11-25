@@ -62,7 +62,7 @@ call, one call with setters, and the same call in `lui!` with `assert_eq!` on th
 | `demo/src/lib.rs` `PATHS` | `"/<kebab>"` at the end (bump the array length) | nothing fails, but `pages_ship_only_the_enhancement_script`, `every_route_is_served_under_a_strict_csp`, the Blitz shot test, the browser check and the Pages snapshot never see the page |
 | `demo/src/site.rs` `COMPONENTS` | `("/<kebab>", "Title", "Group", "platform features", "what it is for")` at the end (bump the array length) | `site::title` and the index; `every_group_on_the_index_has_a_live_component` (Blitz) |
 | `demo/src/playground.rs` `ENTRIES` | an `Entry` with the switches the props table can tick | `the_playground_renders_what_was_chosen` checks the ones listed; none forces an entry |
-| `loco-ui-test/tests/demo.rs` | a `#[tokio::test]` with `Page::render` and `exists` / `is_visible` / `bbox` assertions for the parts that must lay out; Blitz gaps go in `FINDINGS.md` with an issue link | `every_route_renders_and_is_captured` writes `tests/shots/<kebab>-{modern,fallback}.png` |
+| `loco-ui-test/tests/demo.rs` | a `#[tokio::test]` with `Page::render` and `exists` / `is_visible` / `bbox` assertions for the parts that must lay out; Blitz gaps go in `FINDINGS.md` with an issue link | `every_route_renders_and_is_captured` writes `target/shots/<kebab>-{modern,fallback}.png` (untracked) |
 | `scripts/look.sh` `pages` | `<kebab>\|/<kebab>?state\|<reference page URL>` at the end | none: do it by hand |
 | `FINDINGS.md` | each platform or Blitz gap, with an issue link | none |
 | `CHANGELOG.md` | an Unreleased bullet under the milestone heading | none |
@@ -71,8 +71,8 @@ call, one call with setters, and the same call in `lui!` with `assert_eq!` on th
 
 1. `cargo fmt --all`, then `scripts/verify.sh` passes (fmt check, clippy, tests, the
    `<script>` grep).
-2. `cargo test -p loco-ui-test` ran once and only your page's PNGs under `tests/shots/`
-   changed (`git checkout -- tests/shots` for the rest).
+2. `cargo test -p loco-ui-test` passed; look at your page's PNGs in `target/shots/`, then
+   `rm -rf target/shots`.
 3. The `look-check` skill on your page: light and dark at 1280, 768 and 420 beside the
    reference, with each difference fixed or written down in the "Done:" note. Then
    `rm -rf target/look`.

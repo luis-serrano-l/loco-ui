@@ -41,7 +41,7 @@ is a test: you are the comparison.
 
 - The first visit in each profile teaches the server the browser's capabilities; look.sh
   makes it before shooting, so the shots are the modern variant. For the fallback variant,
-  read the Blitz shots in `tests/shots/<page>-fallback.png` instead.
+  read the Blitz shots in `target/shots/<page>-fallback.png` (after `cargo test -p loco-ui-test`) instead, then delete them.
 - Firefox here is a snap: output paths must be absolute and inside the project, which
   look.sh already does. Do not move the output to `/tmp`.
 - Reduced motion is on in both profiles, so a dialog or drawer is never caught mid-animation.

@@ -26,7 +26,7 @@ node scripts/browser-check.mjs     # headless Firefox via geckodriver: the scrip
 cargo test -p loco-ui --doc      # component doc examples
 cargo insta review                 # accept or reject changed HTML snapshots (loco-ui/tests/snapshots/, one per builder; needs cargo-insta)
 cargo clippy --workspace --all-targets  # must be clean before a roadmap milestone counts as done
-cargo test -p loco-ui-test       # Blitz layout assertions + screenshots into tests/shots/
+cargo test -p loco-ui-test       # Blitz layout assertions + screenshots into target/shots/ (untracked)
 cargo bench -p loco-ui           # criterion: stylesheet, layout, table with 1 000 rows, paged table, UiState
 scripts/bench-gate.sh [percent]    # after `cargo bench -p loco-ui --bench render -- --baseline base`: fails when a median got that much slower (25); CI reports it on PRs
 scripts/bench.sh                   # latency baseline: curl p50/p95 TTFB and Firefox navigation timing on 3001
@@ -61,9 +61,11 @@ fails on `cargo fmt --all --check`). Do not spend edits or tokens on line breaks
 indentation that rustfmt decides.
 
 Delete screenshots once you have looked at them: `target/look/`, `target/shots/`,
-`target/readme-shot/` and any shots in the scratchpad (`rm -rf` them after the check). The
-PNGs under `tests/shots/` and `docs/` are tracked: never delete those, and commit a changed one
-only when the change is intended (otherwise `git checkout -- tests/shots`).
+`target/readme-shot/` and any shots in the scratchpad (`rm -rf` them after the check). Tests
+write screenshots only under `target/`; never point one at a tracked path. The PNGs under
+`docs/` are tracked (`docs/examples/` holds the 17 shots the demo's `/examples` gallery embeds
+with `include_bytes!`): never delete those, and refresh one only on purpose
+(`cp target/shots/<name>.png docs/examples/`).
 
 ## Workspace layout
 
@@ -109,7 +111,7 @@ only when the change is intended (otherwise `git checkout -- tests/shots`).
 - `examples/admin/` – an admin panel on plain Axum and SQLite (`sqlx`, Argon2id sessions): users,
   roles, an audit log, on the list, record, settings and auth blocks. `cargo run -p admin`
   (port 3002, seeded on first start); its `tests/pages.rs` runs over `sqlite::memory:` and
-  takes the `tests/shots/admin-*.png` the demo's `/examples` gallery embeds.
+  writes `target/shots/admin-*.png`; the gallery embeds copies from `docs/examples/`.
 - `loco-ui-test/` – Blitz-based test harness: `Page::render(router, path, cookie)` then
   `exists / is_visible / bbox / text / display / screenshot`. Blitz gaps go in `FINDINGS.md`
   with an issue link, never as skipped assertions without a comment.
@@ -180,7 +182,7 @@ only when the change is intended (otherwise `git checkout -- tests/shots`).
    themselves. Each component copies the look of one named free library (Radix Themes by
    default, else Origin UI, shadcn/ui, Tremor or Dice UI) rebuilt with `--lui-*` tokens,
    never pasted; `no_colour_literal_outside_tokens` fails on a literal colour. Blitz does
-   not support `@container`, so `tests/shots/` show the narrow base.
+   not support `@container`, so the Blitz shots show the narrow base.
 
 ## Roadmap
 

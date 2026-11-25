@@ -1,9 +1,10 @@
 //! The examples gallery at `/examples`: pages of `examples/loco-app`, the Loco notes app built
 //! on loco-ui, and of `examples/admin`, the admin panel on plain Axum and SQLite, each as the
 //! screenshot its own test takes (each app's `tests/pages.rs` lays every page out with Blitz
-//! into `tests/shots/loco-*.png` and `admin-*.png`) beside a link to the file
-//! that renders it. The shots are served from the binary at `/examples/<name>.png`, so the
-//! gallery always shows what the last test run drew. Blitz has no container queries, so they
+//! into the untracked `target/shots/loco-*.png` and `admin-*.png`) beside a link to the file
+//! that renders it. The gallery's shots are copies kept in `docs/examples/`, refreshed on
+//! purpose (`cp target/shots/<name>.png docs/examples/`), and served from the binary at
+//! `/examples/<name>.png`. Blitz has no container queries, so they
 //! show each page's narrow layout at 1000px.
 
 use crate::site::page;
@@ -17,8 +18,8 @@ const REPO: &str = "https://github.com/luis-serrano-l/loco-ui/blob/main/examples
 pub(crate) struct Example {
     /// The app's directory under `examples/`.
     pub app: &'static str,
-    /// The shot's name, served at `/examples/<name>.png`: `tests/shots/loco-<name>.png`, or
-    /// `tests/shots/<name>.png` for the admin panel, whose names start with `admin-`.
+    /// The shot's name, served at `/examples/<name>.png`: `docs/examples/loco-<name>.png`, or
+    /// `docs/examples/<name>.png` for the admin panel, whose names start with `admin-`.
     pub name: &'static str,
     /// What the page is.
     pub title: &'static str,
@@ -38,7 +39,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Landing page",
         note: "The signed-out front page: what the app is, and the way in.",
         source: "src/views/home.rs",
-        png: include_bytes!("../../tests/shots/loco-landing.png"),
+        png: include_bytes!("../../docs/examples/loco-landing.png"),
     },
     Example {
         app: "loco-app",
@@ -46,7 +47,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Sign in",
         note: "The auth block, as cargo lui auth writes it: a centred card with the form.",
         source: "src/views/account.rs",
-        png: include_bytes!("../../tests/shots/loco-signin.png"),
+        png: include_bytes!("../../docs/examples/loco-signin.png"),
     },
     Example {
         app: "loco-app",
@@ -54,7 +55,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Overview",
         note: "The dashboard block: counts, notes per week, the latest notes and the open tasks.",
         source: "src/views/home.rs",
-        png: include_bytes!("../../tests/shots/loco-index.png"),
+        png: include_bytes!("../../docs/examples/loco-index.png"),
     },
     Example {
         app: "loco-app",
@@ -62,7 +63,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Notes",
         note: "The app shell's sidebar and top bar, a tag filter, and the notes as cards.",
         source: "src/views/notes.rs",
-        png: include_bytes!("../../tests/shots/loco-notes.png"),
+        png: include_bytes!("../../docs/examples/loco-notes.png"),
     },
     Example {
         app: "loco-app",
@@ -70,7 +71,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Notes as a table",
         note: "The same list as a table: title, notebook, tags, when it changed, a menu per row.",
         source: "src/views/notes.rs",
-        png: include_bytes!("../../tests/shots/loco-notes-table.png"),
+        png: include_bytes!("../../docs/examples/loco-notes-table.png"),
     },
     Example {
         app: "loco-app",
@@ -78,7 +79,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "A note",
         note: "The text in a reading column, its details in a card, and delete behind a confirm dialog.",
         source: "src/views/notes.rs",
-        png: include_bytes!("../../tests/shots/loco-notes-show.png"),
+        png: include_bytes!("../../docs/examples/loco-notes-show.png"),
     },
     Example {
         app: "loco-app",
@@ -86,7 +87,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Editing a note",
         note: "The note form, refilled: a notebook select and a pinned switch.",
         source: "src/views/notes.rs",
-        png: include_bytes!("../../tests/shots/loco-notes-edit.png"),
+        png: include_bytes!("../../docs/examples/loco-notes-edit.png"),
     },
     Example {
         app: "loco-app",
@@ -94,7 +95,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "A notebook",
         note: "The record block from the scaffold templates: the fields in a card, then its notes.",
         source: "src/views/notebooks.rs",
-        png: include_bytes!("../../tests/shots/loco-notebooks-show.png"),
+        png: include_bytes!("../../docs/examples/loco-notebooks-show.png"),
     },
     Example {
         app: "loco-app",
@@ -102,7 +103,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Task board",
         note: "Tabs of a Kanban board, whose cards move by form posts, and a table.",
         source: "src/views/tasks.rs",
-        png: include_bytes!("../../tests/shots/loco-tasks.png"),
+        png: include_bytes!("../../docs/examples/loco-tasks.png"),
     },
     Example {
         app: "loco-app",
@@ -110,7 +111,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Expired link",
         note: "The auth block for a spent link, pointing to the page that sends a new one.",
         source: "src/views/account.rs",
-        png: include_bytes!("../../tests/shots/loco-link-expired.png"),
+        png: include_bytes!("../../docs/examples/loco-link-expired.png"),
     },
     Example {
         app: "admin",
@@ -118,7 +119,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Sign in",
         note: "The auth block around a two-field form; the session is a row in SQLite.",
         source: "src/auth.rs",
-        png: include_bytes!("../../tests/shots/admin-signin.png"),
+        png: include_bytes!("../../docs/examples/admin-signin.png"),
     },
     Example {
         app: "admin",
@@ -126,7 +127,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Users",
         note: "The list block: a search, status filters with counts, and the table.",
         source: "src/users.rs",
-        png: include_bytes!("../../tests/shots/admin-users.png"),
+        png: include_bytes!("../../docs/examples/admin-users.png"),
     },
     Example {
         app: "admin",
@@ -134,7 +135,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "A user",
         note: "The record block: the fields in a card, Edit, and Delete behind a confirm dialog.",
         source: "src/users.rs",
-        png: include_bytes!("../../tests/shots/admin-user.png"),
+        png: include_bytes!("../../docs/examples/admin-user.png"),
     },
     Example {
         app: "admin",
@@ -142,7 +143,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Editing a user",
         note: "The form, refilled: a role select and a switch for whether they can sign in.",
         source: "src/users.rs",
-        png: include_bytes!("../../tests/shots/admin-user-edit.png"),
+        png: include_bytes!("../../docs/examples/admin-user-edit.png"),
     },
     Example {
         app: "admin",
@@ -150,7 +151,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Roles",
         note: "A table with a dialog to add a role; one in use cannot be deleted.",
         source: "src/roles.rs",
-        png: include_bytes!("../../tests/shots/admin-roles.png"),
+        png: include_bytes!("../../docs/examples/admin-roles.png"),
     },
     Example {
         app: "admin",
@@ -158,7 +159,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Audit log",
         note: "The list block again, read-only: who did what, with a search and a filter by action.",
         source: "src/audit.rs",
-        png: include_bytes!("../../tests/shots/admin-audit.png"),
+        png: include_bytes!("../../docs/examples/admin-audit.png"),
     },
     Example {
         app: "admin",
@@ -166,7 +167,7 @@ pub(crate) const EXAMPLES: &[Example] = &[
         title: "Settings",
         note: "The settings block: a section for the name and one for the password.",
         source: "src/settings.rs",
-        png: include_bytes!("../../tests/shots/admin-settings.png"),
+        png: include_bytes!("../../docs/examples/admin-settings.png"),
     },
 ];
 

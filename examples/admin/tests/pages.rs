@@ -2,7 +2,7 @@
 //! binary serves, over an in-memory database with the seed: signing in and out, the users
 //! list and its filters, creating, editing and deleting a user, roles, the audit log and
 //! settings. Each GET page ships only the enhancement script, and Blitz (no script engine)
-//! renders it into `tests/shots/admin-*.png`.
+//! renders it into `target/shots/admin-*.png`.
 
 use axum::{
     Router,
@@ -12,7 +12,7 @@ use axum::{
 use loco_ui_test::Page;
 use tower::ServiceExt;
 
-const SHOTS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/shots");
+const SHOTS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../target/shots");
 
 async fn send(
     router: &Router,

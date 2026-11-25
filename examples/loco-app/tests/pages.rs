@@ -3,7 +3,7 @@
 //! tag filter, pin, archive) and the task board, through the router Loco boots (its
 //! middleware, `auth::JWT`, the loco-ui initializer, the app's look). Each GET page ships
 //! only the enhancement script, and Blitz (no script engine) renders it into
-//! `tests/shots/loco-*.png`.
+//! `target/shots/loco-*.png`.
 
 use axum::{
     Router,
@@ -23,7 +23,7 @@ use sea_orm::{ColumnTrait, EntityTrait, QueryFilter, sea_query::Expr};
 use serial_test::serial;
 use tower::ServiceExt;
 
-const SHOTS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/shots");
+const SHOTS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../target/shots");
 
 async fn send(
     router: &Router,
@@ -73,7 +73,7 @@ async fn ada(db: &sea_orm::DatabaseConnection) -> users::Model {
 }
 
 /// GET `path` signed in with `auth`: it answers 200 in the app's look with only the
-/// enhancement script (`tag`), and Blitz lays it out into `tests/shots/loco-<name>.png`.
+/// enhancement script (`tag`), and Blitz lays it out into `target/shots/loco-<name>.png`.
 async fn shoot(router: &Router, auth: &str, tag: &str, path: &str, name: &str) {
     let res = send(router, "GET", path, auth, "").await;
     assert_eq!(res.status(), StatusCode::OK, "{path}");
@@ -591,7 +591,7 @@ async fn rows_belong_to_their_owner() {
 }
 
 /// Every GET page ships only the enhancement script, in the app's look, and Blitz lays it
-/// out into `tests/shots/loco-*.png`.
+/// out into `target/shots/loco-*.png`.
 #[tokio::test]
 #[serial]
 async fn every_page_ships_one_script_and_renders_in_blitz() {

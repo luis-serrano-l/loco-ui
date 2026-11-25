@@ -1,4 +1,4 @@
-//! Every demo route through Blitz: layout assertions plus a PNG under `tests/shots/`.
+//! Every demo route through Blitz: layout assertions plus a PNG under `target/shots/` (not tracked).
 
 use loco_ui_test::Page;
 
@@ -6,7 +6,7 @@ const MODERN: &str = "lui-cap-probed=1; lui-cap-invokers=1; lui-cap-anchor=1; lu
 const OLD: &str = "lui-cap-probed=1";
 
 fn shot(page: &mut Page, name: &str) {
-    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../tests/shots");
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../target/shots");
     page.screenshot(format!("{dir}/{name}.png")).unwrap();
 }
 
