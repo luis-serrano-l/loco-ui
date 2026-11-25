@@ -192,3 +192,13 @@ holds the questions only the owner can answer (the crates.io publish, posting th
 filing the upstream issues): never run `cargo publish`,
 push, or post anywhere without an explicit yes. `CHANGELOG.md` gets an Unreleased entry per
 milestone; `FINDINGS.md` gets every platform or Blitz gap with an issue link.
+
+## Modern Web Guidance (frontend)
+
+Before writing or changing HTML, CSS or client-side JS, use the
+`modern-web-guidance` skill (installed as a user-level plugin): search with
+`npx -y modern-web-guidance@latest search "<2-5 word capability>"`, then
+`retrieve` the matching guide ids and follow them. Prefer native platform
+features (`<dialog>`, popover, anchor positioning, container queries, view
+transitions, `:user-invalid`) over custom JS or new dependencies. Skip it for
+backend, tooling and tests.
