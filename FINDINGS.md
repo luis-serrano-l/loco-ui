@@ -1228,3 +1228,26 @@ gaps found, and what came of them:
   size was dropped when a navigation followed at once; it is sent with `keepalive`
   (Firefox 133) now. In older Firefox the size is still in the URL, only the cookie may
   miss the last change. No issue: it is the browser doing what `fetch` says.
+
+### M55 · The quickstart, run from nothing, 2026-12-29
+
+- **Loco's generator moved to Tera 2 in 1.3, and the scaffold templates stopped parsing.**
+  Tera 2 takes test arguments by name (`is containing(pat="x")`, not `is containing("x")`)
+  and has no `concat`, `trim_end_matches` or `get_env`. Every test here passed because the
+  workspace and the installer fixture locked loco-rs 1.2, while `loco new` gives a stranger
+  the latest. The templates now build no arrays (a flag and the last field name in
+  `set_global`, loops over `fields`) and use `replace`; they need Loco 1.3 or newer. No
+  issue: Loco's changelog lists the move.
+- **A template option cannot come from the environment any more.** `--parent` was read
+  with `get_env`. `cargo lui scaffold` now rewrites the first line of the app's
+  `.loco-templates/scaffold/api/controller.t` for the run and restores it.
+- **A `Cargo.toml` anywhere in a git dependency is read as a manifest.** The Axum starter's
+  template manifest has placeholders, so cargo printed `error: missing key for inline table
+  element` on every command in an app that depends on the repository. `cargo package` also
+  leaves out a directory that holds a `Cargo.toml`: `cargo package --list` had none of
+  `loco-templates/new/axum/`, so `cargo-lui` from crates.io would not have compiled, and the
+  `publish-dry-run` job did not see it because it builds without the `cli` feature. The file
+  is `Cargo.toml.t` now.
+- **A lockfile hides this kind of break.** Nothing in CI builds against the newest Loco.
+  A scheduled job that runs the installer test after `cargo update -p loco-rs` would have
+  caught it; not built yet.

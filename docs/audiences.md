@@ -42,7 +42,7 @@ A page that has to download, parse and run a large bundle before it responds is 
 cheap phone and a 3G link, and the delay is spent before the first tap works.
 
 **The guarantee it relies on:** a page is 12–13.5 KB gzipped with the whole stylesheet inlined,
-and it needs no script to be usable. The optional script is 3.6 KB gzipped, cached forever, and
+and it needs no script to be usable. The optional script is 5.7 KB gzipped, cached forever, and
 loaded with `defer`, so it never blocks the page. Features newer than a browser are detected
 on the server (`Caps`), and that browser is sent the variant it can use, not a polyfill.
 

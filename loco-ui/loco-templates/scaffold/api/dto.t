@@ -22,7 +22,7 @@ pub fn values(m: &Model) -> Vec<(String, String)> {
 {%- for f in fields %}
 {%- if owned and f.field_name == "user_id" %}{% continue %}{% endif %}
 {%- if f.input_kind == "datetime" %}
-{%- if f.rust_type is containing("DateTime") %}{% set shape = "%Y-%m-%dT%H:%M" %}{% else %}{% set shape = "%H:%M" %}{% endif %}
+{%- if f.rust_type is containing(pat="DateTime") %}{% set shape = "%Y-%m-%dT%H:%M" %}{% else %}{% set shape = "%H:%M" %}{% endif %}
 {%- if f.nullable %}
         ("{{ f.field_name }}".into(), m.{{ f.field_name }}.map(|v| v.format("{{ shape }}").to_string()).unwrap_or_default()),
 {%- else %}
@@ -86,7 +86,7 @@ pub fn show(ui: &Ui, m: &Model) -> Markup {
 pub struct Refs {
 {%- for f in fields %}
 {%- if owned and f.field_name == "user_id" %}{% continue %}{% endif %}
-{%- set is_ref = f.input_kind == "number" and f.field_name is ending_with("_id") and f.rust_type is containing("i64") %}
+{%- set is_ref = f.input_kind == "number" and f.field_name is ending_with(pat="_id") and f.rust_type is containing(pat="i64") %}
 {%- if is_ref %}
     pub {{ f.field_name }}: Vec<(String, String)>,
 {%- endif %}
@@ -109,10 +109,10 @@ pub fn form(
         Form(action) values=(values) errors=(errors) submit="Save" {
 {%- for f in fields %}
 {%- if owned and f.field_name == "user_id" %}{% continue %}{% endif %}
-{%- set is_ref = f.input_kind == "number" and f.field_name is ending_with("_id") and f.rust_type is containing("i64") %}
+{%- set is_ref = f.input_kind == "number" and f.field_name is ending_with(pat="_id") and f.rust_type is containing(pat="i64") %}
 {%- if not f.nullable and f.input_kind != "checkbox" %}{% set req = " required" %}{% else %}{% set req = "" %}{% endif %}
 {%- if is_ref %}
-            select "{{ f.field_name }}" "{{ f.label | trim_end_matches(pat=" id") }}"
+            select "{{ f.field_name }}" "{{ (f.label ~ "$") | replace(from=" id$", to="") | replace(from="$", to="") }}"
                 ({% if f.nullable %}std::iter::once(("", "None")).chain({% endif %}refs.{{ f.field_name }}.iter().map(|(id, label)| (id.as_str(), label.as_str())){% if f.nullable %}){% endif %}){{ req }};
 {%- elif f.is_enum %}
 {%- if f.nullable %}
@@ -126,13 +126,13 @@ pub fn form(
             textarea "{{ f.field_name }}" "{{ f.label }}" 4{{ req }};
 {%- elif f.input_kind == "date" %}
             date "{{ f.field_name }}" "{{ f.label }}" "1900-01-01" "2100-12-31"{{ req }};
-{%- elif f.input_kind == "datetime" and f.rust_type is containing("DateTime") %}
+{%- elif f.input_kind == "datetime" and f.rust_type is containing(pat="DateTime") %}
             datetime "{{ f.field_name }}" "{{ f.label }}" "" ""{{ req }};
 {%- elif f.input_kind == "datetime" %}
             time "{{ f.field_name }}" "{{ f.label }}" "" ""{{ req }};
-{%- elif f.input_kind == "text_number" or f.rust_type is containing("f32") or f.rust_type is containing("f64") %}
+{%- elif f.input_kind == "text_number" or f.rust_type is containing(pat="f32") or f.rust_type is containing(pat="f64") %}
             pattern "{{ f.field_name }}" "{{ f.label }}" "-?[0-9]+([.][0-9]+)?" "A number, like 12.50."{{ req }};
-{%- elif f.input_kind == "number" and f.rust_type is containing("i16") %}
+{%- elif f.input_kind == "number" and f.rust_type is containing(pat="i16") %}
             number "{{ f.field_name }}" "{{ f.label }}" (i16::MIN) (i16::MAX){{ req }};
 {%- elif f.input_kind == "number" %}
             number "{{ f.field_name }}" "{{ f.label }}" (i32::MIN) (i32::MAX){{ req }};

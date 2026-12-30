@@ -163,7 +163,7 @@ async fn pages_ship_only_the_enhancement_script() {
                 .await
                 .unwrap();
             let html = String::from_utf8(body.to_vec()).unwrap();
-            // The page without its stylesheet (README: "What a page weighs"): the stylesheet
+            // The page without its stylesheet (docs/latency.md: "What a page weighs"): the stylesheet
             // is inlined once per page, or twice in a streamed page with declarative shadow
             // DOM (styles do not cross into the shadow root), and has its own budget in
             // `stylesheet_stays_under_its_budget`. Until M34 this counted whole pages, so every

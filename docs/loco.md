@@ -1,11 +1,12 @@
 # loco-ui on Loco
 
-**Server-rendered scaffolds for Loco 1.x, zero JavaScript required.** Loco 1.0 removed its
-`--html`/`--htmx` scaffolds in favour of a JSON API and a React SPA, so a Loco app that wants
-server-rendered pages has had no first-party answer. With loco-ui, `cargo lui install` sets the
+**Server-rendered scaffolds for Loco 1.x, zero JavaScript required.** Since Loco 1.0,
+`cargo loco generate scaffold` no longer writes HTML views: it writes a JSON API, and React
+pages when the app has a `frontend/`. Loco still renders Tera views, but you write them
+yourself. With loco-ui, `cargo lui install` sets the
 app up, `cargo loco generate scaffold` writes HTML controllers and Maud views for a model,
 `cargo lui auth` writes the account pages, and every page works with JavaScript off (one
-optional 12 KB script updates them in place).
+optional 18 KB script, 5.7 KB gzipped, updates them in place).
 
 [Loco](https://loco.rs) is a Rails-style framework on Axum, so a Loco controller is an Axum
 handler and takes `ui: Ui` like any other. The `loco` feature adds the one piece of wiring
@@ -78,8 +79,8 @@ helpers private to the crate (the shared search box, `labelled`, the menu placem
 ### Nested scaffolds
 
 `cargo lui scaffold note title:string! notebook:references --parent notebook` runs
-`cargo loco generate scaffold` with `LUI_PARENT=notebook`, which the templates read: the
-controller gets `nested_routes()`, `/notebooks/{id}/notes` (that notebook's notes, searched
+`cargo loco generate scaffold` with the parent written into the app's copy of the controller
+template for that run: the controller gets `nested_routes()`, `/notebooks/{id}/notes` (that notebook's notes, searched
 and sorted like the list) and `/notebooks/{id}/notes/new` (the form with the notebook
 chosen).
 

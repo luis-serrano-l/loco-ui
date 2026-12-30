@@ -367,8 +367,14 @@ fn auth(options: &Options) -> Result<(), String> {
     Ok(())
 }
 
-/// `cargo loco generate scaffold MODEL FIELD..` in the app, with the template options in the
-/// environment the templates read them from (`get_env(name="LUI_PARENT")`).
+/// The controller template's first line: the parent a scaffold nests under, empty for none.
+/// Loco's generator (Tera 2 since Loco 1.3) gives templates no way to read an option, so
+/// `--parent` writes it here for the one run and puts the line back.
+const PARENT_LINE: &str = "{% set parent = \"\" -%}";
+const CONTROLLER_TEMPLATE: &str = ".loco-templates/scaffold/api/controller.t";
+
+/// `cargo loco generate scaffold MODEL FIELD..` in the app; `--parent` is set in the app's
+/// copy of the controller template for the run ([`PARENT_LINE`]).
 fn scaffold(options: &Options) -> Result<(), String> {
     loco_app(&options.app)?;
     if options.names.is_empty() {
@@ -390,15 +396,34 @@ fn scaffold(options: &Options) -> Result<(), String> {
                 "--parent {parent} needs a `{parent}:references` field (the column it nests by)"
             ));
         }
-        command.env("LUI_PARENT", parent);
     }
     if options.files.dry_run {
         println!("would run {command:?}");
         return Ok(());
     }
-    let status = command
-        .status()
-        .map_err(|e| format!("cargo loco generate: {e}"))?;
+    let template = options.app.join(CONTROLLER_TEMPLATE);
+    let mut original = None;
+    if let Some(parent) = &options.parent {
+        let text = std::fs::read_to_string(&template)
+            .map_err(|e| format!("{CONTROLLER_TEMPLATE}: {e} (run `cargo lui install` first)"))?;
+        if !text.starts_with(PARENT_LINE) {
+            return Err(format!(
+                "{CONTROLLER_TEMPLATE} does not start with `{PARENT_LINE}`: run `cargo lui install --force` to refresh the templates"
+            ));
+        }
+        let nested = text.replacen(
+            PARENT_LINE,
+            &format!("{{% set parent = \"{parent}\" -%}}"),
+            1,
+        );
+        std::fs::write(&template, nested).map_err(|e| format!("{CONTROLLER_TEMPLATE}: {e}"))?;
+        original = Some(text);
+    }
+    let status = command.status();
+    if let Some(text) = original {
+        std::fs::write(&template, text).map_err(|e| format!("{CONTROLLER_TEMPLATE}: {e}"))?;
+    }
+    let status = status.map_err(|e| format!("cargo loco generate: {e}"))?;
     if !status.success() {
         return Err(format!("cargo loco generate scaffold failed ({status})"));
     }

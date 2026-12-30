@@ -63,3 +63,23 @@ assert!(!redirect.set_cookies().is_empty(), "the flash travels in a cookie");
 components, the beacon route, a post answered with Post/Redirect/Get and the script served by
 hand. To use the components inside another template engine, call `.render().into_string()` on
 any of them.
+
+## What each feature adds
+
+The crate depends on Maud alone. Axum is an optional feature, and everything it does is a
+thin wrapper over plain functions on strings, so any server can do the same in a few lines:
+
+| You need | Without a framework | With `--features http` | With `--features axum` |
+|---|---|---|---|
+| What the browser supports | `Caps::from_query(query)` then `Caps::from_cookie_header(cookies)` | same | `caps: Caps` extractor |
+| The beacon route `GET /lui/caps?flag=x` | `caps::beacon_cookie(query, secure)` → 204 + `Set-Cookie`, or 404 | same | `caps::router()` |
+| Caps, theme, tab/accordion/dialog state, query | `Ui::from_request(path, query, cookies)` | same | `ui: Ui` extractor |
+| A whole page | `ui.page(title, body).into_string()`, `page.set_cookies()` | same | return the `Page` |
+| Post/Redirect/Get with a flash | `ui.redirect(to).ok(msg)`: `.location()`, `.set_cookies()` | `.into_http()` → `http::Response<B>` | return the `Redirect` |
+| A value kept in a cookie | | | `Saved<T>` extractor, `redirect.save(&value)` |
+| Out-of-order streaming | | `Streamed::into_stream()` → chunks | `impl IntoResponse for Streamed` |
+| The optional script | serve `enhance::JS` at `enhance::SCRIPT_PATH` | same | `enhance::router()` |
+
+`loco-ui/examples/hyper_server.rs` is the whole of it on raw hyper: three components, the
+beacon route, a POST answered with PRG, the script served by hand. `.into_string()` on any
+component gives the HTML to another template engine.

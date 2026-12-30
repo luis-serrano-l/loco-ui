@@ -68,7 +68,7 @@ https://luis-serrano-l.github.io/loco-ui/ (put that link in `docs/launch-post.md
 Posting stays with you and waits for the publish: the draft is `docs/launch-post.md`, and the
 suggested order is crate first, then r/rust and This Week in Rust, with the Pages link filled in.
 
-Done locally: the crates.io keywords are `no-js`, `maud`, `ssr`, `components` and `axum`.
+Done locally: the crates.io keywords are `loco`, `maud`, `ssr`, `components` and `axum`.
 `progressive-enhancement` is longer than crates.io's 20-character limit, so the phrase is in
 the description instead.
 
@@ -93,7 +93,7 @@ Loco's GitHub Discussions ("Show and tell"), not an issue, along these lines:
 > and scaffold templates, so `cargo loco generate scaffold` writes HTML controllers and Maud
 > views (Post/Redirect/Get, validation that re-renders, paging from `PagerMeta`), and
 > `cargo lui auth` writes sign-in, sign-up, reset and magic-link pages. Every page works with
-> JavaScript off (tested in CI with a script-less renderer); an optional 11 KB script updates
+> JavaScript off (tested in CI with a script-less renderer); an optional 18 KB script (5.7 KB gzipped) updates
 > pages in place. Example app: examples/loco-app. Would a link from the generators docs,
 > next to the note on the removed `--html` scaffolds, be welcome?
 

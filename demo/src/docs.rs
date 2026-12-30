@@ -97,6 +97,13 @@ pub(crate) const DOCS: &[Doc] = &[
         source: include_str!("../../docs/caps.md"),
     },
     Doc {
+        href: "/docs/security",
+        file: "docs/security.md",
+        label: "Security",
+        group: "Guides",
+        source: include_str!("../../docs/security.md"),
+    },
+    Doc {
         href: "/docs/loco",
         file: "docs/loco.md",
         label: "Loco guide",

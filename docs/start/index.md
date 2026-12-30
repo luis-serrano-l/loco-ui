@@ -8,7 +8,7 @@ place.
 
 ## What you need
 
-- Rust 1.88 or newer (1.94 for the `loco` feature, which loco-rs 1.2 asks for).
+- Rust 1.88 or newer (1.94 for the `loco` feature, which loco-rs asks for; the scaffold templates need Loco 1.3 or newer).
 - [Maud](https://maud.lambda.xyz), the template macro the components render into. `lui!` and
   `html!` expand to `maud::` paths, so your crate depends on `maud` too.
 - A server. Pick the guide for yours:

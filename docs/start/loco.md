@@ -3,22 +3,43 @@
 On [Loco](https://loco.rs), controllers are Axum handlers, so they take `ui: Ui` and return a
 `Page` or a `Redirect` as on Axum. The installer does the setup in one command.
 
-## With the installer
+## A new app
+
+You need Rust 1.94 or newer (loco-rs asks for it) and Loco's own CLI, which `cargo lui new`
+calls. The scaffold templates need Loco 1.3 or newer, whose generator uses Tera 2.
 
 ```sh
+cargo install loco
 cargo install --git https://github.com/luis-serrano-l/loco-ui loco-ui --bin cargo-lui --features cli
+cargo lui new my_app --loco
 cd my_app
-cargo lui install
+cargo loco generate scaffold article title:string! body:text
+cargo loco start                   # http://localhost:5150
 ```
 
-`cargo lui install` adds the dependency with the `loco` feature, the scaffold templates, a
-layout view, the app's `Look`, the 404 page, the strict CSP layer and the initializer that
-serves the script and the beacon route. Then:
+`cargo lui new --loco` runs `loco new` (SQLite, no assets), then sets the app up and adds
+sign-in pages, an app shell, a settings page with the theme toggle and a demo account seeded
+on the first start (`demo@example.com` / `demo-password`). The scaffold line writes a model,
+a migration, an HTML controller and Maud views, served at `/articles`: a list that pages, searches and sorts in the database, a form that
+shows its mistakes again, and a delete that asks first. Turn JavaScript off in the browser
+and everything still works.
+
+## Next steps
 
 ```sh
-cargo loco generate scaffold note title:string! body:text   # HTML controller and Maud views
-cargo lui auth                                              # sign-in, sign-up, reset password
-cargo lui add badge                                         # copy a component into src/ui/ to edit
+cargo loco generate migration AddPinnedToArticles pinned:bool   # a new column; add its field to src/views/articles.rs
+cargo lui add badge                                          # copy a component into src/ui/ to edit
+```
+
+The app's colours, radius and fonts are in `src/views/look.rs`, one `Look` that every page
+uses ([theming](../theming.md)).
+
+## An existing app
+
+```sh
+cd my_app
+cargo lui install      # the dependency, scaffold templates, layout view, Look, 404 page, CSP, initializer
+cargo lui auth         # sign-in, sign-up, reset password, email verification, magic link
 ```
 
 ## By hand

@@ -3754,6 +3754,43 @@ example. Worked top to bottom, one commit per milestone, nothing pushed.
   in its README: the cookie has no `Secure` (it must work on `http://localhost`), there is
   no rate limit on sign-in, and roles are data, not permissions.
 
+## M55 · First users
+
+Planned on 2026-12-29: the repository had no users (not on crates.io, no stars) and the
+README did not let a Loco user reach a first page. No new component is started until three
+people outside the repository have run the quickstart.
+
+- [x] README for a Loco user: one pitch, a screenshot of the example app, the quickstart,
+  one code example, why, then everything else as links.
+  Done: 660 lines to about 150 plus the generated matrix, folded in a `<details>`. "Run the
+  demo", "How to read this crate" and "Layout" moved to `.github/CONTRIBUTING.md`; page
+  weights and click-to-paint to `docs/latency.md`; CSP, cookies and cross-site posts to the
+  new `docs/security.md` (`/docs/security`); "How the script works" to `docs/state.md`; the
+  per-feature table to `docs/start/any-server.md`. The crates.io and docs.rs badges are out
+  until the publish. The pitch says what Loco 1.0 changed as its docs and changelog put it:
+  `generate scaffold` writes a JSON API (and React pages with a `frontend/`); Loco still
+  renders Tera views.
+- [x] The quickstart run as a stranger: both CLIs installed from scratch, `cargo lui new
+  my_app --loco`, a scaffold, `cargo loco start`, then sign-in, list, create and a bad form
+  by `curl`.
+  Done: it failed at the scaffold. `loco new` gives Loco 1.4, whose generator moved to
+  Tera 2 in 1.3, and the templates were Tera 1 (FINDINGS M55). The templates are ported, the
+  `loco` feature asks for loco-rs 1.3, the workspace and the installer fixture lock 1.4, and
+  `cargo lui scaffold --parent` writes the parent into the app's controller template for the
+  run, since Tera 2 has no `get_env`. `loco-templates/new/axum/Cargo.toml` is now
+  `Cargo.toml.t`: cargo read it as a manifest in the git dependency and printed an error on
+  every command in a new app. Measured on a laptop: 36 s for Loco's CLI, 56 s for
+  `cargo-lui`, 90 s for the first scaffold (it compiles the app); the README says "about
+  five minutes".
+- [x] One set of facts: the script is 18 KB as served, 5.7 KB gzipped (README, launch draft,
+  `docs/loco.md`, `docs/comparison.md`, `docs/audiences.md` and BLOCKED.md said 12, 11, 3.6
+  and 4.3); the crate description no longer says "shadcn look"; `loco` is the fifth keyword.
+- [x] `docs/launch-post.md` rewritten Loco first, with the Pages link.
+- [ ] Yours: the GitHub description and topics (`loco`, `axum`, `maud`, `ssr`, `no-js`,
+  `components`), and Discussions on.
+- [ ] Yours: hand the quickstart to two or three Loco users before any public post; what
+  stops them goes back into the box above.
+
 ## After the publish (waits on the owner's `cargo publish`)
 - [ ] README "Install", `docs/loco.md` and the `cargo lui install` git `rev=` pin switch to
   the crates.io version (`cargo add loco-ui --features …`); the "not on crates.io yet" line goes.

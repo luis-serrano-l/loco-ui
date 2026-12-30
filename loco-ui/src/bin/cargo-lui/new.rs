@@ -17,7 +17,7 @@ use crate::{Files, Options, edit};
 const AXUM: [(&str, &str); 7] = [
     (
         "Cargo.toml",
-        include_str!("../../../loco-templates/new/axum/Cargo.toml"),
+        include_str!("../../../loco-templates/new/axum/Cargo.toml.t"),
     ),
     (
         "src/main.rs",

@@ -71,3 +71,31 @@ The redirect needs no UI state of its own: `ui.redirect("/settings")` lands on t
 
 `/settings`: two tabs, a form in each, a flash after save. Save, go to `/`, come back: the
 tab, the values and nothing else are remembered.
+
+## How the script works
+
+`/lui/enhance.js` is one file, plain ES2020, served with a content hash so it caches forever
+and compatible with `script-src 'self'`. It never changes what the server sends: it reads a
+few `data-lui-*` attributes and does in place what the browser would have done as a full
+navigation. Without it every attribute is inert and every control is a normal form or link.
+
+| Attribute | On | What the script does | Without the script |
+|---|---|---|---|
+| `id` + `data-lui="swap"` | a root element | Forms and links inside it are fetched; the element of the same `id` in the answer replaces the root. Flash, `<title>`, `data-theme` and the URL follow. Requests on one root are queued. | Normal navigation to the same URL. |
+| `data-lui-target="#id"` | a form or link, or an ancestor | Swaps that root instead of the closest one, so a control can sit anywhere. | Same navigation. |
+| `data-lui-swap="outer\|inner\|append\|prepend"` | with `data-lui-target` | How the answer lands: replace the root, replace its children, add at the end or the start. | Same navigation; the full page already shows the result. |
+| `data-lui-oob="outer\|inner\|…"` | an element in the answer | Replaces the element of the same `id` anywhere in the page and is dropped from the main swap. | The full page shows it in place. |
+| `Lui-Enhance: 1` | the request header | Sent on every enhanced request, so a handler may answer with only the fragment it needs to (`/swap` does). | Not sent; the handler returns the page. |
+| `data-lui-busy` + `aria-busy="true"` | set by the script on the root and the form | Present while a request is in flight; submit buttons are disabled meanwhile; `[data-lui-busy]` fades to `--lui-busy` (0.6). | Never set. |
+| `data-lui-indicator="#id"` | a form or link | The named element (authored with `hidden`) is shown while the request runs. | Stays hidden. |
+| `data-lui-push="false"` | a form or link | The URL does not change. Links push a history entry by default, forms replace it. | Normal navigation. |
+| `data-lui-replace` | a form or link | `replaceState` instead of `pushState`. | Normal navigation. |
+| Back and Forward | | Each swap stores a copy of every root in the history entry; Back and Forward restore from it with no request. Entries without a copy are re-fetched. | Normal history. |
+| `lui:swap` | a bubbling `CustomEvent` on the swapped root | `detail` is `{ id, url, mode }`, for anything that must react; no listener ships with the crate. | Never fires. |
+
+A request that fails (network down, the answer has no element of that `id`) becomes the
+navigation the browser would have made, so the server's answer is always seen. The script also
+mirrors `<input type=range>` and `type=color` values while they move, opens the `:target`
+dialog fallback as a real modal, closes the `<details>` popover fallback on outside click, and
+searches a combobox as you type. `scripts/browser-check.mjs` proves each of these in headless
+Firefox; the Blitz suite proves every route with no script engine at all.

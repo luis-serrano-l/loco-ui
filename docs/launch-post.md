@@ -1,19 +1,31 @@
-# Draft: a Linear / Magic UI look for Loco, HTML first, script optional
+# Draft: HTML scaffolds for Loco 1.x that work with JavaScript off
 
-*A draft for the owner to edit and post (r/rust, This Week in Rust, a blog). Nothing here has
-been published.*
+*A draft for the owner to edit and post (Loco's Discussions, r/rust, This Week in Rust, a
+blog). Nothing here has been published.*
 
 ---
 
-**loco-ui** is a server-rendered UI kit for Loco and Axum: buttons, forms, dialogs, menus, tabs, data tables,
-a calendar and date picker, uploads and a kanban board written in Maud, in a Linear / Magic UI look.
-Every one of them works with JavaScript turned off; one optional script only makes updates land in place.
+Since Loco 1.0, `cargo loco generate scaffold` no longer writes HTML views: it writes a JSON
+API, and React pages when the app has a `frontend/`. **loco-ui** makes the same command write
+HTML controllers and Maud views instead:
 
-That last part is the point, and it is tested rather than just claimed. CI renders every demo
-route through [Blitz](https://github.com/DioxusLabs/blitz), a browser engine with no script
-engine at all, and asserts layout on the result. A test allows exactly one optional script per
-page and fails on anything inline. Every page is served under a strict Content-Security-Policy
-(`script-src 'self'`, or `'none'` for a page without the script).
+```sh
+cargo lui new my_app --loco
+cd my_app
+cargo loco generate scaffold note title:string! body:text
+cargo loco start
+```
+
+That is an app with sign-in, a list that pages, searches and sorts in the database, forms
+that show their mistakes again and a delete that asks first. The pages are built from a
+library of components in a Linear / Magic UI look: buttons, forms, dialogs, menus, tabs, data
+tables, a calendar and date picker, uploads and a kanban board. It also works on plain Axum.
+
+Every page works with JavaScript turned off, and that is tested, not claimed. CI renders
+every demo route through [Blitz](https://github.com/DioxusLabs/blitz), a browser engine with
+no script engine at all, and asserts layout on the result. A test allows exactly one optional
+script per page and fails on anything inline. Every page is served under a strict
+Content-Security-Policy (`script-src 'self'`, or `'none'` for a page without the script).
 
 ## How it works without script
 
@@ -26,12 +38,12 @@ The server knows which browser it is talking to without script. Tiny `@supports`
 one cookie per feature, and each component then sends only the variant that browser can use,
 with no polyfills.
 
-One optional 3.6 KB (gzipped) script makes the same markup update in place instead of
+One optional 18 KB script (5.7 KB gzipped) makes the same markup update in place instead of
 reloading. Block it and every page still works.
 
 ## What a page weighs
 
-A demo page is 12–13.5 KB gzipped with the whole stylesheet inlined. No script is required.
+A demo page is 23–26 KB gzipped with the whole stylesheet inlined (19.5 KB of it). No script is required.
 
 ## Writing your own
 
@@ -47,4 +59,4 @@ collaboration, use Leptos or Dioxus. This kit is for admin panels, dashboards, s
 forms, content sites and public services: things that refresh per action and must work
 everywhere.
 
-Repository: https://github.com/luis-serrano-l/loco-ui · Demo: *(link once hosted)*
+Repository: https://github.com/luis-serrano-l/loco-ui · Demo: https://luis-serrano-l.github.io/loco-ui/

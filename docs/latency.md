@@ -59,3 +59,52 @@ networks make the byte savings count for more, not less.
    of likely pages, `data-lui-prefetch` around a tab strip or a list of links.
 7. **Build with** `lto = "fat"`, `codegen-units = 1`, `panic = "abort"`. The library already
    caches and minifies the stylesheet; nothing to do there.
+
+## What a page weighs
+
+Measured on the demo (M34; the stylesheet rows at M39), gzip at level 9. By default every page
+inlines the whole stylesheet, so there is no second request for CSS, and no script is required;
+`Page::linked_stylesheet()` links `/lui.css` instead (cached, ETag) and `Page::subset(..)`
+inlines only the components a page lists.
+
+| | raw | gzip |
+|---|---|---|
+| The whole stylesheet, every component and block (`stylesheet()`) | 111.4 KB | 19.5 KB |
+| The base subset: layout, primitives and modes (`stylesheet_for(Component::BASE)`) | 32.3 KB | 7.0 KB |
+| A demo page, stylesheet, sidebar and props tables included (`/nav` … `/calendar`) | 136–160 KB | 22.9–26.0 KB |
+| `/stream` with declarative shadow DOM (the stylesheet twice: once for the shadow root) | 249 KB | 41.8 KB |
+| The index, every component live on it | 292 KB | 47.1 KB |
+| JavaScript required | 0 | 0 |
+| The optional script, `/lui/enhance.js` (cached forever) | 17.6 KB | 5.7 KB |
+
+For comparison, `maud-ui` 0.20.3 (the same stack, in shadcn's look) ships 313 KB of CSS (44 KB gzipped)
+and needs an 89 KB script (24 KB gzipped) plus htmx. Two tests keep these numbers honest: the
+stylesheet stays under 112 KB (128 KB until M39, 88 KB until M34), and every demo page's markup, the inlined stylesheet not
+counted (nor the demo's own CSS, its `Look` since M39), under 80 KB (224 KB for the index with every component live on it; 48 and 184 until M42 added the header search, the docs sidebar and each component page's reference sections) in `cargo test`.
+Until M34 the second test counted whole pages (128, 180 and 224 KB), so every stylesheet change
+moved it too. M30's look
+(the 12-step scales, depth and gradient tokens, motion and the opt-in effects) grew the
+stylesheet by 2.3 KB gzipped, from 12.1 KB (68.7 KB raw) at `cba5165`, under the 15 KB it was
+allowed. M34 (every component after its reference library, laid out by its own container)
+grew it by 5.6 KB gzipped, from 14.4 to 20.0 KB (82.6 to 116.9 KB raw), under the 10 KB it
+was allowed; `stylesheet()` is built once and then costs about 1 ns (`cargo bench -p loco-ui`). The sidebar
+of every component adds about 6.5 KB to each page since M31. (Before M29 added the blocks, the chart and six more components, the
+same limits were 64, 96 and 128 KB; M30's colour scales, depth tokens and motion raised them
+from 72, 104 and 152 KB.)
+
+### How fast an update lands
+
+With the optional script, a click updates its part of the page in place. Measured from the
+click to the frame that shows the new state, in headless Firefox against the release demo on
+the same machine, beside htmx 2.0.11 swapping the same server answer into the same element
+(`scripts/bench-swap.mjs`, 30 runs each, median / 90th percentile, ms):
+
+| Update | loco-ui script | htmx 2 |
+|---|---|---|
+| Sort a table (26 KB answer) | 35 / 50 | 41 / 51 |
+| Open a tab | 13 / 18 | 14 / 26 |
+| Load more rows (4 KB answer) | 32 / 35 | 22 / 35 |
+
+An answer that arrives within 150 ms lands at once; a slower one morphs in a view transition
+(a root marked `data-lui-morph`, like the kanban board, always morphs). Without the script
+each of these is an ordinary page load of the same URL.

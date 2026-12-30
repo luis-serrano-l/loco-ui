@@ -1,5 +1,5 @@
 //! `cargo lui` on a fresh Loco app. `tests/fresh-loco-app` is
-//! `loco new -n fresh_app --db sqlite --bg blocking --assets none` (loco 1.2.0) trimmed to
+//! `loco new -n fresh_app --db sqlite --bg blocking --assets none` (loco 1.2.0; its lock now at loco 1.4) trimmed to
 //! what `cargo check`, the installer and `generate scaffold` read: `Cargo.toml`, `Cargo.lock`,
 //! `.cargo/config.toml` (the `loco-tool` alias the generator runs), `config/`, `src/`,
 //! `migration/` and `tests/models/mod.rs` (where the generator adds each model's test).

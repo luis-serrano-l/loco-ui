@@ -8,6 +8,22 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 ### Since 0.2.0
 
+#### M55
+
+- Fixed: `cargo loco generate scaffold` failed in every app made with Loco 1.3 or 1.4,
+  whose generator uses Tera 2. The scaffold templates are ported; **the `loco` feature now
+  needs loco-rs 1.3 or newer**. An app that installed the templates before runs
+  `cargo lui install --force` to refresh them.
+- Changed: `cargo lui scaffold --parent` writes the parent into the app's controller
+  template for the run instead of the `LUI_PARENT` variable, which Tera 2 cannot read.
+- Fixed: cargo no longer prints `error: missing key for inline table element` in an app
+  that depends on the repository (the Axum starter's manifest template is `Cargo.toml.t`).
+- README rewritten for Loco users, with a quickstart that was run from nothing. Its
+  reference sections moved to `docs/security.md` (new, at `/docs/security`),
+  `docs/latency.md`, `docs/state.md`, `docs/start/any-server.md` and
+  `.github/CONTRIBUTING.md`.
+- The script's size is stated once and the same everywhere: 18 KB as served, 5.7 KB gzipped.
+
 #### M54
 
 - `examples/admin`: an admin panel on plain Axum and SQLite (`sqlx`, Argon2id, sessions in

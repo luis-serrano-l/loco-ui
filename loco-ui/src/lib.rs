@@ -2307,13 +2307,13 @@ mod tests {
     }
 
     /// Every component's CSS together, inlined once per page, stays under 64 KB (57.6 KB and
-    /// 10.3 KB gzipped at M26; README "What a page weighs").
+    /// 10.3 KB gzipped at M26; docs/latency.md "What a page weighs").
     #[test]
     fn stylesheet_stays_under_its_budget() {
         // 64 KB until M29 added blocks, a chart and six components, 72 KB until M30's colour
         // scales, depth tokens and motion, 88 KB until M34 restyled every component after its
         // reference; M34's real limit is +10 KB gzipped over 14.4 KB, checked at its wrap-up
-        // (README: "What a page weighs"). 128 KB until M39 folded the dark palette into
+        // (docs/latency.md: "What a page weighs"). 128 KB until M39 folded the dark palette into
         // light-dark() and moved the demo's CSS out: 117 240 bytes then, 111 358 after; 124 KB
         // once M38's data-* variant rules joined, until M39's sweep moves the literals to tokens.
         // 136 KB once M40a's sixteen typography and layout components joined (about 14.5 KB
