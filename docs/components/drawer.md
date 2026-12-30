@@ -39,7 +39,7 @@
 |---|---|
 | `.lui-drawer` | `--lui-space-4` |
 | `.lui-drawer-open` |  |
-| `.lui-drawer-panel` | `--lui-space-4`, `--lui-fg`, `--lui-popover`, `--lui-line`, `--lui-drawer-size`, `--lui-z-drawer`, `--lui-space-6`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-radius-lg`, `--lui-radius-sm`, `--lui-text-2`, `--lui-hit`, `--lui-accent`, `--lui-on-accent`, `--lui-space-8`, `--lui-space-3`, `--lui-gray-5`, `--lui-space-2`, `--lui-surface`, `--lui-duration-slow`, `--lui-ease-out`, `--lui-drawer-away` |
+| `.lui-drawer-panel` | `--lui-space-4`, `--lui-fg`, `--lui-popover`, `--lui-line`, `--lui-drawer-size`, `--lui-z-drawer`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-radius-lg`, `--lui-radius-sm`, `--lui-text-2`, `--lui-hit`, `--lui-accent`, `--lui-on-accent`, `--lui-space-6`, `--lui-space-3`, `--lui-gray-5`, `--lui-space-2`, `--lui-surface`, `--lui-duration-slow`, `--lui-ease-out`, `--lui-drawer-away` |
 | `.lui-drawer-head` | `--lui-space-2`, `--lui-space-4` |
 | `.lui-drawer-title` | `--lui-text-3` |
 | `.lui-drawer-description` | `--lui-text-2`, `--lui-muted` |

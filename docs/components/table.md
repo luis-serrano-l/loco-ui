@@ -70,7 +70,7 @@
 | Class | Tokens it reads |
 |---|---|
 | `.lui-table` | `--lui-text-2`, `--lui-leading-2`, `--lui-line`, `--lui-muted`, `--lui-gray-2`, `--lui-duration-fast`, `--lui-fg` |
-| `.lui-table-toolbar` | `--lui-space` |
+| `.lui-table-toolbar` | `--lui-space`, `--lui-space-4` |
 | `.lui-table-filter` | `--lui-space` |
 | `.lui-table-filter-input` |  |
 | `.lui-table-clear` | `--lui-muted`, `--lui-text-2`, `--lui-fg` |
@@ -95,7 +95,7 @@
 | `.lui-table-more-p2` |  |
 | `.lui-table-detail` | `--lui-muted` |
 | `.lui-table-detail-body` | `--lui-text-2`, `--lui-muted` |
-| `.lui-table-bulk` | `--lui-space`, `--lui-text-2`, `--lui-muted` |
+| `.lui-table-bulk` | `--lui-space`, `--lui-space-4`, `--lui-text-2`, `--lui-muted` |
 | `.lui-table-skeleton` | `--lui-radius-sm`, `--lui-accent` |
 | `.lui-table-sort-index` | `--lui-gray-4`, `--lui-fg`, `--lui-text-1` |
 | `.lui-table-then` | `--lui-radius-sm`, `--lui-muted`, `--lui-gray-4`, `--lui-fg` |

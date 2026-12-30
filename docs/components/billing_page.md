@@ -33,7 +33,7 @@
 |---|---|
 | `.lui-billing` | `--lui-space-6` |
 | `.lui-billing-top` | `--lui-space-6` |
-| `.lui-billing-section` | `--lui-space-2`, `--lui-space-6`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-sm`, `--lui-text-2`, `--lui-leading-2`, `--lui-muted` |
+| `.lui-billing-section` | `--lui-space-2`, `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-sm`, `--lui-text-2`, `--lui-leading-2`, `--lui-muted` |
 | `.lui-billing-plan-name` | `--lui-text-6`, `--lui-leading-6` |
 | `.lui-billing-plan-price` | `--lui-text-3` |
 | `.lui-billing-method-text` | `--lui-text-3` |

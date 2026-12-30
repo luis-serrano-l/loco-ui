@@ -38,7 +38,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-callout` | `--lui-brand-3`, `--lui-brand-11`, `--lui-brand-7`, `--lui-space-3`, `--lui-space-1`, `--lui-space-4`, `--lui-text-2`, `--lui-callout-fg`, `--lui-callout-bg`, `--lui-radius`, `--lui-space-2`, `--lui-space-6`, `--lui-text-3` |
+| `.lui-callout` | `--lui-brand-3`, `--lui-brand-11`, `--lui-brand-7`, `--lui-space-3`, `--lui-space-1`, `--lui-space-4`, `--lui-text-2`, `--lui-callout-fg`, `--lui-callout-bg`, `--lui-radius`, `--lui-space-2`, `--lui-text-3` |
 | `.lui-callout-ok` | `--lui-ok`, `--lui-bg`, `--lui-fg` |
 | `.lui-callout-warn` | `--lui-warn`, `--lui-bg`, `--lui-fg` |
 | `.lui-callout-danger` | `--lui-danger`, `--lui-bg`, `--lui-fg` |

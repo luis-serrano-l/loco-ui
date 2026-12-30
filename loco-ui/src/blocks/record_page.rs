@@ -152,13 +152,13 @@ impl Render for RecordPage<'_> {
 
 /// Styles for this block; included in [`crate::stylesheet`].
 pub const CSS: &str = r#"
-.lui-record { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--lui-space) * 2); }
-.lui-record-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--lui-space) * 2); }
+.lui-record { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lui-space-4); }
+.lui-record-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--lui-space-4); }
 .lui-record-head h1 { margin: 0; }
 .lui-record-actions { display: flex; gap: var(--lui-space); }
 .lui-record-actions form { margin: 0; }
 /* The fields are a description list in a card. */
-.lui-record-fields { padding: var(--lui-space-6); background: var(--lui-card); border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); }
+.lui-record-fields { padding: var(--lui-space-4); background: var(--lui-card); border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); }
 "#;
 
 #[cfg(test)]

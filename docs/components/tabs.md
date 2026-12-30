@@ -38,7 +38,7 @@
 | `.lui-tabs-label` |  |
 | `.lui-tabs-mark` | `--lui-radius-sm`, `--lui-bg`, `--lui-shadow-xs`, `--lui-duration-slow`, `--lui-ease-spring`, `--lui-fg`, `--lui-primary` |
 | `.lui-tabs-badge` | `--lui-text-1`, `--lui-line`, `--lui-fg`, `--lui-primary`, `--lui-on-primary` |
-| `.lui-tabs-panel` | `--lui-space` |
+| `.lui-tabs-panel` | `--lui-space-4` |
 | `.lui-tabs-select` | `--lui-space-2` |
 
 ## Platform

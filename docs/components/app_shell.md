@@ -33,7 +33,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-app-shell-user` | `--lui-space`, `--lui-line`, `--lui-text-2` |
+| `.lui-app-shell-user` | `--lui-space-4`, `--lui-line`, `--lui-text-2` |
 
 ## Documentation
 

@@ -136,7 +136,7 @@ pub const CSS: &str = r#"
    one line of body and the actions as buttons. */
 .lui-empty {
   display: grid; justify-items: center; gap: var(--lui-space); text-align: center;
-  padding: calc(var(--lui-space) * 6) calc(var(--lui-space) * 3);
+  padding: var(--lui-space-8) var(--lui-space-4);
   border: 1px dashed var(--lui-line); border-radius: var(--lui-radius-lg);
 }
 .lui-empty-icon {
@@ -146,7 +146,7 @@ pub const CSS: &str = r#"
 .lui-empty-icon > .lui-icon { width: 1.5rem; height: 1.5rem; }
 .lui-empty-title { margin: 0; font-size: var(--lui-text-4); font-weight: 600; letter-spacing: -0.0125em; }
 .lui-empty-text { margin: 0; color: var(--lui-muted); max-width: 24rem; font-size: var(--lui-text-2); }
-.lui-empty-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(var(--lui-space) * 2); margin-top: var(--lui-space); }
+.lui-empty-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--lui-space-4); margin-top: var(--lui-space); }
 .lui-empty-actions form { margin: 0; }
 "#;
 

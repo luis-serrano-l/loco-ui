@@ -45,8 +45,8 @@
 | `.lui-palette` | `--lui-space-2`, `--lui-radius-sm`, `--lui-text-2`, `--lui-fg`, `--lui-hit`, `--lui-primary`, `--lui-on-primary` |
 | `.lui-palette-label` |  |
 | `.lui-palette-shortcut` | `--lui-text-1`, `--lui-muted` |
-| `.lui-palette-empty` | `--lui-space-6`, `--lui-text-2`, `--lui-muted` |
-| `.lui-palette-results` | `--lui-space`, `--lui-text-4` |
+| `.lui-palette-empty` | `--lui-space-4`, `--lui-text-2`, `--lui-muted` |
+| `.lui-palette-results` | `--lui-space-4`, `--lui-text-4` |
 
 ## Platform
 

@@ -3791,6 +3791,50 @@ people outside the repository have run the quickstart.
 - [ ] Yours: hand the quickstart to two or three Loco users before any public post; what
   stops them goes back into the box above.
 
+## M56 · A demo with no dead ends
+
+Planned on 2026-12-30: the live demo is a static export, so every form post answered 405 and
+sort, paging and filter links reloaded the page or went home; 55 of 100 builders wore a
+"beta" badge; the owner asked for the golden-ratio spacing of the `phi-design` skill.
+
+- [x] The export disables what needs the server.
+  Done: `demo/src/offline.rs`, called from `snapshot.rs` on each exported page, so the real
+  server and the library are untouched. A form that posts or queries becomes
+  `method="dialog"` with no `action`, its submit buttons `disabled` with a `title`; a link
+  to a URL that was not exported loses its `href` and gets `aria-disabled="true"`. One
+  "Needs the server" tag ("Necesita el servidor") per form or group of links, merged when
+  two would sit side by side; a lone icon link gets the tooltip only. Dialogs, popovers,
+  disclosures, tabs by `<details>` and tooltips still work. The snapshot test fails on a
+  `method="post"`, `method="get"`, `action`, `formaction` or root-relative `href`/`src` in
+  an exported page, and on a page with none of the tags.
+- [x] No status badge in the demo.
+  Done: the "beta" badge is gone from the page title, the home index and the props tables.
+  `Status` stays in `props`, `spec/components.json` and the README matrix;
+  `no_page_shows_a_status_badge` replaces `beta_builders_are_marked`. The `Badge("Beta")`
+  on the badge and theme pages is sample content and stays.
+- [x] Golden-ratio spacing in the tokens.
+  Done: `layout::SPACE_STEPS`. The names stay, the values are Fibonacci steps of the unit:
+  `--lui-space-1` to `-16` are 4, 8, 12, 20, 32, 52, 84, 136 and 220px (were 4, 8, 12, 16,
+  24, 32, 40, 48, 64), still multiples of `--lui-space`, so density and a custom unit scale
+  them. Every rule that used 32px keeps it (now `space-6`); a rule that used 24px takes 20
+  or 32 by its role (card padding and grid gaps 20, between blocks 32, between sections 52,
+  the smaller step when unsure). Checked in Firefox on all 104 pages before and after: page
+  overflow and elements past the viewport measured at 1366, 768, 390 and 320, and every
+  pair of shots read at 1280 and 390. Nothing overflows or clips. What did not take the
+  larger step, because the page grew loose with it:
+  - form field gap, dialog and drawer padding, record fields, steps, chart figure margin,
+    the empty rows of palette and combobox, the size 3 callout: 20, not 32;
+  - upload, wizard, toast, billing rows and the dialog's actions: one step down;
+  - the demo stage's padding: 32 wide (was 40) and 12 under 40rem (was 16), so a preview
+    keeps its width on a phone;
+  - `section.rs` keeps its literal 24, 40, 64 and 80px: they are Radix's section sizes and
+    the page names them;
+  - the 246 literal lengths inside component CSS (control heights, cell padding, icon
+    sizes) are not on the scale and were not touched; dense parts (table cells, menus,
+    tabs, pagers, calendar) use steps 1 to 3, which did not move.
+  The type ramp is unchanged. The demo frame is 85rem (1360px) wide, was 84.
+- [ ] Yours: push, so the Pages workflow publishes the new export.
+
 ## After the publish (waits on the owner's `cargo publish`)
 - [ ] README "Install", `docs/loco.md` and the `cargo lui install` git `rev=` pin switch to
   the crates.io version (`cargo add loco-ui --features …`); the "not on crates.io yet" line goes.

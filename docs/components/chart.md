@@ -31,7 +31,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-chart` | `--lui-space-6` |
+| `.lui-chart` | `--lui-space-4` |
 | `.lui-chart-legend` | `--lui-space-2`, `--lui-text-2`, `--lui-muted` |
 | `.lui-chart-swatch` | `--lui-primary` |
 | `.lui-chart-grid` | `--lui-gray-5` |

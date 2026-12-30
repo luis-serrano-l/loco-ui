@@ -280,7 +280,7 @@ pub const CSS: &str = r#"
 .lui-billing > h1 { margin: 0; }
 .lui-billing-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lui-space-6); }
 .lui-billing-top:empty { display: none; }
-.lui-billing-section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--lui-space-2); padding: var(--lui-space-6); background: var(--lui-card); border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); box-shadow: var(--lui-shadow-sm); }
+.lui-billing-section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--lui-space-2); padding: var(--lui-space-4); background: var(--lui-card); border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); box-shadow: var(--lui-shadow-sm); }
 .lui-billing-section > h2 { margin: 0; font-size: var(--lui-text-2); line-height: var(--lui-leading-2); letter-spacing: 0; font-weight: 500; color: var(--lui-muted); }
 .lui-billing-section p { margin: 0; overflow-wrap: anywhere; }
 .lui-billing-plan-name { font-size: var(--lui-text-6); line-height: var(--lui-leading-6); font-weight: 600; }

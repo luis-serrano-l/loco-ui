@@ -28,11 +28,11 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-empty` | `--lui-space`, `--lui-line`, `--lui-radius-lg` |
+| `.lui-empty` | `--lui-space`, `--lui-space-8`, `--lui-space-4`, `--lui-line`, `--lui-radius-lg` |
 | `.lui-empty-icon` | `--lui-space-2`, `--lui-text-6`, `--lui-radius-lg`, `--lui-brand-3`, `--lui-brand-11` |
 | `.lui-empty-title` | `--lui-text-4` |
 | `.lui-empty-text` | `--lui-muted`, `--lui-text-2` |
-| `.lui-empty-actions` | `--lui-space` |
+| `.lui-empty-actions` | `--lui-space-4`, `--lui-space` |
 
 ## Platform
 

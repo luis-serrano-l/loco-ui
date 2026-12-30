@@ -389,7 +389,7 @@ pub const CSS: &str = r#"
 .lui-combobox-list > .lui-combobox-chosen { position: relative; }
 .lui-combobox-chosen > .lui-icon { position: absolute; inset-inline-start: 0.375rem; width: 0.875rem; height: 0.875rem; }
 .lui-combobox-picked { margin-inline-start: auto; color: var(--lui-muted); font-size: var(--lui-text-1); }
-.lui-combobox-empty { margin: 0; padding: var(--lui-space-6) 0; text-align: center; }
+.lui-combobox-empty { margin: 0; padding: var(--lui-space-4) 0; text-align: center; }
 .lui-combobox-create { display: flex; justify-content: center; padding-bottom: var(--lui-space-1); }
 @media (pointer: coarse) { .lui-combobox-list a, .lui-combobox-list > .lui-combobox-chosen { min-height: var(--lui-hit); } }
 "#;

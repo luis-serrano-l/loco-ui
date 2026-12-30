@@ -24,9 +24,9 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-settings-page` | `--lui-space` |
-| `.lui-settings-page-nav` | `--lui-space`, `--lui-text-2`, `--lui-line`, `--lui-muted`, `--lui-fg` |
-| `.lui-settings-page-section` | `--lui-space`, `--lui-line`, `--lui-text-3`, `--lui-muted`, `--lui-text-2` |
+| `.lui-settings-page` | `--lui-space-4` |
+| `.lui-settings-page-nav` | `--lui-space-4`, `--lui-text-2`, `--lui-line`, `--lui-muted`, `--lui-fg` |
+| `.lui-settings-page-section` | `--lui-space-4`, `--lui-line`, `--lui-text-3`, `--lui-muted`, `--lui-text-2` |
 
 ## Documentation
 

@@ -29,7 +29,7 @@
 |---|---|
 | `.lui-carousel` | `--lui-space-3` |
 | `.lui-carousel-viewport` | `--lui-space-4`, `--lui-radius-lg`, `--lui-ring`, `--lui-text-3`, `--lui-fg`, `--lui-bg`, `--lui-line`, `--lui-shadow-sm`, `--lui-hit`, `--lui-space-2`, `--lui-space-3` |
-| `.lui-carousel-item` | `--lui-space-8`, `--lui-gray-6`, `--lui-fg` |
+| `.lui-carousel-item` | `--lui-space-6`, `--lui-gray-6`, `--lui-fg` |
 | `.lui-carousel-prev` | `--lui-bg`, `--lui-space-2`, `--lui-space-4` |
 | `.lui-carousel-next` | `--lui-bg`, `--lui-space-2`, `--lui-space-4` |
 | `.lui-carousel-dots` | `--lui-space-2` |

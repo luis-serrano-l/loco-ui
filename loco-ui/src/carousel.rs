@@ -158,7 +158,7 @@ pub const CSS: &str = r#"
 }
 .lui-carousel-viewport::-webkit-scrollbar { display: none; }
 .lui-carousel-viewport:focus-visible { outline: 2px solid var(--lui-ring); outline-offset: 2px; }
-.lui-carousel-item { position: relative; scroll-snap-align: start; scroll-margin-block: var(--lui-space-8); min-width: 0; }
+.lui-carousel-item { position: relative; scroll-snap-align: start; scroll-margin-block: var(--lui-space-6); min-width: 0; }
 /* The link fallback: previous and next over the slide's edges, the dots under the row. */
 .lui-carousel-prev, .lui-carousel-next { position: absolute; top: 50%; translate: 0 -50%; border-radius: 9999px; background: var(--lui-bg); }
 .lui-carousel-prev { inset-inline-start: var(--lui-space-2); }

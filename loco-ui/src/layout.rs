@@ -668,8 +668,9 @@ pub struct Tokens {
     /// Spacing and control heights at 1 or 0.85.
     pub density: Density,
     /// The spacing unit every gap and padding is a multiple of (`--lui-space`). The scale
-    /// `--lui-space-{1,2,3,4,6,8,10,12,16}` is derived from it: step n is n/2 units (4px each by
-    /// default, as Tailwind's `gap-n`), and the layout primitives' `.gap(n)` uses it.
+    /// `--lui-space-{1,2,3,4,6,8,10,12,16}` is derived from it in golden-ratio steps
+    /// ([`SPACE_STEPS`]: 4, 8, 12, 20, 32, 52, 84, 136 and 220px by default), and the layout
+    /// primitives' `.gap(n)` uses it.
     pub space: Value,
 }
 
@@ -678,6 +679,22 @@ impl Default for Tokens {
         Tokens::DEFAULT
     }
 }
+
+/// The spacing scale: each `--lui-space-<n>` and how many units of `--lui-space` (8px) it is.
+/// Fibonacci steps, so each is about 1.618 times the one before: 4, 8, 12, 20, 32, 52, 84,
+/// 136 and 220px. The names are the ones the scale had when step n was n/2 units (M56 moved
+/// the values, not the names, so `.gap(4)` and `var(--lui-space-6)` keep compiling).
+pub const SPACE_STEPS: [(u8, f32); 9] = [
+    (1, 0.5),
+    (2, 1.0),
+    (3, 1.5),
+    (4, 2.5),
+    (6, 4.0),
+    (8, 6.5),
+    (10, 10.5),
+    (12, 17.0),
+    (16, 27.5),
+];
 
 /// `--lui-<name>: <value>;`, or `light-dark(<light>, <dark>)` when the schemes differ.
 fn both(out: &mut String, name: &str, light: &str, dark: &str) {
@@ -806,12 +823,8 @@ impl Tokens {
             "--lui-radius-factor: {factor}; --lui-radius-none: 0px; --lui-radius-1: calc(max(0px, {b} - 2px) * var(--lui-radius-factor)); --lui-radius-2: calc({b} * var(--lui-radius-factor)); --lui-radius-3: calc(({b} + 4px) * var(--lui-radius-factor)); --lui-radius-full: 9999px;\n--lui-radius-sm: var(--lui-radius-1); --lui-radius: var(--lui-radius-2); --lui-radius-lg: var(--lui-radius-3);\n"
         );
         let _ = write!(out, "--lui-space: {}; ", scaled(&self.space));
-        for n in [1, 2, 3, 4, 6, 8, 10, 12, 16] {
-            let _ = write!(
-                out,
-                "--lui-space-{n}: calc(var(--lui-space) * {}); ",
-                f64::from(n) / 2.0
-            );
+        for (n, units) in SPACE_STEPS {
+            let _ = write!(out, "--lui-space-{n}: calc(var(--lui-space) * {units}); ");
         }
         let d = &self.shadow;
         let _ = write!(
@@ -1064,14 +1077,14 @@ html {
   -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 body { margin: 0; background: var(--lui-bg); color: var(--lui-fg); }
-main { max-width: 52rem; margin: 0 auto; padding: calc(var(--lui-space) * 4) calc(var(--lui-space) * 2) calc(var(--lui-space) * 8); }
+main { max-width: 52rem; margin: 0 auto; padding: var(--lui-space-6) var(--lui-space-4) var(--lui-space-8); }
 /* main and a swapped root take the focus from a script (tabindex=-1) without a ring. */
 [tabindex="-1"]:focus { outline: none; }
 p, li { max-width: 44rem; }
 /* A fieldset's UA min-inline-size is min-content: one wide field would push the page sideways. */
 fieldset { min-inline-size: 0; }
-h1 { font-size: var(--lui-text-8); line-height: var(--lui-leading-8); letter-spacing: -0.025em; font-weight: 600; margin: 0 0 0.75rem; }
-h2 { font-size: var(--lui-text-6); line-height: var(--lui-leading-6); letter-spacing: -0.0125em; font-weight: 600; margin: 2rem 0 0.5rem; }
+h1 { font-size: var(--lui-text-8); line-height: var(--lui-leading-8); letter-spacing: -0.025em; font-weight: 600; margin: 0 0 var(--lui-space-3); }
+h2 { font-size: var(--lui-text-6); line-height: var(--lui-leading-6); letter-spacing: -0.0125em; font-weight: 600; margin: var(--lui-space-6) 0 var(--lui-space-2); }
 h3 { font-size: var(--lui-text-4); line-height: var(--lui-leading-4); font-weight: 600; }
 p { margin: 0 0 1rem; }
 a { color: var(--lui-link); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }

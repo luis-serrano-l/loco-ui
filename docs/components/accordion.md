@@ -35,7 +35,7 @@
 | `.lui-accordion-icon` |  |
 | `.lui-accordion-summary` | `--lui-text-2`, `--lui-muted` |
 | `.lui-accordion-body` | `--lui-text-2` |
-| `.lui-accordion-controls` | `--lui-space`, `--lui-text-2`, `--lui-line` |
+| `.lui-accordion-controls` | `--lui-space-4`, `--lui-text-2`, `--lui-line` |
 | `.lui-accordion` |  |
 
 ## Platform

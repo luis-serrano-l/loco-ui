@@ -1631,15 +1631,15 @@ assert!(m.contains("lui-calendar-between"));
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-dialog` | `--lui-space-2`, `--lui-space-6`, `--lui-popover`, `--lui-fg`, `--lui-line`, `--lui-radius-lg`, `--lui-dialog-pad`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-z-dialog`, `--lui-duration`, `--lui-ease-out`, `--lui-duration-slow`, `--lui-ease-spring` |
+| `.lui-dialog` | `--lui-space-2`, `--lui-space-4`, `--lui-popover`, `--lui-fg`, `--lui-line`, `--lui-radius-lg`, `--lui-dialog-pad`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-z-dialog`, `--lui-duration`, `--lui-ease-out`, `--lui-duration-slow`, `--lui-ease-spring` |
 | `.lui-dialog-form` |  |
-| `.lui-dialog-sm` | `--lui-space-4` |
+| `.lui-dialog-sm` |  |
 | `.lui-dialog-md` |  |
 | `.lui-dialog-lg` |  |
-| `.lui-dialog-xl` | `--lui-space-8` |
+| `.lui-dialog-xl` | `--lui-space-6` |
 | `.lui-dialog-title` | `--lui-text-5`, `--lui-space-2` |
 | `.lui-dialog-body` | `--lui-text-2`, `--lui-muted`, `--lui-fg` |
-| `.lui-dialog-actions` | `--lui-space-3`, `--lui-space-6` |
+| `.lui-dialog-actions` | `--lui-space-3`, `--lui-space-4` |
 | `.lui-dialog-close` | `--lui-space-3` |
 | `.lui-dialog-description` | `--lui-space-3`, `--lui-text-2`, `--lui-leading-2`, `--lui-muted` |
 | `.lui-dialog-footer` | `--lui-space-2`, `--lui-text-2` |
@@ -1976,7 +1976,7 @@ assert_eq!(same.into_string(), html);
 | `.lui-tabs-label` |  |
 | `.lui-tabs-mark` | `--lui-radius-sm`, `--lui-bg`, `--lui-shadow-xs`, `--lui-duration-slow`, `--lui-ease-spring`, `--lui-fg`, `--lui-primary` |
 | `.lui-tabs-badge` | `--lui-text-1`, `--lui-line`, `--lui-fg`, `--lui-primary`, `--lui-on-primary` |
-| `.lui-tabs-panel` | `--lui-space` |
+| `.lui-tabs-panel` | `--lui-space-4` |
 | `.lui-tabs-select` | `--lui-space-2` |
 
 ## Platform
@@ -2103,7 +2103,7 @@ assert_eq!(lui! { Tabs("small") size=1 { tab "One" {} } }.into_string(), small);
 | `.lui-accordion-icon` |  |
 | `.lui-accordion-summary` | `--lui-text-2`, `--lui-muted` |
 | `.lui-accordion-body` | `--lui-text-2` |
-| `.lui-accordion-controls` | `--lui-space`, `--lui-text-2`, `--lui-line` |
+| `.lui-accordion-controls` | `--lui-space-4`, `--lui-text-2`, `--lui-line` |
 | `.lui-accordion` |  |
 
 ## Platform
@@ -2219,7 +2219,7 @@ assert_eq!(same.into_string(), html);
 | `.lui-combobox-list` | `--lui-space-1`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-text-2`, `--lui-space-2`, `--lui-radius-sm`, `--lui-primary`, `--lui-on-primary`, `--lui-hit` |
 | `.lui-combobox-chosen` | `--lui-space-2`, `--lui-radius-sm`, `--lui-hit` |
 | `.lui-combobox-picked` | `--lui-muted`, `--lui-text-1` |
-| `.lui-combobox-empty` | `--lui-space-6` |
+| `.lui-combobox-empty` | `--lui-space-4` |
 | `.lui-combobox-create` | `--lui-space-1` |
 
 ## Platform
@@ -2448,7 +2448,7 @@ assert_eq!(same.into_string(), m);
 | Class | Tokens it reads |
 |---|---|
 | `.lui-table` | `--lui-text-2`, `--lui-leading-2`, `--lui-line`, `--lui-muted`, `--lui-gray-2`, `--lui-duration-fast`, `--lui-fg` |
-| `.lui-table-toolbar` | `--lui-space` |
+| `.lui-table-toolbar` | `--lui-space`, `--lui-space-4` |
 | `.lui-table-filter` | `--lui-space` |
 | `.lui-table-filter-input` |  |
 | `.lui-table-clear` | `--lui-muted`, `--lui-text-2`, `--lui-fg` |
@@ -2473,7 +2473,7 @@ assert_eq!(same.into_string(), m);
 | `.lui-table-more-p2` |  |
 | `.lui-table-detail` | `--lui-muted` |
 | `.lui-table-detail-body` | `--lui-text-2`, `--lui-muted` |
-| `.lui-table-bulk` | `--lui-space`, `--lui-text-2`, `--lui-muted` |
+| `.lui-table-bulk` | `--lui-space`, `--lui-space-4`, `--lui-text-2`, `--lui-muted` |
 | `.lui-table-skeleton` | `--lui-radius-sm`, `--lui-accent` |
 | `.lui-table-sort-index` | `--lui-gray-4`, `--lui-fg`, `--lui-text-1` |
 | `.lui-table-then` | `--lui-radius-sm`, `--lui-muted`, `--lui-gray-4`, `--lui-fg` |
@@ -2818,7 +2818,7 @@ assert!(html.contains("<select name=\"per.files\""));
 | `.lui-wizard` |  |
 | `.lui-wizard-progress` |  |
 | `.lui-wizard-resume` | `--lui-text-2`, `--lui-line`, `--lui-radius`, `--lui-card` |
-| `.lui-wizard-form` | `--lui-line`, `--lui-radius-lg`, `--lui-space-4`, `--lui-space-6`, `--lui-danger`, `--lui-text-2` |
+| `.lui-wizard-form` | `--lui-line`, `--lui-radius-lg`, `--lui-space-4`, `--lui-danger`, `--lui-text-2` |
 | `.lui-wizard-actions` | `--lui-space-2`, `--lui-space-4` |
 | `.lui-wizard-review` | `--lui-muted` |
 | `.lui-wizard-edit` | `--lui-space-2`, `--lui-text-2` |
@@ -2979,7 +2979,7 @@ assert_eq!(same.into_string(), html);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-form` | `--lui-space-6` |
+| `.lui-form` | `--lui-space-4` |
 | `.lui-form-inline` |  |
 | `.lui-form-group` | `--lui-space-4`, `--lui-space-6`, `--lui-line` |
 | `.lui-form-group-legend` | `--lui-text-3` |
@@ -3921,7 +3921,7 @@ assert_eq!(same.into_string(), m.render().into_string());
 | Class | Tokens it reads |
 |---|---|
 | `.lui-stream-pending` | `--lui-muted` |
-| `.lui-stream-section` | `--lui-line`, `--lui-radius-lg`, `--lui-space`, `--lui-card`, `--lui-shadow-sm`, `--lui-highlight` |
+| `.lui-stream-section` | `--lui-line`, `--lui-radius-lg`, `--lui-space-4`, `--lui-card`, `--lui-shadow-sm`, `--lui-highlight` |
 
 ## Platform
 
@@ -4020,7 +4020,7 @@ assert_eq!(same.into_string(), slot.into_string());
 |---|---|
 | `.lui-upload` | `--lui-space-3` |
 | `.lui-upload-form` | `--lui-space-2` |
-| `.lui-upload-drop` | `--lui-space-1`, `--lui-space-6`, `--lui-space-4`, `--lui-input`, `--lui-radius-lg`, `--lui-bg`, `--lui-duration-fast`, `--lui-gray-8`, `--lui-gray-2`, `--lui-ring`, `--lui-brand-2`, `--lui-space-10` |
+| `.lui-upload-drop` | `--lui-space-1`, `--lui-space-4`, `--lui-input`, `--lui-radius-lg`, `--lui-bg`, `--lui-duration-fast`, `--lui-gray-8`, `--lui-gray-2`, `--lui-ring`, `--lui-brand-2`, `--lui-space-6` |
 | `.lui-upload-tile` | `--lui-space-2`, `--lui-line`, `--lui-bg`, `--lui-muted` |
 | `.lui-upload-title` | `--lui-text-2` |
 | `.lui-upload-hint` | `--lui-text-1`, `--lui-muted` |
@@ -4344,7 +4344,7 @@ assert_eq!(same.into_string(), m);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-callout` | `--lui-brand-3`, `--lui-brand-11`, `--lui-brand-7`, `--lui-space-3`, `--lui-space-1`, `--lui-space-4`, `--lui-text-2`, `--lui-callout-fg`, `--lui-callout-bg`, `--lui-radius`, `--lui-space-2`, `--lui-space-6`, `--lui-text-3` |
+| `.lui-callout` | `--lui-brand-3`, `--lui-brand-11`, `--lui-brand-7`, `--lui-space-3`, `--lui-space-1`, `--lui-space-4`, `--lui-text-2`, `--lui-callout-fg`, `--lui-callout-bg`, `--lui-radius`, `--lui-space-2`, `--lui-text-3` |
 | `.lui-callout-ok` | `--lui-ok`, `--lui-bg`, `--lui-fg` |
 | `.lui-callout-warn` | `--lui-warn`, `--lui-bg`, `--lui-fg` |
 | `.lui-callout-danger` | `--lui-danger`, `--lui-bg`, `--lui-fg` |
@@ -4754,7 +4754,7 @@ assert_eq!(same.into_string(), or);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-toasts` | `--lui-z-toast`, `--lui-space-6`, `--lui-space-3`, `--lui-space-4` |
+| `.lui-toasts` | `--lui-z-toast`, `--lui-space-4`, `--lui-space-3` |
 | `.lui-toast` | `--lui-muted`, `--lui-space-3`, `--lui-space-4`, `--lui-fg`, `--lui-popover`, `--lui-text-2`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-toast-duration`, `--lui-duration`, `--lui-ease-out`, `--lui-duration-slow`, `--lui-ease-spring`, `--lui-toast-dir` |
 | `.lui-toast-text` |  |
 | `.lui-toast-info` | `--lui-link` |
@@ -4959,7 +4959,7 @@ assert_eq!(lui! { Breadcrumbs max=3 separator="/" { link "Home" "/"; link "A" "/
 |---|---|
 | `.lui-skeleton` | `--lui-space` |
 | `.lui-skeleton-line` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3` |
-| `.lui-skeleton-heading` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3`, `--lui-space` |
+| `.lui-skeleton-heading` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3`, `--lui-space-1` |
 | `.lui-skeleton-rect` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3`, `--lui-radius` |
 | `.lui-skeleton-circle` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3` |
 | `.lui-skeleton-last` |  |
@@ -5052,11 +5052,11 @@ assert_eq!(lui! { Skeleton(0) avatar_lines=3; }.into_string(), m);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-empty` | `--lui-space`, `--lui-line`, `--lui-radius-lg` |
+| `.lui-empty` | `--lui-space`, `--lui-space-8`, `--lui-space-4`, `--lui-line`, `--lui-radius-lg` |
 | `.lui-empty-icon` | `--lui-space-2`, `--lui-text-6`, `--lui-radius-lg`, `--lui-brand-3`, `--lui-brand-11` |
 | `.lui-empty-title` | `--lui-text-4` |
 | `.lui-empty-text` | `--lui-muted`, `--lui-text-2` |
-| `.lui-empty-actions` | `--lui-space` |
+| `.lui-empty-actions` | `--lui-space-4`, `--lui-space` |
 
 ## Platform
 
@@ -5243,7 +5243,7 @@ assert_eq!(lui! { Stat("Revenue", "$48,210") sample=30.0 sample=34.0 sample=31.0
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-chart` | `--lui-space-6` |
+| `.lui-chart` | `--lui-space-4` |
 | `.lui-chart-legend` | `--lui-space-2`, `--lui-text-2`, `--lui-muted` |
 | `.lui-chart-swatch` | `--lui-primary` |
 | `.lui-chart-grid` | `--lui-gray-5` |
@@ -5751,7 +5751,7 @@ assert_eq!(same.into_string(), html);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-context-menu` | `--lui-space`, `--lui-line`, `--lui-radius`, `--lui-card` |
+| `.lui-context-menu` | `--lui-space`, `--lui-space-3`, `--lui-line`, `--lui-radius`, `--lui-card` |
 | `.lui-context-menu-body` |  |
 
 ## Platform
@@ -5942,7 +5942,7 @@ assert_eq!(lui! { InputOtp("code", "Code") group=3; }.into_string(), m);
 |---|---|
 | `.lui-drawer` | `--lui-space-4` |
 | `.lui-drawer-open` |  |
-| `.lui-drawer-panel` | `--lui-space-4`, `--lui-fg`, `--lui-popover`, `--lui-line`, `--lui-drawer-size`, `--lui-z-drawer`, `--lui-space-6`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-radius-lg`, `--lui-radius-sm`, `--lui-text-2`, `--lui-hit`, `--lui-accent`, `--lui-on-accent`, `--lui-space-8`, `--lui-space-3`, `--lui-gray-5`, `--lui-space-2`, `--lui-surface`, `--lui-duration-slow`, `--lui-ease-out`, `--lui-drawer-away` |
+| `.lui-drawer-panel` | `--lui-space-4`, `--lui-fg`, `--lui-popover`, `--lui-line`, `--lui-drawer-size`, `--lui-z-drawer`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-radius-lg`, `--lui-radius-sm`, `--lui-text-2`, `--lui-hit`, `--lui-accent`, `--lui-on-accent`, `--lui-space-6`, `--lui-space-3`, `--lui-gray-5`, `--lui-space-2`, `--lui-surface`, `--lui-duration-slow`, `--lui-ease-out`, `--lui-drawer-away` |
 | `.lui-drawer-head` | `--lui-space-2`, `--lui-space-4` |
 | `.lui-drawer-title` | `--lui-text-3` |
 | `.lui-drawer-description` | `--lui-text-2`, `--lui-muted` |
@@ -6080,8 +6080,8 @@ assert_eq!(lui! { Drawer("Filters") side=(Side::End) size=3; }.into_string(), m)
 | `.lui-palette` | `--lui-space-2`, `--lui-radius-sm`, `--lui-text-2`, `--lui-fg`, `--lui-hit`, `--lui-primary`, `--lui-on-primary` |
 | `.lui-palette-label` |  |
 | `.lui-palette-shortcut` | `--lui-text-1`, `--lui-muted` |
-| `.lui-palette-empty` | `--lui-space-6`, `--lui-text-2`, `--lui-muted` |
-| `.lui-palette-results` | `--lui-space`, `--lui-text-4` |
+| `.lui-palette-empty` | `--lui-space-4`, `--lui-text-2`, `--lui-muted` |
+| `.lui-palette-results` | `--lui-space-4`, `--lui-text-4` |
 
 ## Platform
 
@@ -7673,7 +7673,7 @@ assert!(m.starts_with(r#"<details class="lui-popover-card lui-popover-card-detai
 |---|---|
 | `.lui-carousel` | `--lui-space-3` |
 | `.lui-carousel-viewport` | `--lui-space-4`, `--lui-radius-lg`, `--lui-ring`, `--lui-text-3`, `--lui-fg`, `--lui-bg`, `--lui-line`, `--lui-shadow-sm`, `--lui-hit`, `--lui-space-2`, `--lui-space-3` |
-| `.lui-carousel-item` | `--lui-space-8`, `--lui-gray-6`, `--lui-fg` |
+| `.lui-carousel-item` | `--lui-space-6`, `--lui-gray-6`, `--lui-fg` |
 | `.lui-carousel-prev` | `--lui-bg`, `--lui-space-2`, `--lui-space-4` |
 | `.lui-carousel-next` | `--lui-bg`, `--lui-space-2`, `--lui-space-4` |
 | `.lui-carousel-dots` | `--lui-space-2` |
@@ -7860,7 +7860,7 @@ assert_eq!(same.into_string(), html);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-steps` | `--lui-steps-dot`, `--lui-space-3`, `--lui-space-6`, `--lui-muted`, `--lui-text-2`, `--lui-space-1`, `--lui-gray-6` |
+| `.lui-steps` | `--lui-steps-dot`, `--lui-space-3`, `--lui-space-4`, `--lui-muted`, `--lui-text-2`, `--lui-space-1`, `--lui-gray-6` |
 | `.lui-steps-dot` | `--lui-steps-dot`, `--lui-gray-3`, `--lui-gray-11`, `--lui-text-1`, `--lui-primary`, `--lui-on-primary`, `--lui-danger`, `--lui-on-danger` |
 | `.lui-steps-label` | `--lui-steps-dot`, `--lui-space-2` |
 | `.lui-steps-title` | `--lui-text-1`, `--lui-muted`, `--lui-fg`, `--lui-danger`, `--lui-hit` |
@@ -8930,7 +8930,7 @@ assert_eq!(lui! { Resizable("Files") value=30 min=15 max=60 step=5; }.into_strin
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-app-shell-user` | `--lui-space`, `--lui-line`, `--lui-text-2` |
+| `.lui-app-shell-user` | `--lui-space-4`, `--lui-line`, `--lui-text-2` |
 
 ## Documentation
 
@@ -9004,8 +9004,8 @@ assert!(m.contains(r#"<a href="/p/apollo" aria-current="page">"#));
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-auth` | `--lui-space` |
-| `.lui-auth-card` | `--lui-space`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-xs` |
+| `.lui-auth` | `--lui-space-4`, `--lui-space-8` |
+| `.lui-auth-card` | `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-xs` |
 | `.lui-auth-title` | `--lui-text-6` |
 | `.lui-auth-description` | `--lui-muted`, `--lui-text-2` |
 | `.lui-auth-footer` | `--lui-text-2`, `--lui-muted` |
@@ -9123,7 +9123,7 @@ assert_eq!(same.into_string(), m);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-error-page` | `--lui-space`, `--lui-muted` |
+| `.lui-error-page` | `--lui-space`, `--lui-space-8`, `--lui-muted` |
 | `.lui-error-page-status` | `--lui-text-9`, `--lui-fg` |
 
 ## Documentation
@@ -9191,10 +9191,10 @@ for (status, title) in [(401, "Sign in to continue"), (403, "You cannot open thi
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-record` | `--lui-space` |
-| `.lui-record-head` | `--lui-space` |
+| `.lui-record` | `--lui-space-4` |
+| `.lui-record-head` | `--lui-space-4` |
 | `.lui-record-actions` | `--lui-space` |
-| `.lui-record-fields` | `--lui-space-6`, `--lui-card`, `--lui-line`, `--lui-radius-lg` |
+| `.lui-record-fields` | `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg` |
 
 ## Documentation
 
@@ -9261,7 +9261,7 @@ assert_eq!(same.into_string(), m);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-pricing-page` | `--lui-space-8` |
+| `.lui-pricing-page` | `--lui-space-6` |
 | `.lui-pricing-page-head` |  |
 | `.lui-pricing-page-description` | `--lui-space-2`, `--lui-muted` |
 | `.lui-pricing-page-tier` |  |
@@ -9516,9 +9516,9 @@ assert_eq!(same.into_string(), m);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-settings-page` | `--lui-space` |
-| `.lui-settings-page-nav` | `--lui-space`, `--lui-text-2`, `--lui-line`, `--lui-muted`, `--lui-fg` |
-| `.lui-settings-page-section` | `--lui-space`, `--lui-line`, `--lui-text-3`, `--lui-muted`, `--lui-text-2` |
+| `.lui-settings-page` | `--lui-space-4` |
+| `.lui-settings-page-nav` | `--lui-space-4`, `--lui-text-2`, `--lui-line`, `--lui-muted`, `--lui-fg` |
+| `.lui-settings-page-section` | `--lui-space-4`, `--lui-line`, `--lui-text-3`, `--lui-muted`, `--lui-text-2` |
 
 ## Documentation
 
@@ -9755,7 +9755,7 @@ assert_eq!(same.into_string(), m);
 |---|---|
 | `.lui-billing` | `--lui-space-6` |
 | `.lui-billing-top` | `--lui-space-6` |
-| `.lui-billing-section` | `--lui-space-2`, `--lui-space-6`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-sm`, `--lui-text-2`, `--lui-leading-2`, `--lui-muted` |
+| `.lui-billing-section` | `--lui-space-2`, `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-sm`, `--lui-text-2`, `--lui-leading-2`, `--lui-muted` |
 | `.lui-billing-plan-name` | `--lui-text-6`, `--lui-leading-6` |
 | `.lui-billing-plan-price` | `--lui-text-3` |
 | `.lui-billing-method-text` | `--lui-text-3` |

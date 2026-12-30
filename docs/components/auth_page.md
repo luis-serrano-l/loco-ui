@@ -20,8 +20,8 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-auth` | `--lui-space` |
-| `.lui-auth-card` | `--lui-space`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-xs` |
+| `.lui-auth` | `--lui-space-4`, `--lui-space-8` |
+| `.lui-auth-card` | `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-xs` |
 | `.lui-auth-title` | `--lui-text-6` |
 | `.lui-auth-description` | `--lui-muted`, `--lui-text-2` |
 | `.lui-auth-footer` | `--lui-text-2`, `--lui-muted` |

@@ -38,7 +38,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-context-menu` | `--lui-space`, `--lui-line`, `--lui-radius`, `--lui-card` |
+| `.lui-context-menu` | `--lui-space`, `--lui-space-3`, `--lui-line`, `--lui-radius`, `--lui-card` |
 | `.lui-context-menu-body` |  |
 
 ## Platform

@@ -351,7 +351,7 @@ pub const CSS: &str = r#"
 }
 .lui-tabs[data-orientation=vertical] .lui-tabs-trigger { padding: 0.5rem 1rem; border-radius: 0; }
 .lui-tabs[data-orientation=vertical] .lui-tabs-mark { inset: 0 -1px 0 auto; width: 2px; border-radius: 0; background: var(--lui-fg); box-shadow: none; }
-.lui-tabs[data-orientation=vertical] .lui-tabs-panel { grid-column: 2; padding: 0 0 0 calc(var(--lui-space) * 3); }
+.lui-tabs[data-orientation=vertical] .lui-tabs-panel { grid-column: 2; padding: 0 0 0 var(--lui-space-4); }
 /* .underline() (Radix Tabs/TabNav): no pill; the list carries the full-width hairline and the
    open title is marked by a 2px primary bar on it, the chip element restyled, so it slides the
    same way. Titles are muted, fg when open. */

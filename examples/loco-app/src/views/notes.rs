@@ -210,7 +210,7 @@ pub fn show(ui: &Ui, listed: &Listed) -> Markup {
                 }
             }
         }
-        Split(side, article) side_end side_width="17rem" gap=8;
+        Split(side, article) side_end side_width="17rem" gap=6;
     }
 }
 

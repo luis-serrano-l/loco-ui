@@ -8,6 +8,21 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 ### Since 0.2.0
 
+#### M56
+
+- **Changed: the spacing tokens are golden-ratio steps.** `--lui-space-1` to `-16` are now
+  4, 8, 12, 20, 32, 52, 84, 136 and 220px (were 4, 8, 12, 16, 24, 32, 40, 48, 64). The
+  names are the same, so `.gap(n)`, `.padding(n)` and `var(--lui-space-n)` compile as
+  before, and steps 1 to 3 did not move. In an app, `gap(4)` is 4px wider; `gap(6)` is 32
+  (was 24), `gap(8)` 52 (was 32), `gap(10)` 84, `gap(12)` 136, `gap(16)` 220. To keep the
+  old distance, go down one name from 8 (`gap(8)` to `gap(6)`). The list is
+  `layout::SPACE_STEPS`; `docs/theming.md` says which step is for what.
+- Changed: forms, dialogs, drawers and record pages have 20px gaps and padding (were 24).
+- The static demo disables every form and link that needs the server and tags each with
+  "Needs the server", instead of answering 405 or reloading the page.
+- The demo no longer shows "beta" badges; the status is still in `spec/components.json`
+  and the README matrix.
+
 #### M55
 
 - Fixed: `cargo loco generate scaffold` failed in every app made with Loco 1.3 or 1.4,

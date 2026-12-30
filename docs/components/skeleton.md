@@ -24,7 +24,7 @@
 |---|---|
 | `.lui-skeleton` | `--lui-space` |
 | `.lui-skeleton-line` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3` |
-| `.lui-skeleton-heading` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3`, `--lui-space` |
+| `.lui-skeleton-heading` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3`, `--lui-space-1` |
 | `.lui-skeleton-rect` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3`, `--lui-radius` |
 | `.lui-skeleton-circle` | `--lui-radius-sm`, `--lui-gray-4`, `--lui-gray-3` |
 | `.lui-skeleton-last` |  |

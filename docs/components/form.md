@@ -72,7 +72,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-form` | `--lui-space-6` |
+| `.lui-form` | `--lui-space-4` |
 | `.lui-form-inline` |  |
 | `.lui-form-group` | `--lui-space-4`, `--lui-space-6`, `--lui-line` |
 | `.lui-form-group-legend` | `--lui-text-3` |

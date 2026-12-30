@@ -249,7 +249,7 @@ impl Render for PricingPage<'_> {
 /// Styles for this block; included in [`crate::stylesheet`]. A centred head, then cards of
 /// equal height whose buttons line up at the bottom.
 pub const CSS: &str = r#"
-.lui-pricing-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lui-space-8); }
+.lui-pricing-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lui-space-6); }
 .lui-pricing-page-head { text-align: center; }
 .lui-pricing-page-head h1 { margin: 0; }
 .lui-pricing-page-description { margin: var(--lui-space-2) 0 0; color: var(--lui-muted); }

@@ -2,6 +2,7 @@
 //! The binary in `main.rs` serves [`router`]; tests and `loco-ui-test` call it directly.
 
 pub mod llms;
+mod offline;
 mod playground;
 pub mod pricing;
 pub mod snapshot;

@@ -237,16 +237,16 @@ pub const CSS: &str = r#"
    the untransformed front one). Pointing at the stack or focusing a toast fans it out (each back in its own row); under
    reduced motion it is always fanned out. Full width at the bottom on a narrow viewport. */
 .lui-toasts {
-  position: fixed; z-index: var(--lui-z-toast); inset-inline-end: var(--lui-space-6); bottom: var(--lui-space-6);
+  position: fixed; z-index: var(--lui-z-toast); inset-inline-end: var(--lui-space-4); bottom: var(--lui-space-4);
   display: grid; gap: var(--lui-space-3); width: min(22.25rem, calc(100vw - 2rem));
   list-style: none; margin: 0; padding: 0; --lui-toast-dir: -1;
 }
 /* .position(..): the other corners and the middle of an edge. At the top the stack hangs
    down: the toasts behind peek out below the newest, and the fan opens downwards. */
-.lui-toasts[data-position^=top] { --lui-toast-dir: 1; bottom: auto; top: var(--lui-space-6); }
+.lui-toasts[data-position^=top] { --lui-toast-dir: 1; bottom: auto; top: var(--lui-space-4); }
 .lui-toasts[data-position^=top] > .lui-toast { align-self: start; transform-origin: 50% 100%; }
 .lui-toasts[data-position^=top]:is(:hover, :focus-within) { display: flex; flex-direction: column-reverse; }
-.lui-toasts[data-position$=start] { inset-inline-end: auto; inset-inline-start: var(--lui-space-6); }
+.lui-toasts[data-position$=start] { inset-inline-end: auto; inset-inline-start: var(--lui-space-4); }
 .lui-toasts[data-position$=center] { inset-inline-end: auto; inset-inline-start: 50%; translate: -50% 0; }
 .lui-toasts[data-position$=center]:dir(rtl) { translate: 50% 0; }
 .lui-toast {

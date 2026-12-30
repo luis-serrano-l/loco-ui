@@ -36,7 +36,7 @@
 | `.lui-wizard` |  |
 | `.lui-wizard-progress` |  |
 | `.lui-wizard-resume` | `--lui-text-2`, `--lui-line`, `--lui-radius`, `--lui-card` |
-| `.lui-wizard-form` | `--lui-line`, `--lui-radius-lg`, `--lui-space-4`, `--lui-space-6`, `--lui-danger`, `--lui-text-2` |
+| `.lui-wizard-form` | `--lui-line`, `--lui-radius-lg`, `--lui-space-4`, `--lui-danger`, `--lui-text-2` |
 | `.lui-wizard-actions` | `--lui-space-2`, `--lui-space-4` |
 | `.lui-wizard-review` | `--lui-muted` |
 | `.lui-wizard-edit` | `--lui-space-2`, `--lui-text-2` |

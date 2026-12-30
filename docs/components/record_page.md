@@ -29,10 +29,10 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-record` | `--lui-space` |
-| `.lui-record-head` | `--lui-space` |
+| `.lui-record` | `--lui-space-4` |
+| `.lui-record-head` | `--lui-space-4` |
 | `.lui-record-actions` | `--lui-space` |
-| `.lui-record-fields` | `--lui-space-6`, `--lui-card`, `--lui-line`, `--lui-radius-lg` |
+| `.lui-record-fields` | `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg` |
 
 ## Documentation
 

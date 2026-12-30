@@ -816,7 +816,7 @@ pub const CSS: &str = r#"
    heading, one line of description and its fields; the fieldset stays for its semantics but
    draws no frame, and a hairline and space separate one section from the next. The form is
    its own container, so its layout follows the box it sits in, not the viewport. */
-.lui-form { container: lui-form / inline-size; display: grid; gap: var(--lui-space-6); max-width: 28rem; }
+.lui-form { container: lui-form / inline-size; display: grid; gap: var(--lui-space-4); max-width: 28rem; }
 .lui-form-inline { max-width: 48rem; }
 .lui-form-group { display: grid; gap: var(--lui-space-4); min-width: 0; margin: 0; padding: 0; border: 0; }
 fieldset.lui-form-group ~ fieldset.lui-form-group { padding-top: var(--lui-space-6); border-top: 1px solid var(--lui-line); }
@@ -835,7 +835,7 @@ fieldset.lui-form-group ~ fieldset.lui-form-group { padding-top: var(--lui-space
 /* .inline(): from 30rem, the label and its help in a column beside the field (Radix
    settings); the counter and error stay under the field. */
 @container lui-form (width >= 30rem) {
-  .lui-form-inline .lui-field { grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); column-gap: var(--lui-space-6); row-gap: var(--lui-space-1); }
+  .lui-form-inline .lui-field { grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); column-gap: var(--lui-space-4); row-gap: var(--lui-space-1); }
   .lui-form-inline .lui-field > * { grid-column: 2; }
   /* The label lines up with the text inside the field, its help under it; the control spans
      both rows, so help adds no empty row beside it. */

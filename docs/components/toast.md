@@ -22,7 +22,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-toasts` | `--lui-z-toast`, `--lui-space-6`, `--lui-space-3`, `--lui-space-4` |
+| `.lui-toasts` | `--lui-z-toast`, `--lui-space-4`, `--lui-space-3` |
 | `.lui-toast` | `--lui-muted`, `--lui-space-3`, `--lui-space-4`, `--lui-fg`, `--lui-popover`, `--lui-text-2`, `--lui-line`, `--lui-radius-lg`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-toast-duration`, `--lui-duration`, `--lui-ease-out`, `--lui-duration-slow`, `--lui-ease-spring`, `--lui-toast-dir` |
 | `.lui-toast-text` |  |
 | `.lui-toast-info` | `--lui-link` |

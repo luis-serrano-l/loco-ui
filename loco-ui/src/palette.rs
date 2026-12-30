@@ -398,11 +398,11 @@ pub const CSS: &str = r#"
 .lui-palette-shortcut { font: inherit; font-size: var(--lui-text-1); letter-spacing: 0.1em; color: var(--lui-muted); background: none; border: 0; padding: 0; }
 .lui-palette li a:hover, .lui-palette li a:focus-visible { background: var(--lui-primary); color: var(--lui-on-primary); outline: none; }
 .lui-palette li a:is(:hover, :focus-visible) > :is(.lui-icon, .lui-palette-shortcut) { color: inherit; }
-.lui-palette-empty { margin: 0; padding: var(--lui-space-6) 0; text-align: center; font-size: var(--lui-text-2); color: var(--lui-muted); }
+.lui-palette-empty { margin: 0; padding: var(--lui-space-4) 0; text-align: center; font-size: var(--lui-text-2); color: var(--lui-muted); }
 @media (max-width: 30rem) {
   .lui-palette-panel[popover] { width: 100%; margin: 0 0 auto; max-height: 85vh; border-width: 0 0 1px; border-radius: 0 0 var(--lui-radius-lg) var(--lui-radius-lg); }
 }
-.lui-palette-results { margin-top: calc(var(--lui-space) * 3); }
+.lui-palette-results { margin-top: var(--lui-space-4); }
 .lui-palette-results h2 { font-size: var(--lui-text-4); }
 "#;
 

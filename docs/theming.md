@@ -137,7 +137,7 @@ every surface in both schemes clears 4.5:1.
 | `--lui-radius-factor` | `1` | Every radius step is multiplied by it: `0` squares every corner, `1.5` rounds more. |
 | `--lui-radius-none`, `-1`, `-2`, `-3`, `-full` | 0, base − 2px, base, base + 4px, 9999px | `-1` buttons, inputs, chips and `<code>`; `-2` dialogs and popovers; `-3` cards, sheets and large panels; `-full` pills. The base is `Radius::base` (`0.5rem`). |
 | `--lui-space` | `8px` | The unit every gap, margin and padding is a multiple of; `Density::Compact` makes it `calc(8px * 0.85)`. |
-| `--lui-space-1` … `-16` | 4px steps | Steps 1, 2, 3, 4, 6, 8, 10, 12 and 16 are that many halves of the unit (Radix's nine spacing values): the `.gap(n)` of `ui.stack`, `ui.cluster`, `ui.grid` and `ui.split`. |
+| `--lui-space-1` … `-16` | Fibonacci steps | Steps 1, 2, 3, 4, 6, 8, 10, 12 and 16 are 0.5, 1, 1.5, 2.5, 4, 6.5, 10.5, 17 and 27.5 units: 4, 8, 12, 20, 32, 52, 84, 136 and 220px, each about 1.618 times the one before (`layout::SPACE_STEPS`). They are the `.gap(n)` and `.padding(n)` of `ui.stack`, `ui.cluster`, `ui.grid` and `ui.split`. Inside a control or between a label and its field: 4 or 8. Items in a group: 12. Card padding and grid gaps: 20. Between blocks: 32. Between sections: 52. |
 
 ### Depth, motion and stacking
 

@@ -137,6 +137,8 @@ fn finish(
     let html = rewrite(&html, "action=\"", names, up);
     let html = rewrite(&html, "src=\"", names, up);
     let html = languages(&html, page, up);
+    let html = crate::offline::disable(&html, needs_server(page.0));
+    let html = html.replacen("</head>", &format!("{}</head>", crate::offline::CSS), 1);
     let at = html
         .find("<main")
         .or_else(|| html.find("<body"))
@@ -151,9 +153,9 @@ fn finish(
 }
 
 /// Point every root-relative URL that names an exported page (or a gallery shot) at its file: the exact path and
-/// query if [`PATHS`] has it, else the first export of that route. Anything else (POST
-/// targets, `/lui/*`, `/table.csv`) stays as it is and fails on a static host, as the banner
-/// says.
+/// query if [`PATHS`] has it, else the export of that route when the link has no query. A
+/// link to anything else (`/table.csv`, a sort, a page number) is marked for
+/// [`crate::offline::disable`] to switch off.
 fn rewrite(html: &str, attr: &str, names: &[String], up: &str) -> String {
     let mut out = String::with_capacity(html.len());
     let mut rest = html;
@@ -163,37 +165,72 @@ fn rewrite(html: &str, attr: &str, names: &[String], up: &str) -> String {
         rest = &rest[start..];
         let end = rest.find('"').unwrap_or(rest.len());
         let url = &rest[..end];
-        out.push_str(&target(url, names, up).unwrap_or_else(|| url.to_string()));
+        let link = out.rfind('<').is_some_and(|i| out[i..].starts_with("<a "));
+        match target(url, names, up) {
+            Target::Page(file) => out.push_str(&file),
+            // A link that cannot work loses its `href`; `offline::disable` does the rest.
+            Target::Dead if link => {
+                out.truncate(out.len() - attr.len());
+                out.push_str(crate::offline::DEAD);
+                rest = &rest[(end + 1).min(rest.len())..];
+                continue;
+            }
+            // A form's `action` goes with the form; anything else is for the test to find.
+            Target::Dead | Target::Elsewhere => out.push_str(url),
+        }
         rest = &rest[end..];
     }
     out.push_str(rest);
     out
 }
 
+/// Where a URL of the served demo leads in the snapshot.
+enum Target {
+    /// Not the demo's: another site, a fragment, a relative file.
+    Elsewhere,
+    /// An exported file.
+    Page(String),
+    /// A route that is not exported, or an exported page asked with a query no export has
+    /// (a sort, a page number, a stage toggle): a static host would answer 404 or the page
+    /// unchanged.
+    Dead,
+}
+
 /// `up` is the way from the page's directory to the snapshot's root (`../` under `es/`):
 /// pages link to their own language's files, the shots are shared.
-fn target(url: &str, names: &[String], up: &str) -> Option<String> {
+fn target(url: &str, names: &[String], up: &str) -> Target {
     if !url.starts_with('/') || url.starts_with("//") {
-        return None;
+        return Target::Elsewhere;
     }
     // The gallery's shots, written beside the pages by `crate::examples::images`.
     if url.starts_with("/examples/") && url.ends_with(".png") {
-        return Some(format!("{up}{}", &url[1..]));
+        return Target::Page(format!("{up}{}", &url[1..]));
     }
     let url = url.replace("&amp;", "&");
     let (without_fragment, fragment) = match url.split_once('#') {
         Some((path, fragment)) => (path, format!("#{fragment}")),
         None => (url.as_str(), String::new()),
     };
-    let index = PATHS
-        .iter()
-        .position(|p| *p == without_fragment)
-        .or_else(|| {
-            PATHS
-                .iter()
-                .position(|p| route(p) == route(without_fragment))
-        })?;
-    Some(format!("{}.html{fragment}", names[index]))
+    let exact = PATHS.iter().position(|p| *p == without_fragment);
+    // A link to the bare route of a page exported with a query (`/button` for
+    // `/button?loading=1`) shows that page.
+    let bare = || {
+        (!without_fragment.contains('?'))
+            .then(|| PATHS.iter().position(|p| route(p) == without_fragment))
+            .flatten()
+    };
+    match exact.or_else(bare) {
+        Some(index) => Target::Page(format!("{}.html{fragment}", names[index])),
+        None => Target::Dead,
+    }
+}
+
+/// The words on the tag and in the tooltips of what is switched off.
+fn needs_server(language: &str) -> &'static str {
+    match language {
+        "es" => "Necesita el servidor",
+        _ => "Needs the server",
+    }
 }
 
 /// The language form (`site::header`) as links: each language's copy of this page, the
@@ -225,8 +262,8 @@ fn languages(html: &str, (current, name): (&str, &str), up: &str) -> String {
 fn banner(other: Option<&str>, baseline: bool) -> Markup {
     let ui = Ui::default();
     let body = html! {
-        p { "Forms, cookies and paging need the real server: clone the repository and run "
-            code { "cargo run -p demo" } ". Dialogs, popovers, disclosures and tooltips work here." }
+        p { "Forms, cookies, sorting and paging need the real server, so their buttons are switched off here and marked. Clone the repository and run "
+            code { "cargo run -p demo" } " to use them. Dialogs, popovers, disclosures and tooltips work here." }
         @if let Some(other) = other {
             p { a href={ (other) ".html" } {
                 @if baseline { "See this page as a current browser gets it." }
@@ -255,6 +292,31 @@ mod tests {
                 page.name
             );
             assert_eq!(page.html.matches("<script").count(), 0, "{}", page.name);
+            // Nothing asks the host for what it cannot do (M56): no form is sent, and no
+            // URL leaves the snapshot for the site's root.
+            // Tags only: the docs quote `<form method="post">` in their prose, escaped.
+            for tag in page
+                .html
+                .split('<')
+                .filter_map(|t| t.split_once('>'))
+                .map(|t| t.0)
+            {
+                for dead in [
+                    "method=\"post\"",
+                    "method=\"get\"",
+                    " action=\"",
+                    "formaction=\"",
+                    " href=\"/",
+                    " src=\"/",
+                ] {
+                    assert!(!tag.contains(dead), "{}: <{tag}>", page.name);
+                }
+            }
+            assert!(
+                page.html.contains(crate::offline::TAG),
+                "{}: no tag",
+                page.name
+            );
             assert!(
                 !page.html.contains(r#"class="lui-caps""#),
                 "{}: beacons",

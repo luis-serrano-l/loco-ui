@@ -320,7 +320,7 @@ pub const CSS: &str = r#"
 }
 .lui-drawer-panel:modal, .lui-drawer-panel:target {
   display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; height: 100dvh; max-height: none; width: min(var(--lui-drawer-size, 24rem), 85vw); z-index: var(--lui-z-drawer);
-  padding: var(--lui-space-6); box-shadow: var(--lui-shadow-lg), var(--lui-highlight);
+  padding: var(--lui-space-4); box-shadow: var(--lui-shadow-lg), var(--lui-highlight);
 }
 .lui-drawer-panel:target { box-shadow: var(--lui-shadow-lg), var(--lui-highlight), 0 0 0 100vmax var(--lui-overlay); }
 .lui-drawer-panel::backdrop { background: var(--lui-overlay); }
@@ -352,7 +352,7 @@ pub const CSS: &str = r#"
 /* The bottom sheet: a phone-width viewport. */
 @media (max-width: 30rem) {
   .lui-drawer-panel:not([data-side=top]):modal, .lui-drawer-panel:not([data-side=top]):target {
-    inset: auto 0 0 0; width: 100%; height: auto; max-height: 85vh; padding-top: var(--lui-space-8);
+    inset: auto 0 0 0; width: 100%; height: auto; max-height: 85vh; padding-top: var(--lui-space-6);
     border: 0; border-top: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg) var(--lui-radius-lg) 0 0;
   }
   .lui-drawer-panel:not([data-side=top]):modal::before, .lui-drawer-panel:not([data-side=top]):target::before {

@@ -977,10 +977,11 @@ async fn theme_builder_downloads_its_css() {
     );
 }
 
-/// A builder's status shows on its page and in the index: new ones are beta.
+/// The demo shows no status badge (M56): a yellow "beta" on 55 of 100 pages read as
+/// unfinished. The status stays in `props()`, the spec and the README matrix.
 #[tokio::test]
-async fn beta_builders_are_marked() {
-    let text = |path: &'static str| async move {
+async fn no_page_shows_a_status_badge() {
+    for path in ["/", "/chart", "/dialog"] {
         let res = router()
             .oneshot(Request::get(path).body(Body::empty()).unwrap())
             .await
@@ -988,18 +989,12 @@ async fn beta_builders_are_marked() {
         let bytes = axum::body::to_bytes(res.into_body(), usize::MAX)
             .await
             .unwrap();
-        String::from_utf8(bytes.to_vec()).unwrap()
-    };
-    let chart = text("/chart").await;
-    assert!(
-        chart.contains("<h1>Charts <span class=\"lui-badge lui-badge-warn\" data-tone=\"warn\">beta</span></h1>"),
-        "{chart}"
-    );
-    let dialog = text("/dialog").await;
-    assert!(!dialog.contains(">beta</span></h1>") && dialog.contains(">stable</span>"));
-    assert!(text("/").await.contains(
-        "href=\"/chart\">Charts</a> <span class=\"lui-badge lui-badge-warn\" data-tone=\"warn\">beta</span>"
-    ));
+        let html = String::from_utf8(bytes.to_vec()).unwrap();
+        assert!(
+            !html.contains(">beta</span>") && !html.contains(">stable</span>"),
+            "{path}"
+        );
+    }
 }
 
 /// The /table page holds two tables, the files and the playground's `try`: each reads and

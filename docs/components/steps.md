@@ -25,7 +25,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-steps` | `--lui-steps-dot`, `--lui-space-3`, `--lui-space-6`, `--lui-muted`, `--lui-text-2`, `--lui-space-1`, `--lui-gray-6` |
+| `.lui-steps` | `--lui-steps-dot`, `--lui-space-3`, `--lui-space-4`, `--lui-muted`, `--lui-text-2`, `--lui-space-1`, `--lui-gray-6` |
 | `.lui-steps-dot` | `--lui-steps-dot`, `--lui-gray-3`, `--lui-gray-11`, `--lui-text-1`, `--lui-primary`, `--lui-on-primary`, `--lui-danger`, `--lui-on-danger` |
 | `.lui-steps-label` | `--lui-steps-dot`, `--lui-space-2` |
 | `.lui-steps-title` | `--lui-text-1`, `--lui-muted`, `--lui-fg`, `--lui-danger`, `--lui-hit` |

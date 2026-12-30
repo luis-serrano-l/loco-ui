@@ -7,7 +7,7 @@
 | Class | Tokens it reads |
 |---|---|
 | `.lui-stream-pending` | `--lui-muted` |
-| `.lui-stream-section` | `--lui-line`, `--lui-radius-lg`, `--lui-space`, `--lui-card`, `--lui-shadow-sm`, `--lui-highlight` |
+| `.lui-stream-section` | `--lui-line`, `--lui-radius-lg`, `--lui-space-4`, `--lui-card`, `--lui-shadow-sm`, `--lui-highlight` |
 
 ## Platform
 

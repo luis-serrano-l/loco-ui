@@ -1512,7 +1512,7 @@ pub const CSS: &str = r#"
    container: .priority(2) columns hide under 30rem and .priority(3) under 48rem, their
    values then listed under the row's first cell. */
 .lui-table { container: lui-table / inline-size; }
-.lui-table-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lui-space); margin-bottom: calc(var(--lui-space) * 2); }
+.lui-table-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lui-space); margin-bottom: var(--lui-space-4); }
 .lui-table-filter { flex: 1; min-width: min(14rem, 100%); }
 .lui-table-filter form { display: flex; flex-wrap: wrap; gap: var(--lui-space); align-items: center; }
 .lui-table-filter-input { flex: 1; min-width: 8rem; max-width: 24rem; }
@@ -1591,7 +1591,7 @@ pub const CSS: &str = r#"
 .lui-table-detail[open] summary::before { content: "\25BE"; }
 .lui-table-detail-body { margin: 0.5rem 0 0.25rem 1.2em; font-size: var(--lui-text-2); color: var(--lui-muted); }
 .lui-table-detail-body > :last-child { margin-bottom: 0; }
-.lui-table-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lui-space); margin-top: calc(var(--lui-space) * 2); font-size: var(--lui-text-2); color: var(--lui-muted); }
+.lui-table-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lui-space); margin-top: var(--lui-space-4); font-size: var(--lui-text-2); color: var(--lui-muted); }
 .lui-table-skeleton td span { display: block; height: 1rem; margin: 0.125rem 0; border-radius: var(--lui-radius-sm); background: var(--lui-accent); animation: lui-table-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 @keyframes lui-table-pulse { 50% { opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .lui-table-skeleton td span { animation: none; } }

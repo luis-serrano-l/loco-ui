@@ -178,7 +178,7 @@ pub const CSS: &str = r#"
   background: linear-gradient(90deg, var(--lui-gray-4) 0 35%, var(--lui-gray-3) 50%, var(--lui-gray-4) 65% 100%) 0 0 / 300% 100% var(--lui-gray-4);
   animation: lui-skeleton-shimmer 1.6s ease-in-out infinite;
 }
-.lui-skeleton-heading { height: 1.5rem; width: 45%; margin-bottom: calc(var(--lui-space) * 0.5); }
+.lui-skeleton-heading { height: 1.5rem; width: 45%; margin-bottom: var(--lui-space-1); }
 .lui-skeleton-last { width: 60%; }
 .lui-skeleton-rect { max-width: 100%; border-radius: var(--lui-radius); }
 .lui-skeleton-media { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: var(--lui-space-3); }

@@ -223,7 +223,7 @@ pub const CSS: &str = r#"
 .lui-steps { container: lui-steps / inline-size; display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; --lui-steps-dot: 2rem; }
 .lui-steps > li {
   position: relative; flex: 1 0 100%; display: grid; grid-template-columns: var(--lui-steps-dot) minmax(0, 1fr); align-items: start;
-  column-gap: var(--lui-space-3); padding-bottom: var(--lui-space-6); max-width: none; color: var(--lui-muted); font-size: var(--lui-text-2);
+  column-gap: var(--lui-space-3); padding-bottom: var(--lui-space-4); max-width: none; color: var(--lui-muted); font-size: var(--lui-text-2);
 }
 .lui-steps > li:last-child { padding-bottom: 0; }
 .lui-steps-dot {

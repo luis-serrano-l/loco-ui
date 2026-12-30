@@ -105,10 +105,10 @@ impl Render for AuthPage<'_> {
 /// Styles for this block; included in [`crate::stylesheet`]. shadcn's login block: a 24rem
 /// card, centred.
 pub const CSS: &str = r#"
-.lui-auth { display: grid; justify-items: center; gap: calc(var(--lui-space) * 2); padding-block: calc(var(--lui-space) * 6); }
+.lui-auth { display: grid; justify-items: center; gap: var(--lui-space-4); padding-block: var(--lui-space-8); }
 .lui-auth-card {
-  box-sizing: border-box; width: min(24rem, 100%); display: grid; gap: calc(var(--lui-space) * 2);
-  padding: calc(var(--lui-space) * 3); background: var(--lui-card); border: 1px solid var(--lui-line);
+  box-sizing: border-box; width: min(24rem, 100%); display: grid; gap: var(--lui-space-4);
+  padding: var(--lui-space-4); background: var(--lui-card); border: 1px solid var(--lui-line);
   border-radius: var(--lui-radius-lg); box-shadow: var(--lui-shadow-xs);
 }
 .lui-auth-title { margin: 0; font-size: var(--lui-text-6); line-height: 2rem; font-weight: 600; }

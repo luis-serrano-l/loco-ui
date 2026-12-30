@@ -393,7 +393,7 @@ pub const CSS: &str = r#"
 .lui-wizard-progress { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lui-wizard-resume { padding: 0.75rem 1rem; font-size: var(--lui-text-2); border: 1px solid var(--lui-line); border-radius: var(--lui-radius); background: var(--lui-card); max-width: none; }
 .lui-wizard-form fieldset { min-width: 0; margin: 0; border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); padding: var(--lui-space-4); }
-@container lui-wizard (width >= 30rem) { .lui-wizard-form fieldset { padding: var(--lui-space-6); } }
+@container lui-wizard (width >= 30rem) { .lui-wizard-form fieldset { padding: var(--lui-space-4); } }
 .lui-wizard-form fieldset[aria-invalid=true] { border-color: var(--lui-danger); }
 .lui-wizard-form legend { padding: 0 0.5rem; font-weight: 600; }
 .lui-wizard-form label { display: block; margin: 0.75rem 0; font-size: var(--lui-text-2); }

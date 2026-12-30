@@ -300,7 +300,7 @@ pub const CSS: &str = r#"
 .lui-callout[data-variant=ghost] { background: transparent; border-color: transparent; padding-inline: 0; }
 /* Radix's sizes: 1 is tighter, 3 roomier with larger text. */
 .lui-callout[data-size="1"] { padding: var(--lui-space-2) var(--lui-space-3); column-gap: var(--lui-space-2); font-size: var(--lui-text-2); }
-.lui-callout[data-size="3"] { padding: var(--lui-space-4) var(--lui-space-6); column-gap: var(--lui-space-4); font-size: var(--lui-text-3); line-height: 1.5rem; }
+.lui-callout[data-size="3"] { padding: var(--lui-space-4) var(--lui-space-4); column-gap: var(--lui-space-4); font-size: var(--lui-text-3); line-height: 1.5rem; }
 .lui-callout > .lui-icon { grid-row: 1 / span 2; margin-top: 0.125rem; }
 .lui-callout > :not(.lui-icon) { grid-column: 2; margin: 0; }
 .lui-callout a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

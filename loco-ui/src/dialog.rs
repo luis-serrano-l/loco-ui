@@ -468,7 +468,7 @@ pub const CSS: &str = r#"
    heading size, the body in --lui-gray-11, actions at the end. The width is the viewport less a
    16px gutter either side, and a tall body scrolls inside while title and actions stay. */
 .lui-dialog dialog {
-  --lui-dialog-pad: var(--lui-space-6);
+  --lui-dialog-pad: var(--lui-space-4);
   box-sizing: border-box; width: calc(100% - 2rem); max-height: calc(100dvh - 2rem);
   background: var(--lui-popover); color: var(--lui-fg);
   border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg);
@@ -478,10 +478,10 @@ pub const CSS: &str = r#"
 .lui-dialog-form { display: flex; flex-direction: column; min-height: 0; }
 /* Server-opened (non-modal) dialogs sit in the flow; positioned so the close control anchors. */
 .lui-dialog dialog:not(:modal):not(:target) { position: relative; }
-.lui-dialog dialog.lui-dialog-sm { max-width: 20rem; --lui-dialog-pad: var(--lui-space-4); }
+.lui-dialog dialog.lui-dialog-sm { max-width: 20rem; }
 .lui-dialog dialog.lui-dialog-md { max-width: 32rem; }
 .lui-dialog dialog.lui-dialog-lg { max-width: 42rem; }
-.lui-dialog dialog.lui-dialog-xl { max-width: 56rem; --lui-dialog-pad: var(--lui-space-8); }
+.lui-dialog dialog.lui-dialog-xl { max-width: 56rem; --lui-dialog-pad: var(--lui-space-6); }
 .lui-dialog dialog::backdrop { background: var(--lui-overlay); }
 .lui-dialog dialog h2 { margin-top: 0; }
 .lui-dialog-title { flex: none; font-size: var(--lui-text-5); line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 2.5rem var(--lui-space-2) 0; }
@@ -489,7 +489,7 @@ pub const CSS: &str = r#"
 .lui-dialog-body > :first-child { margin-top: 0; }
 .lui-dialog-body > :last-child { margin-bottom: 0; }
 .lui-dialog-body label { color: var(--lui-fg); }
-.lui-dialog-actions { flex: none; display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; gap: var(--lui-space-3); margin: var(--lui-space-6) 0 0; }
+.lui-dialog-actions { flex: none; display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; gap: var(--lui-space-3); margin: var(--lui-space-4) 0 0; }
 /* The close × is a ghost icon button in the corner (44px itself on a coarse pointer, where
    the small control height is --lui-hit), 70% opacity until hovered. */
 .lui-dialog-close { position: absolute; top: var(--lui-space-3); inset-inline-end: var(--lui-space-3); opacity: 0.7; }

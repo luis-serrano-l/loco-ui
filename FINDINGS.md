@@ -1251,3 +1251,17 @@ gaps found, and what came of them:
 - **A lockfile hides this kind of break.** Nothing in CI builds against the newest Loco.
   A scheduled job that runs the installer test after `cargo update -p loco-rs` would have
   caught it; not built yet.
+
+### M56 · A static export and a spacing scale, 2026-12-30
+
+- **A static host turns every form into a dead end.** GitHub Pages answers a POST with 405
+  and ignores the query of a GET form, so 198 post forms and 126 query forms in the export
+  did nothing or broke. No HTML attribute says "this form goes nowhere": the export sets
+  `method="dialog"` (Enter in a field then does nothing outside a dialog) and disables the
+  submit buttons. A link has no `disabled`; the export removes `href` and sets
+  `aria-disabled="true"`, which keeps it in the reading order and out of the tab order.
+- **Not everything suits a ratio scale.** Moving 24px to 32 loosened forms, dialogs and
+  drawers; they took 20. Control heights, table cells and menus sit on steps that did not
+  move or on literals. The exceptions are in the M56 note of the ROADMAP.
+- **Blitz has no `@container`**, so its shots show only the narrow base; the before and
+  after comparison was done in Firefox.

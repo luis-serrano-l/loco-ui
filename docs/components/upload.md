@@ -34,7 +34,7 @@
 |---|---|
 | `.lui-upload` | `--lui-space-3` |
 | `.lui-upload-form` | `--lui-space-2` |
-| `.lui-upload-drop` | `--lui-space-1`, `--lui-space-6`, `--lui-space-4`, `--lui-input`, `--lui-radius-lg`, `--lui-bg`, `--lui-duration-fast`, `--lui-gray-8`, `--lui-gray-2`, `--lui-ring`, `--lui-brand-2`, `--lui-space-10` |
+| `.lui-upload-drop` | `--lui-space-1`, `--lui-space-4`, `--lui-input`, `--lui-radius-lg`, `--lui-bg`, `--lui-duration-fast`, `--lui-gray-8`, `--lui-gray-2`, `--lui-ring`, `--lui-brand-2`, `--lui-space-6` |
 | `.lui-upload-tile` | `--lui-space-2`, `--lui-line`, `--lui-bg`, `--lui-muted` |
 | `.lui-upload-title` | `--lui-text-2` |
 | `.lui-upload-hint` | `--lui-text-1`, `--lui-muted` |

@@ -253,7 +253,7 @@ pub const CSS: &str = r#"
 .lui-accordion-summary { display: block; font-weight: 400; font-size: var(--lui-text-2); color: var(--lui-muted); margin-top: 0.15rem; }
 .lui-accordion-trigger[data-state="open"] .lui-accordion-summary { display: none; }
 .lui-accordion-body { padding: 0 0 1rem; font-size: var(--lui-text-2); }
-.lui-accordion-controls { display: flex; gap: calc(var(--lui-space) * 2); margin: 0; max-width: none; padding: 0 0 0.5rem; font-size: var(--lui-text-2); border-bottom: 1px solid var(--lui-line); }
+.lui-accordion-controls { display: flex; gap: var(--lui-space-4); margin: 0; max-width: none; padding: 0 0 0.5rem; font-size: var(--lui-text-2); border-bottom: 1px solid var(--lui-line); }
 /* A nested accordion sits inside a body, indented. */
 .lui-accordion .lui-accordion { margin: 0.5rem 0 0 1rem; }
 .lui-accordion .lui-accordion .lui-accordion-item:last-child { border-bottom: 0; }

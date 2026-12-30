@@ -37,7 +37,7 @@ pub(crate) const PREVIEWS: &[super::Preview] = &[("/dashboard", stats), ("/banne
 
 fn feedback(ui: &Ui) -> Markup {
     lui! {
-        Stack gap=6 {
+        Stack gap=4 {
             // code: /feedback
             Alert("Heads up") description="Deploys pause at 18:00 on Fridays.";
             Alert("Payment failed") danger description="The card was declined. Try another one.";

@@ -26,7 +26,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-error-page` | `--lui-space`, `--lui-muted` |
+| `.lui-error-page` | `--lui-space`, `--lui-space-8`, `--lui-muted` |
 | `.lui-error-page-status` | `--lui-text-9`, `--lui-fg` |
 
 ## Documentation

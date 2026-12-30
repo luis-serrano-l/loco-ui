@@ -45,7 +45,7 @@
 | `.lui-combobox-list` | `--lui-space-1`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-text-2`, `--lui-space-2`, `--lui-radius-sm`, `--lui-primary`, `--lui-on-primary`, `--lui-hit` |
 | `.lui-combobox-chosen` | `--lui-space-2`, `--lui-radius-sm`, `--lui-hit` |
 | `.lui-combobox-picked` | `--lui-muted`, `--lui-text-1` |
-| `.lui-combobox-empty` | `--lui-space-6` |
+| `.lui-combobox-empty` | `--lui-space-4` |
 | `.lui-combobox-create` | `--lui-space-1` |
 
 ## Platform

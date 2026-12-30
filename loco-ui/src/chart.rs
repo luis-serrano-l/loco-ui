@@ -385,7 +385,7 @@ pub const CSS: &str = r#"
    The SVG scales with its box; in a narrow chart (its own container) every other x label
    goes and the text is drawn larger, so it stays readable after the scaling. */
 .lui-chart { margin: 0; }
-figure.lui-chart { container: lui-chart / inline-size; margin-block: var(--lui-space-6); }
+figure.lui-chart { container: lui-chart / inline-size; margin-block: var(--lui-space-4); }
 .lui-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .lui-chart-legend { display: flex; align-items: center; gap: var(--lui-space-2); margin-bottom: var(--lui-space-2); font-size: var(--lui-text-2); color: var(--lui-muted); }
 .lui-chart-swatch { width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--lui-primary); }

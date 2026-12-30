@@ -44,15 +44,15 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-dialog` | `--lui-space-2`, `--lui-space-6`, `--lui-popover`, `--lui-fg`, `--lui-line`, `--lui-radius-lg`, `--lui-dialog-pad`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-z-dialog`, `--lui-duration`, `--lui-ease-out`, `--lui-duration-slow`, `--lui-ease-spring` |
+| `.lui-dialog` | `--lui-space-2`, `--lui-space-4`, `--lui-popover`, `--lui-fg`, `--lui-line`, `--lui-radius-lg`, `--lui-dialog-pad`, `--lui-shadow-lg`, `--lui-highlight`, `--lui-overlay`, `--lui-z-dialog`, `--lui-duration`, `--lui-ease-out`, `--lui-duration-slow`, `--lui-ease-spring` |
 | `.lui-dialog-form` |  |
-| `.lui-dialog-sm` | `--lui-space-4` |
+| `.lui-dialog-sm` |  |
 | `.lui-dialog-md` |  |
 | `.lui-dialog-lg` |  |
-| `.lui-dialog-xl` | `--lui-space-8` |
+| `.lui-dialog-xl` | `--lui-space-6` |
 | `.lui-dialog-title` | `--lui-text-5`, `--lui-space-2` |
 | `.lui-dialog-body` | `--lui-text-2`, `--lui-muted`, `--lui-fg` |
-| `.lui-dialog-actions` | `--lui-space-3`, `--lui-space-6` |
+| `.lui-dialog-actions` | `--lui-space-3`, `--lui-space-4` |
 | `.lui-dialog-close` | `--lui-space-3` |
 | `.lui-dialog-description` | `--lui-space-3`, `--lui-text-2`, `--lui-leading-2`, `--lui-muted` |
 | `.lui-dialog-footer` | `--lui-space-2`, `--lui-text-2` |

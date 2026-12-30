@@ -218,7 +218,7 @@ impl Render for ContextMenu<'_> {
 
 /// Styles for this component; included in [`crate::stylesheet`].
 pub const CSS: &str = r#"
-.lui-context-menu { position: relative; display: flex; align-items: flex-start; gap: var(--lui-space); padding: calc(var(--lui-space) * 1.5); border: 1px solid var(--lui-line); border-radius: var(--lui-radius); background: var(--lui-card); }
+.lui-context-menu { position: relative; display: flex; align-items: flex-start; gap: var(--lui-space); padding: var(--lui-space-3); border: 1px solid var(--lui-line); border-radius: var(--lui-radius); background: var(--lui-card); }
 .lui-context-menu-body { flex: 1; min-width: 0; }
 .lui-context-menu-body > :first-child { margin-top: 0; }
 .lui-context-menu-body > :last-child { margin-bottom: 0; }

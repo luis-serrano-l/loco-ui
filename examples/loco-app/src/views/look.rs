@@ -63,10 +63,10 @@ main { max-width: 76rem; padding-top: var(--lui-space-6); }
 .notes-side { position: sticky; top: var(--lui-space-6); }
 .notes-landing { max-width: 44rem; margin: 10vh auto 0; text-align: center; }
 .notes-landing h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 var(--lui-space-4); }
-.notes-landing p { margin: 0 auto var(--lui-space-8); color: var(--lui-muted); font-size: 1.125rem; }
+.notes-landing p { margin: 0 auto var(--lui-space-6); color: var(--lui-muted); font-size: 1.125rem; }
 .notes-landing .lui-cluster { justify-content: center; }
-.notes-features { margin-top: var(--lui-space-16); text-align: start; }
-.notes-section { margin-top: var(--lui-space-10); }
+.notes-features { margin-top: var(--lui-space-8); text-align: start; }
+.notes-section { margin-top: var(--lui-space-6); }
 .notes-section > h2, .notes-section > .notes-bar > h2 { font-size: 1rem; margin: 0 0 var(--lui-space-3); }
 "#;
 

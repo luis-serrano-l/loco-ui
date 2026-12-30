@@ -31,7 +31,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-pricing-page` | `--lui-space-8` |
+| `.lui-pricing-page` | `--lui-space-6` |
 | `.lui-pricing-page-head` |  |
 | `.lui-pricing-page-description` | `--lui-space-2`, `--lui-muted` |
 | `.lui-pricing-page-tier` |  |

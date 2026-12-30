@@ -895,7 +895,7 @@ fn component_page(ui: &Ui, component: &Entry, body: Markup) -> Markup {
         html! { div class="lui-stage" data-theme=[theme] data-width=(width) { div class="lui-stage-frame" { (body) } } }
     };
     html! {
-        (title_bar(ui, true, html! { (component.title) @if beta(component.href) { " " (ui.badge("beta").warn()) } }))
+        (title_bar(ui, true, html! { (component.title) }))
         p class="lui-lede" { (component.what) }
         p class="lui-built" { "Built on " @for feature in component.built_on.split(", ") { code { (feature) } " " } }
         (stage_tools(ui, width, both))
@@ -947,13 +947,6 @@ fn stage_tools(ui: &Ui, width: &str, both: bool) -> Markup {
     }
 }
 
-/// Whether a component page shows a builder whose API is still beta.
-fn beta(href: &str) -> bool {
-    CODE.iter()
-        .find(|h| h.0 == href)
-        .is_some_and(|h| h.3.iter().any(|b| b.status == loco_ui::props::Status::Beta))
-}
-
 /// `text` with each `` `span` `` as `<code>`, as rustdoc shows it.
 fn inline_code(text: &str) -> Markup {
     html! { @for (i, part) in text.split('`').enumerate() { @if i % 2 == 1 { code { (part) } } @else { (part) } } }
@@ -976,7 +969,6 @@ fn props(ui: &Ui, builders: &[&loco_ui::props::Component]) -> Markup {
                     summary {
                         code { (b.lui()) }
                         @for call in b.calls { " " code { (call) } }
-                        " " (ui.badge(b.status.as_str()).outline())
                         span { (b.props.len()) @if b.props.len() == 1 { " prop" } @else { " props" } }
                     }
                     @if !b.props.is_empty() {
@@ -1091,7 +1083,7 @@ async fn index(ui: Ui) -> Page {
                     @if groups.len() > 1 { h3 { (group) } }
                     ul { @for c in COMPONENTS.iter().filter(|c| c.group == *group) {
                         li class=[wide(c.href).then_some("lui-index-wide")] {
-                            p { a href=(c.href) { (c.title) } @if beta(c.href) { " " (ui.badge("beta").warn()) } }
+                            p { a href=(c.href) { (c.title) } }
                             p class="lui-note" { (c.what) }
                             div class="lui-index-stage" { @if let Some((_, preview)) = previews.iter().find(|p| p.0 == c.href) { (preview) } }
                         }
@@ -1211,14 +1203,14 @@ pub const CSS: &str = r#"
 /* The site header above every page: the name and what it is. */
 .lui-site-header {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem;
-  max-width: 52rem; margin: 0 auto; padding: calc(var(--lui-space) * 2);
+  max-width: 52rem; margin: 0 auto; padding: var(--lui-space-4);
   color: var(--lui-muted);
 }
 .lui-site-header > a { color: var(--lui-fg); text-decoration: none; font-size: 1rem; letter-spacing: -0.01em; }
 .lui-site-header > span { font-size: 0.875rem; }
 .lui-site-header strong { font-weight: 600; }
 /* The header's links and its search box (the command palette), pushed to the end of the row. */
-.lui-site-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-inline-start: auto; font-size: 0.875rem; }
+.lui-site-links { display: flex; flex-wrap: wrap; gap: var(--lui-space-1) var(--lui-space-3); margin-inline-start: auto; font-size: 0.875rem; }
 .lui-site-links a { color: var(--lui-muted); text-decoration: none; }
 .lui-site-links a:hover { color: var(--lui-fg); }
 .lui-site-header > .lui-palette { align-self: center; }
@@ -1228,8 +1220,8 @@ pub const CSS: &str = r#"
 .lui-doc-grid { display: grid; gap: var(--lui-space-6); }
 .lui-doc-body { min-width: 0; max-width: 46rem; }
 .lui-doc-body > :first-child { margin-top: 0; }
-.lui-doc-body h2 { margin-top: 2.5rem; }
-.lui-doc-body h3 { margin-top: 1.75rem; }
+.lui-doc-body h2 { margin-top: var(--lui-space-6); }
+.lui-doc-body h3 { margin-top: var(--lui-space-4); }
 .lui-doc-body :not(pre) > code { overflow-wrap: anywhere; }
 .lui-doc-toc { font-size: 0.875rem; }
 .lui-doc-toc > p { margin: 0 0 var(--lui-space-2); color: var(--lui-muted); font-weight: 500; }
@@ -1239,7 +1231,7 @@ pub const CSS: &str = r#"
 .lui-doc-toc .lui-doc-toc-sub { padding-inline-start: var(--lui-space-3); }
 @container lui-doc (width >= 48rem) {
   .lui-doc-grid { grid-template-columns: minmax(0, 1fr) 13rem; }
-  .lui-doc-toc { grid-column: 2; grid-row: 1; position: sticky; top: var(--lui-space-4); max-height: calc(100vh - var(--lui-space-8)); overflow-y: auto; }
+  .lui-doc-toc { grid-column: 2; grid-row: 1; position: sticky; top: var(--lui-space-4); max-height: calc(100vh - var(--lui-space-4) * 2); overflow-y: auto; }
   .lui-doc-body { grid-column: 1; grid-row: 1; }
 }
 /* The docs' own tables (props, reference, markdown, tokens, capabilities): the base every
@@ -1251,7 +1243,7 @@ pub const CSS: &str = r#"
 .lui-doc-table table { border-collapse: collapse; font-size: 0.875rem; }
 .lui-doc-table th, .lui-doc-table td { text-align: left; vertical-align: top; padding: 0.375rem 0.75rem; border-bottom: 1px solid var(--lui-line); }
 .lui-doc-table th { color: var(--lui-muted); font-weight: 500; }
-.lui-doc-source { margin-top: var(--lui-space-8); }
+.lui-doc-source { margin-top: var(--lui-space-6); }
 .lui-example-shot { display: block; width: 100%; height: auto; border: 1px solid var(--lui-line); border-radius: var(--lui-radius); }
 /* A code block (docs and snippets): the copy button the script shows sits in its corner. */
 .lui-doc-code { position: relative; margin: var(--lui-space-4) 0; max-width: none; border: 1px solid var(--lui-line); border-radius: var(--lui-radius); background: var(--lui-surface); }
@@ -1290,7 +1282,7 @@ pub const CSS: &str = r#"
 .lui-reference .lui-props-scroll { border-top: 0; margin-bottom: var(--lui-space-3); }
 .lui-reference td:first-child { white-space: nowrap; }
 /* The dashed boxes on the layout page. */
-.lui-layout-tile { padding: calc(var(--lui-space) * 1.5); border: 1px dashed var(--lui-input); border-radius: var(--lui-radius-sm); background: var(--lui-surface); font-size: 0.875rem; }
+.lui-layout-tile { padding: var(--lui-space-3); border: 1px dashed var(--lui-input); border-radius: var(--lui-radius-sm); background: var(--lui-surface); font-size: 0.875rem; }
 .lui-yes { color: var(--lui-ok); font-weight: 600; }
 .lui-no { color: var(--lui-danger); font-weight: 600; }
 /* Demo shell, after the shadcn docs: the sidebar of every component beside the page, a
@@ -1301,13 +1293,13 @@ pub const CSS: &str = r#"
 /* The frame: from 60rem the component list is a sticky column beside a readable page (the
    index spreads wider); narrower, it follows a closed <details> that hides it until opened,
    so it is a plain <nav> of links either way and needs no script. */
-/* Wider than <main> (52rem): the frame spreads to 84rem, centred, by negative margins (not
+/* Wider than <main> (52rem): the frame spreads to 85rem, centred, by negative margins (not
    :has(), which Blitz lacks: FINDINGS, M34); the header follows where :has() works. */
 .lui-site {
-  display: grid; gap: calc(var(--lui-space) * 3); width: min(84rem, calc(100vw - 2rem));
-  margin-inline: calc((100% - min(84rem, calc(100vw - 2rem))) / 2);
+  display: grid; gap: var(--lui-space-4); width: min(85rem, calc(100vw - 2rem));
+  margin-inline: calc((100% - min(85rem, calc(100vw - 2rem))) / 2);
 }
-body:has(.lui-site) > .lui-site-header { max-width: 84rem; }
+body:has(.lui-site) > .lui-site-header { max-width: 85rem; }
 .lui-site-main { min-width: 0; }
 .lui-site-menu > summary { display: flex; width: 100%; justify-content: space-between; list-style: none; }
 .lui-site-menu > summary::-webkit-details-marker { display: none; }
@@ -1318,21 +1310,21 @@ body:has(.lui-site) > .lui-site-header { max-width: 84rem; }
   .lui-site-menu:not([open]) ~ .lui-sidebar { display: none; }
 }
 @media (min-width: 60rem) {
-  .lui-site { grid-template-columns: 14rem minmax(0, 1fr); gap: calc(var(--lui-space) * 6); align-items: start; }
+  .lui-site { grid-template-columns: 14rem minmax(0, 1fr); gap: var(--lui-space-8); align-items: start; }
   .lui-site-menu { display: none; }
   .lui-site-nav {
-    position: sticky; top: calc(var(--lui-space) * 2); max-height: calc(100vh - var(--lui-space) * 4); overflow-y: auto;
+    position: sticky; top: var(--lui-space-4); max-height: calc(100vh - var(--lui-space-4) * 2); overflow-y: auto;
     scrollbar-width: thin; scrollbar-color: var(--lui-line) transparent;
   }
   .lui-site-main:not(.lui-site-wide) { max-width: 56rem; }
 }
 /* The title with the toolbar (languages, theme) on its row; the toolbar goes under the title
    when they do not fit side by side. */
-.lui-title-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--lui-space) calc(var(--lui-space) * 2); margin: 0 0 0.75rem; }
+.lui-title-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--lui-space) var(--lui-space-4); margin: 0 0 0.75rem; }
 .lui-title-bar h1 { margin: 0; }
 .lui-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lui-space); }
-.lui-popover-row { display: flex; justify-content: space-between; gap: var(--lui-space); margin-bottom: calc(var(--lui-space) * 2); }
-.lui-back { display: inline-block; margin-bottom: calc(var(--lui-space) * 2); color: var(--lui-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+.lui-popover-row { display: flex; justify-content: space-between; gap: var(--lui-space); margin-bottom: var(--lui-space-4); }
+.lui-back { display: inline-block; margin-bottom: var(--lui-space-4); color: var(--lui-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
 .lui-back::before { content: "\2190"; margin-right: 0.35em; }
 .lui-back:hover { color: var(--lui-fg); }
 .lui-lede { font-size: 1.125rem; line-height: 1.75rem; color: var(--lui-muted); margin-bottom: 1rem; }
@@ -1345,14 +1337,14 @@ body:has(.lui-site) > .lui-site-header { max-width: 84rem; }
 /* A component page's plate: the live component on a stage, the code that drew it joined
    underneath. One per page; no transform, overflow or contain on the stage, so dialogs,
    drawers and toasts still escape it. */
-.lui-plate { margin: 0 0 2rem; }
+.lui-plate { margin: 0 0 var(--lui-space-6); }
 .lui-stage {
-  padding: calc(var(--lui-space) * 5) calc(var(--lui-space) * 4); background: var(--lui-gray-2);
+  padding: var(--lui-space-6) var(--lui-space-6); background: var(--lui-gray-2);
   border-radius: var(--lui-radius-lg) var(--lui-radius-lg) 0 0;
 }
 .lui-stage > :last-child { margin-bottom: 0; }
 .lui-stage h2:first-child { margin-top: 0; }
-@media (max-width: 40rem) { .lui-stage { padding: calc(var(--lui-space) * 3) calc(var(--lui-space) * 2); } }
+@media (max-width: 40rem) { .lui-stage { padding: var(--lui-space-3); } }
 .lui-snippet {
   margin: 0; max-width: none; overflow: hidden;
   border: 1px solid var(--lui-line); border-radius: 0 0 var(--lui-radius-lg) var(--lui-radius-lg);
@@ -1360,11 +1352,11 @@ body:has(.lui-site) > .lui-site-header { max-width: 84rem; }
 }
 .lui-snippet figcaption {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem;
-  padding: 0.5rem calc(var(--lui-space) * 2); border-bottom: 1px solid var(--lui-line);
+  padding: 0.5rem var(--lui-space-4); border-bottom: 1px solid var(--lui-line);
   color: var(--lui-muted); font-size: 0.75rem;
 }
 .lui-snippet figcaption span:first-child { color: var(--lui-fg); font-weight: 500; font-family: var(--lui-font-mono); }
-.lui-snippet pre { margin: 0; padding: calc(var(--lui-space) * 2); overflow-x: auto; scrollbar-color: var(--lui-line) transparent; line-height: 1.7; tab-size: 4; }
+.lui-snippet pre { margin: 0; padding: var(--lui-space-4); overflow-x: auto; scrollbar-color: var(--lui-line) transparent; line-height: 1.7; tab-size: 4; }
 .lui-snippet pre code { background: none; border: 0; padding: 0; font-size: 0.8125rem; color: var(--lui-fg); }
 /* Highlighted Rust in the status colours, as a GitHub-like theme: keywords in danger, strings
    in ok, numbers and types in warn, comments muted, macros bold. */
@@ -1375,13 +1367,13 @@ body:has(.lui-site) > .lui-site-header { max-width: 84rem; }
 .lui-hl-m { color: var(--lui-fg); font-weight: 600; }
 .lui-hl-f { color: var(--lui-fg); }
 /* The demo's props tables under the snippet: one <details> per builder. */
-.lui-theme-builder { display: grid; gap: calc(var(--lui-space) * 2); max-width: none; }
+.lui-theme-builder { display: grid; gap: var(--lui-space-4); max-width: none; }
 .lui-theme-builder fieldset > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--lui-space); }
-.lui-theme-builder fieldset { margin: 0; padding: calc(var(--lui-space) * 2); border: 1px solid var(--lui-line); border-radius: var(--lui-radius); }
-.lui-theme-previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: calc(var(--lui-space) * 2); margin-block: calc(var(--lui-space) * 2); }
-.lui-theme-preview { padding: calc(var(--lui-space) * 2); background: var(--lui-bg); color: var(--lui-fg); border: 1px solid var(--lui-line); border-radius: var(--lui-radius); }
+.lui-theme-builder fieldset { margin: 0; padding: var(--lui-space-4); border: 1px solid var(--lui-line); border-radius: var(--lui-radius); }
+.lui-theme-previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: var(--lui-space-4); margin-block: var(--lui-space-4); }
+.lui-theme-preview { padding: var(--lui-space-4); background: var(--lui-bg); color: var(--lui-fg); border: 1px solid var(--lui-line); border-radius: var(--lui-radius); }
 /* The builder's depth row: a tile per shadow step, then the primary gradient. */
-.lui-theme-depth { display: flex; flex-wrap: wrap; gap: calc(var(--lui-space) * 2); margin-top: calc(var(--lui-space) * 3); }
+.lui-theme-depth { display: flex; flex-wrap: wrap; gap: var(--lui-space-4); margin-top: var(--lui-space-4); }
 .lui-theme-depth span { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--lui-radius); background: var(--lui-card); color: var(--lui-muted); font-size: 0.75rem; }
 .lui-theme-depth .lui-theme-gradient { background: var(--lui-primary); background-image: var(--lui-gradient-primary); box-shadow: var(--lui-shadow-sm), var(--lui-highlight); }
 .lui-props { max-width: none; margin: 0 0 2rem; }
@@ -1402,10 +1394,10 @@ body:has(.lui-site) > .lui-site-header { max-width: 84rem; }
 .lui-props td:nth-child(6) { min-width: 16rem; }
 .lui-props td:nth-child(7) { white-space: nowrap; }
 .lui-index { max-width: none; }
-.lui-index h2 { margin: 3rem 0 0.25rem; font-size: 1.5rem; line-height: 2rem; }
-.lui-index-layer { margin: 0 0 1rem; color: var(--lui-muted); font-size: 0.875rem; }
-.lui-index h3 { margin: 1.5rem 0 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--lui-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.lui-index > ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.lui-index h2 { margin: var(--lui-space-8) 0 var(--lui-space-1); font-size: 1.5rem; line-height: 2rem; }
+.lui-index-layer { margin: 0 0 var(--lui-space-3); color: var(--lui-muted); font-size: 0.875rem; }
+.lui-index h3 { margin: var(--lui-space-4) 0 var(--lui-space-3); font-size: 0.875rem; font-weight: 500; color: var(--lui-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.lui-index > ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--lui-space-4); }
 /* Each component is a card: its name (the link to its page), what it is for, and the
    component itself, live, on a small stage. Widgets, blocks and flows take the whole row. */
 .lui-index > ul > li {
@@ -1418,7 +1410,7 @@ body:has(.lui-site) > .lui-site-header { max-width: 84rem; }
 .lui-index > ul > li > p:first-child > a { font-size: 1rem; font-weight: 600; line-height: 1.5rem; color: var(--lui-fg); text-decoration: none; }
 .lui-index > ul > li > p:first-child > a:hover { text-decoration: underline; }
 .lui-index-stage {
-  min-width: 0; margin-top: 0.75rem; padding: calc(var(--lui-space) * 3) calc(var(--lui-space) * 2);
+  min-width: 0; margin-top: 0.75rem; padding: var(--lui-space-4) var(--lui-space-4);
   background: var(--lui-bg); border: 1px solid var(--lui-line); border-radius: var(--lui-radius);
 }
 .lui-index-stage > :last-child { margin-bottom: 0; }

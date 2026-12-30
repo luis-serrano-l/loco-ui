@@ -267,14 +267,14 @@ pub const CSS: &str = r#"
 .lui-upload { container: lui-upload / inline-size; display: grid; gap: var(--lui-space-3); max-width: 32rem; }
 .lui-upload-form { display: grid; gap: var(--lui-space-2); justify-items: start; }
 .lui-upload-drop {
-  display: grid; justify-items: center; gap: var(--lui-space-1); width: 100%; box-sizing: border-box; padding: var(--lui-space-6) var(--lui-space-4);
+  display: grid; justify-items: center; gap: var(--lui-space-1); width: 100%; box-sizing: border-box; padding: var(--lui-space-4);
   text-align: center; cursor: pointer; font-weight: 400;
   border: 1px dashed var(--lui-input); border-radius: var(--lui-radius-lg); background: var(--lui-bg);
   transition: border-color var(--lui-duration-fast), background-color var(--lui-duration-fast);
 }
 .lui-upload-drop:hover { border-color: var(--lui-gray-8); background: var(--lui-gray-2); }
 .lui-upload-drop:focus-within { border-color: var(--lui-ring); background: var(--lui-brand-2); }
-@container lui-upload (width >= 30rem) { .lui-upload-drop { padding: var(--lui-space-10) var(--lui-space-6); } }
+@container lui-upload (width >= 30rem) { .lui-upload-drop { padding: var(--lui-space-6); } }
 .lui-upload-tile {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--lui-space-2);
   border: 1px solid var(--lui-line); border-radius: 50%; background: var(--lui-bg); color: var(--lui-muted);
