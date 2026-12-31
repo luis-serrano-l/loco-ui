@@ -100,9 +100,10 @@
 |---|---|
 | `.lui-switch` | `--lui-on-primary`, `--lui-duration-fast`, `--lui-ease-spring`, `--lui-gray-5`, `--lui-gray-6`, `--lui-shadow-xs`, `--lui-duration`, `--lui-primary`, `--lui-gray-4` |
 | `.lui-field` | `--lui-text-2`, `--lui-danger`, `--lui-control-h-sm`, `--lui-control-h-lg`, `--lui-text-3`, `--lui-brand-3` |
+| `.lui-error` | `--lui-danger`, `--lui-text-2` |
+| `.lui-radio-group-text` |  |
 | `.lui-radio-group-option` | `--lui-space-3`, `--lui-space-4`, `--lui-input`, `--lui-radius`, `--lui-bg`, `--lui-duration-fast`, `--lui-gray-8`, `--lui-primary`, `--lui-ring`, `--lui-gray-2`, `--lui-gray-11`, `--lui-hit` |
 | `.lui-field-count` | `--lui-muted`, `--lui-text-1` |
-| `.lui-error` | `--lui-danger`, `--lui-text-2` |
 | `.lui-input-slots` | `--lui-space-2`, `--lui-control-h`, `--lui-muted`, `--lui-text-2`, `--lui-input`, `--lui-radius-sm`, `--lui-duration-fast`, `--lui-fg`, `--lui-ring`, `--lui-danger`, `--lui-gray-2`, `--lui-gray-6`, `--lui-control-h-sm`, `--lui-control-h-lg`, `--lui-text-3`, `--lui-brand-3` |
 | `.lui-input-leading` |  |
 | `.lui-input-trailing` |  |
@@ -110,7 +111,6 @@
 | `.lui-radio-group` | `--lui-text-2`, `--lui-danger` |
 | `.lui-radio-group-options` | `--lui-space-3` |
 | `.lui-radio-group-description` | `--lui-muted`, `--lui-text-2` |
-| `.lui-radio-group-text` |  |
 | `.lui-field-optional` | `--lui-muted` |
 | `.lui-input-group` | `--lui-control-h`, `--lui-input`, `--lui-radius-sm`, `--lui-text-2`, `--lui-duration-fast`, `--lui-ring`, `--lui-danger`, `--lui-gray-2`, `--lui-gray-6`, `--lui-hit` |
 | `.lui-input-group-prefix` | `--lui-muted`, `--lui-gray-2`, `--lui-input`, `--lui-radius-sm` |

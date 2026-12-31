@@ -70,8 +70,9 @@ a body and a footer: shadcn's Card, in Radix Themes Card's variants (surface, `.
 `.ghost()`) and three of its sizes (`.size(..)`, the padding). Settings panels, pricing
 tiers, sign-in boxes.
 
-**Platform features:** plain `<div>`s and a heading; the header is a grid, so an action
-put in `.header(..)` sits at the top right beside the title. Four opt-in showpiece
+**Platform features:** plain `<div>`s and a heading; the header is a wrapping flex row (title and description a grid inside it), so an
+action put in `.header(..)` sits at the top right beside the title and drops under it
+when there is no room. Four opt-in showpiece
 effects, CSS only, each off under `prefers-reduced-motion: reduce` where it moves:
 - `.beam()`: a light running round the border, a `conic-gradient` (Chrome 69, Firefox 83,
   Safari 12.1) whose start angle is an `@property` (Chrome 85, Firefox 128, Safari 16.4)

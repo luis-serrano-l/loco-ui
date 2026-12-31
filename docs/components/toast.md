@@ -70,16 +70,16 @@ bottom or top, 16px from the edges, on a narrow screen); overlapping grid items 
 in and rises on the `--lui-ease-spring` curve through `@starting-style` (Chrome 117,
 Firefox 129, Safari 17.5); older browsers show it at once.
 
-**Fallback:** without CSS animations the toasts stay until the next page; the dismiss link
-(`.dismiss()`) clears them sooner. `/lui/enhance.js` carries the list across a
-swap like the flash.
-
 **Accessibility:** `role="status"` (errors `role="alert"`) in a live list; dismiss links are
 named with the message. Checked by axe-core in headless Firefox on every demo route, both
 capability variants, light and dark (no moderate, serious or critical violation).
 
 **What it does not do without script:** it cannot appear without a request (a toast is the
 answer to a round trip), and dismissing one is a navigation, not an instant removal.
+
+**Fallback:** without CSS animations the toasts stay until the next page; the dismiss link
+(`.dismiss()`) clears them sooner. `/lui/enhance.js` carries the list across a
+swap like the flash.
 
 ```rust
 use loco_ui::prelude::*;

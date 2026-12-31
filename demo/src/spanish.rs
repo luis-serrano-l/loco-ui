@@ -213,7 +213,10 @@ pub static SPANISH: Strings = Strings::new("es")
     .with(Text::Today, "Hoy")
     .with(Text::NoEvents, "Nada previsto")
     .with(Text::MakeSmaller, "Reducir {}")
-    .with(Text::MakeLarger, "Ampliar {}");
+    .with(Text::MakeLarger, "Ampliar {}")
+    .with(Text::TrendUp, "sube")
+    .with(Text::TrendDown, "baja")
+    .with(Text::TrendFlat, "sin cambios");
 
 /// The languages the demo offers, English first (the default).
 pub static LANGUAGES: [&Strings; 2] = [&Strings::ENGLISH, &SPANISH];

@@ -1494,6 +1494,8 @@ input:is([type=checkbox], [type=radio]):disabled { background: var(--lui-gray-3)
 input:is([type=checkbox], [type=radio]):disabled:checked { background: var(--lui-gray-8); border-color: var(--lui-gray-8); }
 .lui-field { display: grid; gap: 0.5rem; }
 .lui-field label { font-size: var(--lui-text-2); line-height: 1.25rem; font-weight: 500; }
+/* A server error that echoes a long address breaks instead of widening the field. */
+.lui-field label, .lui-field-help, .lui-error, .lui-radio-group-text { overflow-wrap: anywhere; }
 .lui-field-check label, .lui-radio-group-option { display: flex; align-items: center; gap: 0.5rem; }
 /* :where keeps this at one class, so a component inside a field (colour, range) sizes itself. */
 .lui-field :where(input:not([type=file], [type=color], [type=range], [type=checkbox], [type=radio]), textarea) { width: 100%; box-sizing: border-box; }

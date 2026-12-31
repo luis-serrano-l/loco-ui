@@ -551,10 +551,11 @@ Blitz with no script. The Blitz tests and the Firefox check found three things:
   track and thumb.
 - **Taffy picks one column when a grid track minimum uses `min()`.**
   `repeat(auto-fill, minmax(min(16rem, 100%), 1fr))` gives one column at any width, while
-  `minmax(16rem, 1fr)` and `minmax(var(--m), 1fr)` are fine. No upstream issue exists yet;
-  filing one is the owner's call. `ui.grid` avoids it: it uses the plain minimum, and only
-  under `@media (max-width: 30rem)` caps it with `min(<min>, 100%)`, so a wide minimum cannot
-  overflow a phone. Blitz tests run at 1000px, so they never reach that rule.
+  `minmax(16rem, 1fr)` and `minmax(var(--m), 1fr)` are fine
+  ([taffy#225](https://github.com/DioxusLabs/taffy/issues/225)). At the time `ui.grid`
+  avoided it with the plain minimum and a cap only under `@media (max-width: 30rem)`; since
+  M34 it uses `min(<min>, 100%)` at every width and the Blitz shots show one column (see
+  the M34 entry).
   Inline SVG needs Blitz's `svg` feature. The test harness had turned it off, so icons were
   laid out but not painted; `loco-ui-test` now enables it (a first-party inline-SVG plan
   is [#701](https://github.com/DioxusLabs/blitz/issues/701)).
@@ -1291,3 +1292,29 @@ gaps found, and what came of them:
   with the macro unchanged. The pinned text now belongs to one release.
 - **WebKit is not measured.** WebKitGTK's driver is not installed on the development
   machine; the CI job that runs it is new and reports only.
+- **A link to `#` cannot close a dialog that carries `open`.** It only clears `:target`.
+  A dialog the server opened therefore needs a close link to the page without
+  `?dialog=`, which is what the fallback now writes.
+- **Where the twenty stable builders still differ from the conventions**, found by the
+  review and kept, since each fix would rename a class or change behaviour in a stable
+  builder:
+  - Tabs and table write the wide layout as the base and narrow it with
+    `@container (width < …)`, so Blitz and a browser without container queries show the
+    wide layout. Turning them round changes what those browsers get.
+  - Dialog and toast use a viewport `@media (max-width: 30rem)`: both sit in the top
+    layer or at the viewport's corner, where the viewport is the container.
+  - Input's root class is `lui-field` (shared with select and the radio group), with
+    `lui-error` and `lui-switch` beside it; toast's parts are `lui-toast-*` under a
+    `lui-toasts` root; `.lui-swatch` in select's CSS is styled but never emitted.
+  - Table spans `table.rs` and four files under `table/`; its row checkboxes and the CSV
+    and JSON links are hand-written, since `Input` has no bare checkbox.
+  - Select, combobox and the radio group derive their ids from the field name and have
+    no `.id()`, so two with one name on a page collide.
+  - A `.get()` form shows only the values passed to `.values(..)`, not `ui.params`.
+  - Combobox submits as you type only inside a swap root the caller writes, and its
+    chips are styled by tag input's CSS, so `.subset(&[Component::Combobox])` must name
+    `TagInput` too.
+  - The layouts (stack, cluster, grid, split) name no library: their look is spacing
+    alone. `.lui-pad-*` lives in `stack.rs` and cluster borrows it.
+  - A fallback submenu opens beside a menu at least 14rem wide and can leave a 320px
+    viewport; there is no `position-try` without anchor positioning.

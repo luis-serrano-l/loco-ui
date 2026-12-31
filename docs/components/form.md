@@ -53,7 +53,7 @@
 | `submit` | value | `label: &'a str` | `Submit` |  | Label of the submit button. |
 | `action_secondary` | value | `label: &'a str, href: &'a str` |  |  | A second action beside the submit button, a link (Cancel, Back). |
 | `method_override` | value | `method: &'a str` |  |  | A hidden `_method` (`"delete"`, `"put"`) that `loco::method_override` turns into the request's method. |
-| `inline` | switch |  | `off` |  | Labels beside the fields on screens wider than 40rem, above them on narrower ones. |
+| `inline` | switch |  | `off` |  | Labels beside the fields when the form is 30rem wide or more, above them when it is narrower. |
 | `get` | switch |  | `off` |  | `method="get"`: the fields go in the URL of the page it answers with (a filter, a search). |
 | `values` | value | `values: &'a [(String, String)]` |  |  | Submitted values by field name, as a form post parses them. |
 | `errors` | value | `errors: &'a [(&'a str, &'a str)]` |  |  | Server messages `(field name, message)`. |

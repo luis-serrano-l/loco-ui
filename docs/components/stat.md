@@ -56,7 +56,7 @@
 ## Documentation
 
 One number that matters, with its label and how it moved: the tiles at the top of a
-dashboard. Several sit in a `div.lui-stat-grid`, which wraps them to the width available.
+dashboard, after Tremor's KPI cards. Several sit in a `div.lui-stat-grid`, which wraps them to the width available.
 
 **Platform features:** a card of `<p>` elements that reads in order; the change
 carries its direction in words for screen readers (`<span class="lui-sr">`) as well as an

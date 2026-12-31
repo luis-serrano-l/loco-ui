@@ -41,9 +41,10 @@
 A narrow side beside a wide main part, the side stacking on top when the main part would
 get narrower than half the width: a settings nav beside its form, filters beside results.
 
-**Platform features:** the "sidebar" flex pattern: `flex-wrap`, the side at its width and
-the main part growing with `flex-grow: 999` and `min-inline-size: 50%`, so the switch to
-one column happens by container width, with no media query.
+**Platform features:** the "sidebar" flex pattern: `flex-wrap` (Chrome 29, Firefox 28,
+Safari 9), the side at its width and the main part growing with `flex-grow: 999` and
+`min-inline-size: 50%` (Chrome 57, Firefox 41, Safari 12.1), so the switch to one column
+happens by container width, with no media query.
 
 **Accessibility:** layout only: no roles, reading order is source order. Checked by axe-core
 in headless Firefox on every demo route, both capability variants, light and dark (no moderate,

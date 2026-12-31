@@ -1,7 +1,7 @@
 //! # Empty state
 //!
 //! What a list, table or search shows when there is nothing in it: what is missing, why, and
-//! the one thing to do next, as a real link or form button.
+//! what to do next, as real links or form buttons. After shadcn/ui Empty.
 //!
 //! **Platform features:** plain HTML; the action is an `<a>` or, for something that changes
 //! data, a `<form method="post">` button, so it works with nothing else.
@@ -51,8 +51,8 @@ pub struct EmptyState<'a> {
     title: &'a str,
     icon: Option<Glyph<'a>>,
     text: Option<Markup>,
-    link: Option<(&'a str, &'a str)>,
-    post: Option<(&'a str, &'a str)>,
+    links: Vec<(&'a str, &'a str)>,
+    posts: Vec<(&'a str, &'a str)>,
 }
 
 impl EmptyState<'_> {
@@ -68,10 +68,10 @@ impl EmptyState<'_> {
         Prop::new("icon", PropKind::Value, "icon: impl Into<Glyph<'a>>")
             .doc("An icon, or a glyph or emoji, above the title, hidden from screen readers."),
         Prop::new("body", PropKind::Value, "text: Markup").doc("One or two sentences."),
-        Prop::new("link", PropKind::Value, "label: &'a str, href: &'a str")
-            .doc("A link to follow."),
-        Prop::new("action", PropKind::Value, "label: &'a str, action: &'a str")
-            .doc("A button posting to `action`."),
+        Prop::new("link", PropKind::Item, "label: &'a str, href: &'a str")
+            .doc("Adds a link to follow."),
+        Prop::new("action", PropKind::Item, "label: &'a str, action: &'a str")
+            .doc("Adds a button posting to `action`."),
     ];
 }
 
@@ -98,15 +98,15 @@ impl<'a> EmptyState<'a> {
         self
     }
 
-    /// A link to follow: the secondary action.
+    /// Adds a link to follow: a secondary action. Call it once per link.
     pub fn link(mut self, label: &'a str, href: &'a str) -> Self {
-        self.link = Some((label, href));
+        self.links.push((label, href));
         self
     }
 
-    /// A button posting to `action`: the primary action.
+    /// Adds a button posting to `action`. The first one is the primary action.
     pub fn action(mut self, label: &'a str, action: &'a str) -> Self {
-        self.post = Some((label, action));
+        self.posts.push((label, action));
         self
     }
 }
@@ -118,12 +118,14 @@ impl Render for EmptyState<'_> {
                 @if let Some(i) = self.icon { span class="lui-empty-icon" aria-hidden="true" { (i) } }
                 p class="lui-empty-title" { (self.title) }
                 @if let Some(t) = &self.text { p class="lui-empty-text" { (t) } }
-                @if self.link.is_some() || self.post.is_some() {
+                @if !self.links.is_empty() || !self.posts.is_empty() {
                     div class="lui-empty-actions" {
-                        @if let Some((label, action)) = self.post {
-                            form method="post" action=(action) { (Button::new(Caps::NONE, label).primary()) }
+                        @for (i, (label, action)) in self.posts.iter().enumerate() {
+                            form method="post" action=(action) {
+                                @if i == 0 { (Button::new(Caps::NONE, label).primary()) } @else { (Button::new(Caps::NONE, label)) }
+                            }
                         }
-                        @if let Some((label, href)) = self.link { (Button::link(Caps::NONE, label, href)) }
+                        @for (label, href) in &self.links { (Button::link(Caps::NONE, label, href)) }
                     }
                 }
             }
@@ -144,8 +146,8 @@ pub const CSS: &str = r#"
   border-radius: var(--lui-radius-lg); background: var(--lui-brand-3); color: var(--lui-brand-11);
 }
 .lui-empty-icon > .lui-icon { width: 1.5rem; height: 1.5rem; }
-.lui-empty-title { margin: 0; font-size: var(--lui-text-4); font-weight: 600; letter-spacing: -0.0125em; }
-.lui-empty-text { margin: 0; color: var(--lui-muted); max-width: 24rem; font-size: var(--lui-text-2); }
+.lui-empty-title { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: var(--lui-text-4); font-weight: 600; letter-spacing: -0.0125em; }
+.lui-empty-text { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--lui-muted); max-width: 24rem; font-size: var(--lui-text-2); }
 .lui-empty-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--lui-space-4); margin-top: var(--lui-space); }
 .lui-empty-actions form { margin: 0; }
 "#;

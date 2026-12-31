@@ -1072,7 +1072,7 @@ impl Table<'_> {
             .doc("Skeleton rows with `aria-busy` instead of the rows."),
         Prop::new("caption", PropKind::Value, "text: &'a str")
             .doc("A `<caption>` naming the table for assistive tech, visually hidden."),
-        Prop::new("total", PropKind::Value, "key: &'a str, text: &'a str")
+        Prop::new("total", PropKind::Item, "key: &'a str, text: &'a str")
             .doc("The cell of the column `key` in a totals row in `<tfoot>`."),
         Prop::new("footer", PropKind::Item, "row: impl Into<Row<'a>>")
             .doc("A row in `<tfoot>`, after the totals."),
@@ -1601,7 +1601,12 @@ pub const CSS: &str = r#"
 .lui-table th .lui-table-then { margin-inline-start: 0.25rem; padding: 0 0.3rem; border-radius: var(--lui-radius-sm); color: var(--lui-muted); opacity: 0; }
 .lui-table th:hover .lui-table-then, .lui-table th .lui-table-then:focus-visible { opacity: 1; }
 .lui-table th .lui-table-then:hover { background: var(--lui-gray-4); color: var(--lui-fg); }
-@media (pointer: coarse) { .lui-table th .lui-table-then { opacity: 1; } }
+@media (pointer: coarse) {
+  .lui-table th .lui-table-then { opacity: 1; }
+  .lui-table th a, .lui-table-cols a, .lui-table-detail summary, .lui-table-clear { min-height: var(--lui-hit); }
+  .lui-table-cols a, .lui-table-clear { align-items: center; }
+  .lui-table-clear { display: inline-flex; }
+}
 /* The "Filters" panel opens as a row of its own under the search, after the buttons, so an
    active filter (the panel stays open) never covers the table. */
 .lui-table-filters { font-size: var(--lui-text-2); }

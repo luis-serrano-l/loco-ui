@@ -16,7 +16,7 @@
 | `id` | value | `id: &'a str` |  | `id` | The dialog's id instead of `lui-dialog-` and the trigger's slug. |
 | `open` | condition | `open: bool` | `off` | `open` | Render the dialog already open (non-modal, no backdrop). |
 | `title` | value | `title: &'a str` |  |  | A title in a header with a close control. |
-| `size` | value | `size: u8` | `2` |  | Radix's sizes 1–4: 20, 32, 42 or 56 rem wide, roomier padding as it grows. |
+| `size` | number | `size: u8` | `2` |  | Radix's sizes 1–4: 20, 32, 42 or 56 rem wide, roomier padding as it grows. |
 | `small` | switch |  | `off` |  | `.size(1)`: 20 rem wide. |
 | `large` | switch |  | `off` |  | `.size(3)`: 42 rem wide. |
 | `danger` | switch |  | `off` |  | A red solid confirm button. |
@@ -178,4 +178,5 @@ assert!(styled.contains(r#"lui-button-danger""#) && styled.contains(r#"commandfo
 assert_eq!(lui! { Dialog("Delete") trigger=(ui.button("Delete").danger().leading(Icon::Trash)); }.into_string(), styled);
 let bare = ui.dialog("Terms").no_trigger().render().into_string();
 assert!(bare.starts_with(r#"<div class="lui-dialog"><dialog id="lui-dialog-terms""#));
+assert_eq!(lui! { Dialog("Terms") no_trigger; }.into_string(), bare);
 ```

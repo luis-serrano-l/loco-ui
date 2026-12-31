@@ -5,8 +5,9 @@
 //! `.ghost()`) and three of its sizes (`.size(..)`, the padding). Settings panels, pricing
 //! tiers, sign-in boxes.
 //!
-//! **Platform features:** plain `<div>`s and a heading; the header is a grid, so an action
-//! put in `.header(..)` sits at the top right beside the title. Four opt-in showpiece
+//! **Platform features:** plain `<div>`s and a heading; the header is a wrapping flex row (title and description a grid inside it), so an
+//! action put in `.header(..)` sits at the top right beside the title and drops under it
+//! when there is no room. Four opt-in showpiece
 //! effects, CSS only, each off under `prefers-reduced-motion: reduce` where it moves:
 //! - `.beam()`: a light running round the border, a `conic-gradient` (Chrome 69, Firefox 83,
 //!   Safari 12.1) whose start angle is an `@property` (Chrome 85, Firefox 128, Safari 16.4)
@@ -305,7 +306,7 @@ pub const CSS: &str = r#"
   border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); box-shadow: var(--lui-shadow-sm), var(--lui-highlight);
 }
 .lui-card-header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--lui-space-2) var(--lui-space-4); padding-inline: 1.5rem; }
-.lui-card-heading { display: grid; gap: 0.375rem; flex: 1 1 12rem; min-width: 0; }
+.lui-card-heading { display: grid; gap: 0.375rem; flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
 .lui-card-title { margin: 0; font-size: var(--lui-text-3); line-height: 1.25; letter-spacing: 0; font-weight: 600; }
 .lui-card-description { margin: 0; color: var(--lui-muted); font-size: var(--lui-text-2); }
 .lui-card-action { flex: none; margin-inline-start: auto; }

@@ -958,7 +958,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.pagination(href: &str)"],
         props: crate::pagination::Pagination::PROPS,
         keys: crate::pagination::Pagination::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "steps",

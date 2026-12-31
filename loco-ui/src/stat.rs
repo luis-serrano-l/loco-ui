@@ -1,7 +1,7 @@
 //! # Stat
 //!
 //! One number that matters, with its label and how it moved: the tiles at the top of a
-//! dashboard. Several sit in a `div.lui-stat-grid`, which wraps them to the width available.
+//! dashboard, after Tremor's KPI cards. Several sit in a `div.lui-stat-grid`, which wraps them to the width available.
 //!
 //! **Platform features:** a card of `<p>` elements that reads in order; the change
 //! carries its direction in words for screen readers (`<span class="lui-sr">`) as well as an
@@ -49,6 +49,7 @@
 use maud::{Markup, Render, html};
 
 use crate::Ui;
+use crate::i18n::Text;
 use crate::props::{Prop, PropKind};
 
 /// Which way the number moved.
@@ -198,9 +199,9 @@ impl Render for Stat<'_> {
             @if let Some(text) = self.delta {
                 @let trend = self.trend.unwrap_or_else(|| Trend::of(text));
                 @let (arrow, word, good) = match trend {
-                    Trend::Up => ("\u{25b2}", "up", !self.down_is_good),
-                    Trend::Down => ("\u{25bc}", "down", self.down_is_good),
-                    Trend::Flat => ("\u{25b6}", "unchanged", true),
+                    Trend::Up => ("\u{25b2}", self.strings.get(Text::TrendUp), !self.down_is_good),
+                    Trend::Down => ("\u{25bc}", self.strings.get(Text::TrendDown), self.down_is_good),
+                    Trend::Flat => ("\u{25b6}", self.strings.get(Text::TrendFlat), true),
                 };
                 @let tone = if trend == Trend::Flat { "lui-stat-flat" } else if good { "lui-stat-good" } else { "lui-stat-bad" };
                 p class="lui-stat-delta-row" {
@@ -266,7 +267,7 @@ pub const CSS: &str = r#"
   background: var(--lui-card); border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); box-shadow: var(--lui-shadow-sm), var(--lui-highlight);
   transition: background-color var(--lui-duration-fast);
 }
-.lui-stat p { margin: 0; max-width: none; }
+.lui-stat p { margin: 0; max-width: none; overflow-wrap: anywhere; }
 .lui-stat-link:hover { background: color-mix(in srgb, var(--lui-accent) 50%, var(--lui-card)); }
 .lui-stat-label { color: var(--lui-muted); font-size: var(--lui-text-2); font-weight: 500; }
 .lui-stat-value { font-size: var(--lui-text-7); font-weight: 600; line-height: 2.25rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }

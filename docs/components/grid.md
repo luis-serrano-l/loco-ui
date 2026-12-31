@@ -26,7 +26,7 @@
 | Feature | Chrome | Firefox | Safari |
 |---|---|---|---|
 | `repeat(auto-fill` | 57 | 52 | 10.1 |
-| `@media` | 1 | 1 | 1 |
+| `min(` | 79 | 75 | 11.1 |
 
 - Fallback: none needed
 - Needs script: no
@@ -39,11 +39,11 @@ As many equal columns as fit, each at least a given width: cards, stats, a galle
 drops to fewer columns on a narrow screen on its own.
 
 **Platform features:** `grid-template-columns: repeat(auto-fill, minmax(<min>, 1fr))`
-(CSS Grid, baseline 2017); the minimum travels in a `--lui-grid-min` custom property on
-the element. Under a 30rem viewport an `@media` rule caps the minimum at the grid's width
-with `min(<min>, 100%)`, so a wide minimum never overflows a phone. (Not at every width:
-Taffy, Blitz's layout engine, lays out a single column whenever a track minimum uses
-`min()`: FINDINGS, M21.)
+(CSS Grid: Chrome 57, Firefox 52, Safari 10.1); the minimum travels in a `--lui-grid-min`
+custom property on the element and is capped at the grid's own width with
+`min(<min>, 100%)` (Chrome 79, Firefox 75, Safari 11.1), so a wide minimum never overflows
+a narrow box. (Taffy, Blitz's layout engine, lays out a single column whenever a track
+minimum uses `min()`, so the Blitz shots show one column: FINDINGS, M34.)
 
 **Accessibility:** layout only: no roles, reading order is source order. Checked by axe-core
 in headless Firefox on every demo route, both capability variants, light and dark (no moderate,

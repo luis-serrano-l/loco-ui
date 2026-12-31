@@ -10,6 +10,21 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 #### M57
 
+- The README leads with twenty stable builders, each reviewed and measured at 320 and
+  1280px. Pagination is stable.
+- Fixed: a dialog opened by the server (`?dialog=<id>`) can be closed in a browser without
+  invoker commands; its close links go to the page without the parameter.
+- Changed: `EmptyState::link` and `::action` add instead of replacing, so several of each
+  show; the first action is the primary button.
+- New: `Text::TrendUp`, `TrendDown` and `TrendFlat`, the words a screen reader hears for a
+  stat's arrow. A language added with `Strings::with` should set them.
+- Fixed: long unbroken text wraps in card headings, toasts, flash messages, field labels,
+  help and errors, the empty state, stat tiles, menu items and dialog titles; a button is
+  never wider than its container.
+- Fixed: 44px targets on a coarse pointer for tab titles, table sort links, the column
+  chooser, the detail summary, a linked badge and a submenu opener in the fallback menu.
+- Changed: a tabs id with characters outside letters and digits is now sanitised
+  (`enhance::swap_id`); size 1 tabs use the smaller text.
 - New: `docs/stability.md` says what a breaking change is here, including a change of
   look, and what a beta builder may still change.
 - New: `docs/browsers.md`, generated: per component, the first Chrome, Firefox and Safari

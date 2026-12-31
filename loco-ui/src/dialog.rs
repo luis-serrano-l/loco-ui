@@ -102,6 +102,7 @@
 //! assert_eq!(lui! { Dialog("Delete") trigger=(ui.button("Delete").danger().leading(Icon::Trash)); }.into_string(), styled);
 //! let bare = ui.dialog("Terms").no_trigger().render().into_string();
 //! assert!(bare.starts_with(r#"<div class="lui-dialog"><dialog id="lui-dialog-terms""#));
+//! assert_eq!(lui! { Dialog("Terms") no_trigger; }.into_string(), bare);
 //! ```
 
 use maud::{Markup, Render, html};
@@ -190,7 +191,7 @@ impl Dialog<'_> {
             .doc("Render the dialog already open (non-modal, no backdrop)."),
         Prop::new("title", PropKind::Value, "title: &'a str")
             .doc("A title in a header with a close control."),
-        Prop::new("size", PropKind::Value, "size: u8")
+        Prop::new("size", PropKind::Number, "size: u8")
             .default("2")
             .doc("Radix's sizes 1–4: 20, 32, 42 or 56 rem wide, roomier padding as it grows."),
         Prop::new("small", PropKind::Switch, "")
@@ -401,6 +402,14 @@ impl Render for Dialog<'_> {
         let footer = footer
             .as_ref()
             .map(|f| html! { div class="lui-dialog-footer" { (f) } });
+        // A dialog the server opened (`?dialog=<id>`) carries `open`, which a link to `#` does
+        // not remove: its close links go to this page without the parameter instead.
+        let close_href = if ui.state.dialog_is(id) {
+            ui.link_without("dialog")
+        } else {
+            "#".to_string()
+        };
+        let close_href = close_href.as_str();
         let open = open || ui.state.dialog_is(id);
         let returns_to = returns_to.unwrap_or(ui.state.path());
         let returns_to = (!returns_to.is_empty()).then_some(returns_to);
@@ -429,7 +438,7 @@ impl Render for Dialog<'_> {
                                 @if invokers {
                                     (ui.button(cancel).command("close", id))
                                 } @else {
-                                    (ui.link_button(cancel, "#").class("lui-dialog-cancel").role("button"))
+                                    (ui.link_button(cancel, close_href).class("lui-dialog-cancel").role("button"))
                                 }
                                 @if danger { (ui.button(label).danger()) } @else { (ui.button(label).primary()) }
                             }
@@ -442,7 +451,7 @@ impl Render for Dialog<'_> {
                                 (ui.button(close).primary())
                             }
                         } @else {
-                            div class="lui-dialog-actions" { (footer.clone().unwrap_or_default()) (ui.link_button(close, "#").primary().role("button")) }
+                            div class="lui-dialog-actions" { (footer.clone().unwrap_or_default()) (ui.link_button(close, close_href).primary().role("button")) }
                         }
                     }
                     // Last in the markup so the dialog's focusing steps skip it for the first field.
@@ -451,7 +460,7 @@ impl Render for Dialog<'_> {
                         @if invokers {
                             (ui.button("").ghost().small().icon_only().class("lui-dialog-close").aria_label(ui.text(Text::Close)).body(x).command("close", id))
                         } @else {
-                            (ui.link_button("", "#").ghost().small().icon_only().class("lui-dialog-close").aria_label(ui.text(Text::Close)).body(x))
+                            (ui.link_button("", close_href).ghost().small().icon_only().class("lui-dialog-close").aria_label(ui.text(Text::Close)).body(x))
                         }
                     }
                 }
@@ -484,7 +493,7 @@ pub const CSS: &str = r#"
 .lui-dialog dialog.lui-dialog-xl { max-width: 56rem; --lui-dialog-pad: var(--lui-space-6); }
 .lui-dialog dialog::backdrop { background: var(--lui-overlay); }
 .lui-dialog dialog h2 { margin-top: 0; }
-.lui-dialog-title { flex: none; font-size: var(--lui-text-5); line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 2.5rem var(--lui-space-2) 0; }
+.lui-dialog-title { flex: none; overflow-wrap: anywhere; font-size: var(--lui-text-5); line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 2.5rem var(--lui-space-2) 0; }
 .lui-dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; font-size: var(--lui-text-2); line-height: 1.25rem; color: var(--lui-muted); }
 .lui-dialog-body > :first-child { margin-top: 0; }
 .lui-dialog-body > :last-child { margin-bottom: 0; }

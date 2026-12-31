@@ -34,7 +34,7 @@
 |---|---|
 | `.lui-tabs` |  |
 | `.lui-tabs-list` | `--lui-radius`, `--lui-secondary`, `--lui-line` |
-| `.lui-tabs-trigger` | `--lui-radius-sm`, `--lui-text-2`, `--lui-muted`, `--lui-fg`, `--lui-text-3` |
+| `.lui-tabs-trigger` | `--lui-radius-sm`, `--lui-text-2`, `--lui-muted`, `--lui-fg`, `--lui-text-1`, `--lui-hit`, `--lui-text-3` |
 | `.lui-tabs-label` |  |
 | `.lui-tabs-mark` | `--lui-radius-sm`, `--lui-bg`, `--lui-shadow-xs`, `--lui-duration-slow`, `--lui-ease-spring`, `--lui-fg`, `--lui-primary` |
 | `.lui-tabs-badge` | `--lui-text-1`, `--lui-line`, `--lui-fg`, `--lui-primary`, `--lui-on-primary` |

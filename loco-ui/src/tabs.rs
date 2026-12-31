@@ -264,7 +264,7 @@ impl Render for Tabs<'_> {
         };
         let tab_state = |i: usize| if i == active { "active" } else { "inactive" };
         html! {
-            div id={ "lui-tabs-" (name) } data-lui="swap"
+            div id=(crate::enhance::swap_id("lui-tabs", name)) data-lui="swap"
                 class=(class) data-size=[(size != Size::S2).then(|| size.as_str())] data-orientation=[vertical.then_some("vertical")] {
                 @if select_below {
                     form method="get" action=(state.path()) class="lui-tabs-select" {
@@ -325,7 +325,8 @@ pub const CSS: &str = r#"
 .lui-tabs-trigger:hover, .lui-tabs-trigger[data-state="active"] { color: var(--lui-fg); }
 /* Positioned after the chip, so the title paints over it. */
 .lui-tabs-label { position: relative; display: flex; align-items: center; gap: 0.375rem; }
-.lui-tabs[data-size="1"] .lui-tabs-trigger { font-size: var(--lui-text-2); padding-inline: 0.5rem; }
+.lui-tabs[data-size="1"] .lui-tabs-trigger { font-size: var(--lui-text-1); padding-inline: 0.5rem; }
+@media (pointer: coarse) { .lui-tabs-trigger { min-height: var(--lui-hit); } }
 .lui-tabs[data-size="3"] .lui-tabs-trigger { font-size: var(--lui-text-3); line-height: 1.5rem; padding-inline: 1rem; }
 /* The chip is its own empty element so the view transition slides it, not the text. */
 .lui-tabs-mark {

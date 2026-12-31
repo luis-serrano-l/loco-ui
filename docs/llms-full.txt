@@ -533,9 +533,10 @@ assert_eq!(lui! { Button("Continue") primary large block trailing=(Icon::ArrowRi
 |---|---|
 | `.lui-switch` | `--lui-on-primary`, `--lui-duration-fast`, `--lui-ease-spring`, `--lui-gray-5`, `--lui-gray-6`, `--lui-shadow-xs`, `--lui-duration`, `--lui-primary`, `--lui-gray-4` |
 | `.lui-field` | `--lui-text-2`, `--lui-danger`, `--lui-control-h-sm`, `--lui-control-h-lg`, `--lui-text-3`, `--lui-brand-3` |
+| `.lui-error` | `--lui-danger`, `--lui-text-2` |
+| `.lui-radio-group-text` |  |
 | `.lui-radio-group-option` | `--lui-space-3`, `--lui-space-4`, `--lui-input`, `--lui-radius`, `--lui-bg`, `--lui-duration-fast`, `--lui-gray-8`, `--lui-primary`, `--lui-ring`, `--lui-gray-2`, `--lui-gray-11`, `--lui-hit` |
 | `.lui-field-count` | `--lui-muted`, `--lui-text-1` |
-| `.lui-error` | `--lui-danger`, `--lui-text-2` |
 | `.lui-input-slots` | `--lui-space-2`, `--lui-control-h`, `--lui-muted`, `--lui-text-2`, `--lui-input`, `--lui-radius-sm`, `--lui-duration-fast`, `--lui-fg`, `--lui-ring`, `--lui-danger`, `--lui-gray-2`, `--lui-gray-6`, `--lui-control-h-sm`, `--lui-control-h-lg`, `--lui-text-3`, `--lui-brand-3` |
 | `.lui-input-leading` |  |
 | `.lui-input-trailing` |  |
@@ -543,7 +544,6 @@ assert_eq!(lui! { Button("Continue") primary large block trailing=(Icon::ArrowRi
 | `.lui-radio-group` | `--lui-text-2`, `--lui-danger` |
 | `.lui-radio-group-options` | `--lui-space-3` |
 | `.lui-radio-group-description` | `--lui-muted`, `--lui-text-2` |
-| `.lui-radio-group-text` |  |
 | `.lui-field-optional` | `--lui-muted` |
 | `.lui-input-group` | `--lui-control-h`, `--lui-input`, `--lui-radius-sm`, `--lui-text-2`, `--lui-duration-fast`, `--lui-ring`, `--lui-danger`, `--lui-gray-2`, `--lui-gray-6`, `--lui-hit` |
 | `.lui-input-group-prefix` | `--lui-muted`, `--lui-gray-2`, `--lui-input`, `--lui-radius-sm` |
@@ -687,7 +687,7 @@ assert_eq!(lui! { Input("q", "Search") size=1 variant="soft"; }.into_string(), q
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-badge` | `--lui-primary`, `--lui-on-primary`, `--lui-text-1`, `--lui-radius-sm`, `--lui-badge-tone`, `--lui-fg`, `--lui-duration-fast`, `--lui-text-2` |
+| `.lui-badge` | `--lui-primary`, `--lui-on-primary`, `--lui-text-1`, `--lui-radius-sm`, `--lui-badge-tone`, `--lui-fg`, `--lui-duration-fast`, `--lui-hit`, `--lui-text-2` |
 | `.lui-badge-outline` | `--lui-gray-11`, `--lui-badge-tone` |
 | `.lui-badge-secondary` | `--lui-gray-11` |
 | `.lui-badge-danger` | `--lui-danger`, `--lui-gray-1` |
@@ -830,8 +830,9 @@ a body and a footer: shadcn's Card, in Radix Themes Card's variants (surface, `.
 `.ghost()`) and three of its sizes (`.size(..)`, the padding). Settings panels, pricing
 tiers, sign-in boxes.
 
-**Platform features:** plain `<div>`s and a heading; the header is a grid, so an action
-put in `.header(..)` sits at the top right beside the title. Four opt-in showpiece
+**Platform features:** plain `<div>`s and a heading; the header is a wrapping flex row (title and description a grid inside it), so an
+action put in `.header(..)` sits at the top right beside the title and drops under it
+when there is no room. Four opt-in showpiece
 effects, CSS only, each off under `prefers-reduced-motion: reduce` where it moves:
 - `.beam()`: a light running round the border, a `conic-gradient` (Chrome 69, Firefox 83,
   Safari 12.1) whose start angle is an `@property` (Chrome 85, Firefox 128, Safari 16.4)
@@ -1241,7 +1242,7 @@ assert_eq!(same.into_string(), m);
 | Feature | Chrome | Firefox | Safari |
 |---|---|---|---|
 | `repeat(auto-fill` | 57 | 52 | 10.1 |
-| `@media` | 1 | 1 | 1 |
+| `min(` | 79 | 75 | 11.1 |
 
 - Fallback: none needed
 - Needs script: no
@@ -1254,11 +1255,11 @@ As many equal columns as fit, each at least a given width: cards, stats, a galle
 drops to fewer columns on a narrow screen on its own.
 
 **Platform features:** `grid-template-columns: repeat(auto-fill, minmax(<min>, 1fr))`
-(CSS Grid, baseline 2017); the minimum travels in a `--lui-grid-min` custom property on
-the element. Under a 30rem viewport an `@media` rule caps the minimum at the grid's width
-with `min(<min>, 100%)`, so a wide minimum never overflows a phone. (Not at every width:
-Taffy, Blitz's layout engine, lays out a single column whenever a track minimum uses
-`min()`: FINDINGS, M21.)
+(CSS Grid: Chrome 57, Firefox 52, Safari 10.1); the minimum travels in a `--lui-grid-min`
+custom property on the element and is capped at the grid's own width with
+`min(<min>, 100%)` (Chrome 79, Firefox 75, Safari 11.1), so a wide minimum never overflows
+a narrow box. (Taffy, Blitz's layout engine, lays out a single column whenever a track
+minimum uses `min()`, so the Blitz shots show one column: FINDINGS, M34.)
 
 **Accessibility:** layout only: no roles, reading order is source order. Checked by axe-core
 in headless Firefox on every demo route, both capability variants, light and dark (no moderate,
@@ -1324,9 +1325,10 @@ assert_eq!(same.into_string(), m);
 A narrow side beside a wide main part, the side stacking on top when the main part would
 get narrower than half the width: a settings nav beside its form, filters beside results.
 
-**Platform features:** the "sidebar" flex pattern: `flex-wrap`, the side at its width and
-the main part growing with `flex-grow: 999` and `min-inline-size: 50%`, so the switch to
-one column happens by container width, with no media query.
+**Platform features:** the "sidebar" flex pattern: `flex-wrap` (Chrome 29, Firefox 28,
+Safari 9), the side at its width and the main part growing with `flex-grow: 999` and
+`min-inline-size: 50%` (Chrome 57, Firefox 41, Safari 12.1), so the switch to one column
+happens by container width, with no media query.
 
 **Accessibility:** layout only: no roles, reading order is source order. Checked by axe-core
 in headless Firefox on every demo route, both capability variants, light and dark (no moderate,
@@ -1604,7 +1606,7 @@ assert!(m.contains("lui-calendar-between"));
 | `id` | value | `id: &'a str` |  | `id` | The dialog's id instead of `lui-dialog-` and the trigger's slug. |
 | `open` | condition | `open: bool` | `off` | `open` | Render the dialog already open (non-modal, no backdrop). |
 | `title` | value | `title: &'a str` |  |  | A title in a header with a close control. |
-| `size` | value | `size: u8` | `2` |  | Radix's sizes 1–4: 20, 32, 42 or 56 rem wide, roomier padding as it grows. |
+| `size` | number | `size: u8` | `2` |  | Radix's sizes 1–4: 20, 32, 42 or 56 rem wide, roomier padding as it grows. |
 | `small` | switch |  | `off` |  | `.size(1)`: 20 rem wide. |
 | `large` | switch |  | `off` |  | `.size(3)`: 42 rem wide. |
 | `danger` | switch |  | `off` |  | A red solid confirm button. |
@@ -1766,6 +1768,7 @@ assert!(styled.contains(r#"lui-button-danger""#) && styled.contains(r#"commandfo
 assert_eq!(lui! { Dialog("Delete") trigger=(ui.button("Delete").danger().leading(Icon::Trash)); }.into_string(), styled);
 let bare = ui.dialog("Terms").no_trigger().render().into_string();
 assert!(bare.starts_with(r#"<div class="lui-dialog"><dialog id="lui-dialog-terms""#));
+assert_eq!(lui! { Dialog("Terms") no_trigger; }.into_string(), bare);
 ```
 
 # Popover menu
@@ -1848,7 +1851,7 @@ assert!(bare.starts_with(r#"<div class="lui-dialog"><dialog id="lui-dialog-terms
 A dropdown menu that opens on click, closes on outside click or Escape, no script. Items
 are links, `<form method="post">` actions, checkboxes and radio buttons that post their
 own form, headings, separators and submenus; each item can show an icon and a keyboard
-shortcut and be disabled or destructive.
+shortcut and be disabled or destructive. After Radix Themes DropdownMenu.
 
 **Platform features:**
 - `popover` attribute + `popovertarget` button (Chrome 114, Firefox 125, Safari 17). Light
@@ -1973,7 +1976,7 @@ assert_eq!(same.into_string(), html);
 |---|---|
 | `.lui-tabs` |  |
 | `.lui-tabs-list` | `--lui-radius`, `--lui-secondary`, `--lui-line` |
-| `.lui-tabs-trigger` | `--lui-radius-sm`, `--lui-text-2`, `--lui-muted`, `--lui-fg`, `--lui-text-3` |
+| `.lui-tabs-trigger` | `--lui-radius-sm`, `--lui-text-2`, `--lui-muted`, `--lui-fg`, `--lui-text-1`, `--lui-hit`, `--lui-text-3` |
 | `.lui-tabs-label` |  |
 | `.lui-tabs-mark` | `--lui-radius-sm`, `--lui-bg`, `--lui-shadow-xs`, `--lui-duration-slow`, `--lui-ease-spring`, `--lui-fg`, `--lui-primary` |
 | `.lui-tabs-badge` | `--lui-text-1`, `--lui-line`, `--lui-fg`, `--lui-primary`, `--lui-on-primary` |
@@ -2242,13 +2245,13 @@ assert_eq!(same.into_string(), html);
 A text input with native suggestions, a server-filtered result list, and a selection
 shown as removable chips, no script. Suggestions can be grouped, several values can be
 selected, a "create" row appears when nothing matches, and the selection survives every
-re-filter because it travels in the form as hidden fields.
+re-filter because it travels in the form as hidden fields. After shadcn Combobox.
 
 **Platform features:**
-- `<input list>` + `<datalist>` (baseline 2020) gives native type-ahead from a fixed list
+- `<input list>` + `<datalist>` (Chrome 20, Firefox 4, Safari 12.1) gives native type-ahead from a fixed list
   the server already knows; `<optgroup>` inside it (Chrome 20, Firefox 4, Safari 12.1)
   groups the suggestions where the browser draws them grouped.
-- `<search>` element (baseline 2023) for semantics; the results are a plain list of links
+- `<search>` element (Chrome 118, Firefox 118, Safari 17) for semantics; the results are a plain list of links
   (a `listbox` of options cannot hold links, and without script it could not be operated
   as one), named "Results", with `aria-live="polite"` so a swapped list is announced.
 - Submitting the form (Enter or the button) re-renders with the server's results. Every
@@ -2264,7 +2267,7 @@ variants, light and dark (no moderate, serious or critical violation).
 through results with arrow keys and a live `aria-activedescendant`; suggestions come from
 the `<datalist>` sent with the page.
 
-**Fallback:** none needed; `Caps` is accepted for uniformity and unused.
+**Fallback:** none needed.
 
 **Without script:** results update per round trip and the arrow keys do not move into
 the list (Tab does). With the enhancement script the form is submitted as you type and
@@ -2428,7 +2431,7 @@ assert_eq!(same.into_string(), m);
 | `empty` | value | `message: impl Render` | `No rows match.` |  | What the body says when there are no rows: text, or markup (a call to action). |
 | `loading` | condition | `loading: bool` | `off` |  | Skeleton rows with `aria-busy` instead of the rows. |
 | `caption` | value | `text: &'a str` |  |  | A `<caption>` naming the table for assistive tech, visually hidden. |
-| `total` | value | `key: &'a str, text: &'a str` |  |  | The cell of the column `key` in a totals row in `<tfoot>`. |
+| `total` | item | `key: &'a str, text: &'a str` |  |  | The cell of the column `key` in a totals row in `<tfoot>`. |
 | `footer` | item | `row: impl Into<Row<'a>>` |  |  | A row in `<tfoot>`, after the totals. |
 | `striped` | switch |  | `off` |  | Every other row on a gray band. |
 | `density` | value | `density: Density` | `Density::Comfortable` |  | `Density::Compact` halves the cell padding. |
@@ -2448,12 +2451,12 @@ assert_eq!(same.into_string(), m);
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-table` | `--lui-text-2`, `--lui-leading-2`, `--lui-line`, `--lui-muted`, `--lui-gray-2`, `--lui-duration-fast`, `--lui-fg` |
+| `.lui-table` | `--lui-text-2`, `--lui-leading-2`, `--lui-line`, `--lui-muted`, `--lui-gray-2`, `--lui-duration-fast`, `--lui-fg`, `--lui-hit` |
 | `.lui-table-toolbar` | `--lui-space`, `--lui-space-4` |
 | `.lui-table-filter` | `--lui-space` |
 | `.lui-table-filter-input` |  |
-| `.lui-table-clear` | `--lui-muted`, `--lui-text-2`, `--lui-fg` |
-| `.lui-table-cols` | `--lui-text-2`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-radius-sm`, `--lui-accent`, `--lui-on-accent` |
+| `.lui-table-clear` | `--lui-muted`, `--lui-text-2`, `--lui-fg`, `--lui-hit` |
+| `.lui-table-cols` | `--lui-text-2`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-radius-sm`, `--lui-accent`, `--lui-on-accent`, `--lui-hit` |
 | `.lui-table-cols-mark` | `--lui-fg` |
 | `.lui-table-scroll` | `--lui-line`, `--lui-radius-lg`, `--lui-bg`, `--lui-fg`, `--lui-gray-2` |
 | `.lui-table-has-select` | `--lui-bg` |
@@ -2472,7 +2475,7 @@ assert_eq!(same.into_string(), m);
 | `.lui-table-more-p3` |  |
 | `.lui-table-p2` |  |
 | `.lui-table-more-p2` |  |
-| `.lui-table-detail` | `--lui-muted` |
+| `.lui-table-detail` | `--lui-muted`, `--lui-hit` |
 | `.lui-table-detail-body` | `--lui-text-2`, `--lui-muted` |
 | `.lui-table-bulk` | `--lui-space`, `--lui-space-4`, `--lui-text-2`, `--lui-muted` |
 | `.lui-table-skeleton` | `--lui-radius-sm`, `--lui-accent` |
@@ -2961,7 +2964,7 @@ assert_eq!(same.into_string(), html);
 | `submit` | value | `label: &'a str` | `Submit` |  | Label of the submit button. |
 | `action_secondary` | value | `label: &'a str, href: &'a str` |  |  | A second action beside the submit button, a link (Cancel, Back). |
 | `method_override` | value | `method: &'a str` |  |  | A hidden `_method` (`"delete"`, `"put"`) that `loco::method_override` turns into the request's method. |
-| `inline` | switch |  | `off` |  | Labels beside the fields on screens wider than 40rem, above them on narrower ones. |
+| `inline` | switch |  | `off` |  | Labels beside the fields when the form is 30rem wide or more, above them when it is narrower. |
 | `get` | switch |  | `off` |  | `method="get"`: the fields go in the URL of the page it answers with (a filter, a search). |
 | `values` | value | `values: &'a [(String, String)]` |  |  | Submitted values by field name, as a form post parses them. |
 | `errors` | value | `errors: &'a [(&'a str, &'a str)]` |  |  | Server messages `(field name, message)`. |
@@ -3433,15 +3436,15 @@ assert_eq!(same.into_string(), m);
 One-shot status messages that survive a Post/Redirect/Get, no script. Four levels
 (`info`, `ok`, `warn`, `danger`), several at once stacked in arrival order, an optional
 dismiss link, and an optional auto-hide for the calm levels. Each message is an alert's
-callout, soft unless `.variant(..)` makes them surface or outline. `.title(..)` puts a
+callout (after Radix Themes Callout), soft unless `.variant(..)` makes them surface or outline. `.title(..)` puts a
 bold line over each message and `.action(..)` a link button under it.
 
 **Platform features:** a cookie with `Max-Age=60` set by `crate::Ui::redirect` on the
 redirect, read on the next request through `UiState`, and cleared by the next
 `crate::Ui::page` that shows it. `role="status"` announces info, ok and warn politely;
 `role="alert"` announces danger at once. Auto-hide is a CSS animation
-(`@keyframes`, `animation-fill-mode: forwards`) that `prefers-reduced-motion: reduce`
-switches off, so the message then stays until the next page.
+(`@keyframes`, `animation-fill-mode: forwards`: Chrome 43, Firefox 16, Safari 9) that
+`prefers-reduced-motion: reduce` (Chrome 74, Firefox 63, Safari 10.1) switches off, so the message then stays until the next page.
 
 The cookie value is plain text: one message per line, each optionally prefixed with its
 level (`ok:Saved.`). A line without a known prefix is `info`. `ui.redirect(to).ok(..)`
@@ -3633,7 +3636,8 @@ assert_eq!(state.set_cookies().len(), 2); // remember tab.settings, clear the fl
 ## Documentation
 
 A `<select>` whose closed state shows the chosen option's full content, no script. Options
-come in labelled groups and can carry an icon; a long list gets a filter box.
+come in labelled groups and can carry an icon; a long list gets a filter box. After Radix
+Themes Select.
 
 **Platform features:**
 - `<select>` with a `<button>` first child holding `<selectedcontent>` (Chrome 135, Safari
@@ -4803,16 +4807,16 @@ bottom or top, 16px from the edges, on a narrow screen); overlapping grid items 
 in and rises on the `--lui-ease-spring` curve through `@starting-style` (Chrome 117,
 Firefox 129, Safari 17.5); older browsers show it at once.
 
-**Fallback:** without CSS animations the toasts stay until the next page; the dismiss link
-(`.dismiss()`) clears them sooner. `/lui/enhance.js` carries the list across a
-swap like the flash.
-
 **Accessibility:** `role="status"` (errors `role="alert"`) in a live list; dismiss links are
 named with the message. Checked by axe-core in headless Firefox on every demo route, both
 capability variants, light and dark (no moderate, serious or critical violation).
 
 **What it does not do without script:** it cannot appear without a request (a toast is the
 answer to a round trip), and dismissing one is a navigation, not an instant removal.
+
+**Fallback:** without CSS animations the toasts stay until the next page; the dismiss link
+(`.dismiss()`) clears them sooner. `/lui/enhance.js` carries the list across a
+swap like the flash.
 
 ```rust
 use loco_ui::prelude::*;
@@ -5039,8 +5043,8 @@ assert_eq!(lui! { Skeleton(0) avatar_lines=3; }.into_string(), m);
 |---|---|---|---|---|---|
 | `icon` | value | `icon: impl Into<Glyph<'a>>` |  |  | An icon, or a glyph or emoji, above the title, hidden from screen readers. |
 | `body` | value | `text: Markup` |  |  | One or two sentences. |
-| `link` | value | `label: &'a str, href: &'a str` |  |  | A link to follow. |
-| `action` | value | `label: &'a str, action: &'a str` |  |  | A button posting to `action`. |
+| `link` | item | `label: &'a str, href: &'a str` |  |  | Adds a link to follow. |
+| `action` | item | `label: &'a str, action: &'a str` |  |  | Adds a button posting to `action`. |
 
 ## Keyboard of `EmptyState`
 
@@ -5073,7 +5077,7 @@ assert_eq!(lui! { Skeleton(0) avatar_lines=3; }.into_string(), m);
 ## Documentation
 
 What a list, table or search shows when there is nothing in it: what is missing, why, and
-the one thing to do next, as a real link or form button.
+what to do next, as real links or form buttons. After shadcn/ui Empty.
 
 **Platform features:** plain HTML; the action is an `<a>` or, for something that changes
 data, a `<form method="post">` button, so it works with nothing else.
@@ -5166,7 +5170,7 @@ assert_eq!(same.into_string(), m);
 ## Documentation
 
 One number that matters, with its label and how it moved: the tiles at the top of a
-dashboard. Several sit in a `div.lui-stat-grid`, which wraps them to the width available.
+dashboard, after Tremor's KPI cards. Several sit in a `div.lui-stat-grid`, which wraps them to the width available.
 
 **Platform features:** a card of `<p>` elements that reads in order; the change
 carries its direction in words for screen readers (`<span class="lui-sr">`) as well as an
@@ -7747,7 +7751,7 @@ assert_eq!(lui! { Carousel("Photos") id="trip" { item (html! { "One" }); } }.int
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Pagination` | `ui.pagination(href: &str)` | beta |
+| `Pagination` | `ui.pagination(href: &str)` | stable |
 
 ## Props of `Pagination`
 

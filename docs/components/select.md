@@ -77,7 +77,8 @@
 ## Documentation
 
 A `<select>` whose closed state shows the chosen option's full content, no script. Options
-come in labelled groups and can carry an icon; a long list gets a filter box.
+come in labelled groups and can carry an icon; a long list gets a filter box. After Radix
+Themes Select.
 
 **Platform features:**
 - `<select>` with a `<button>` first child holding `<selectedcontent>` (Chrome 135, Safari

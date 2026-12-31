@@ -137,7 +137,19 @@ blocks (app shell, auth, settings, record, dashboard, error pages). Each has a p
 The components' own words are translatable (`i18n::Strings`; the demo has Spanish), and
 [`docs/components.md`](docs/components.md) writes a component of your own in about 30 lines.
 
-Every builder is `stable` or `beta`: a stable one changes only in a breaking release, with a
+Start with the twenty an app cannot do without. All are `stable`, and each was reviewed
+against the conventions and measured in a browser at 320 and 1280px before it was listed:
+
+| For | Builders |
+|---|---|
+| Layout | `stack`, `cluster`, `grid`, `split`, `card` |
+| Forms | `button`, `input`, `select`, `combobox`, `form` |
+| Data | `table`, `pagination`, `stat`, `badge`, `empty_state` |
+| Overlays and navigation | `dialog`, `menu`, `tabs` |
+| Feedback | `flash`, `toasts` |
+
+The other 80 are there to reach for when a page needs one: 26 more are stable and 54 are
+beta. A stable builder changes only in a breaking release, with a
 migration note in the changelog; a beta one is new and a setter may still be renamed.
 What counts as breaking, including a change of look, is in
 [`docs/stability.md`](docs/stability.md). The first Chrome, Firefox and Safari version with each
@@ -166,7 +178,7 @@ browser-compat-data; `no` means unshipped, so that browser gets the fallback.
 | Avatar | Radix Themes Avatar | content | `alt=""`, `loading="lazy"`, `role="img"` | 1 / 1 / 1; 77 / 75 / 15.4; 1 / 1 / 1 | the initials are the fallback | No |
 | Stack | - | content | `gap` | 84 / 63 / 14.1 | none needed | No |
 | Cluster | - | content | `flex-wrap`, `gap` | 29 / 28 / 9; 84 / 63 / 14.1 | none needed | No |
-| Grid | - | content | `repeat(auto-fill`, `@media` | 57 / 52 / 10.1; 1 / 1 / 1 | none needed | No |
+| Grid | - | content | `repeat(auto-fill`, `min(` | 57 / 52 / 10.1; 79 / 75 / 11.1 | none needed | No |
 | Split | - | content | `flex-wrap`, `min-inline-size` | 29 / 28 / 9; 57 / 41 / 12.1 | none needed | No |
 | Calendar | shadcn Calendar | content | `<table>`, `aria-current="date"`, `role="radiogroup"`, `:has(:checked)` | 1 / 1 / 1; 1 / 1 / 1; 1 / 1 / 1; 105 / 121 / 15.4 | without :has() the picked radio's day is not filled in; it is still checked and posts | Partly: changing month in place and arrow-key moves between days need script |
 | Date picker | shadcn Date Picker | content | `popover`, `anchor-name`, `<input type="date">` | 114 / 125 / 17; 125 / 147 / 26; 20 / 57 / 14.1 | without popover the calendar is laid out in the form; .native() is the browser's own control | Partly: writing the picked day onto the button before the form is sent needs script |

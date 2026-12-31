@@ -149,9 +149,9 @@ async fn dialog_variants_follow_caps() {
     );
     assert!(page.exists("form input[type=hidden][name=returns_to][value='/dialog']"));
     assert!(
-        page.is_visible("a.lui-dialog-cancel[href='#']")
-            && page.is_visible("a.lui-dialog-close[href='#']"),
-        "fallback closes through links"
+        page.is_visible("a.lui-dialog-cancel[href='/dialog']")
+            && page.is_visible("a.lui-dialog-close[href='/dialog']"),
+        "a server-opened dialog closes through links to the page without ?dialog="
     );
     let page = Page::render(demo::router(), "/dialog?dialog=confirm", MODERN).await;
     assert!(

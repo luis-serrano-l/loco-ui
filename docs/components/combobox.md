@@ -67,13 +67,13 @@
 A text input with native suggestions, a server-filtered result list, and a selection
 shown as removable chips, no script. Suggestions can be grouped, several values can be
 selected, a "create" row appears when nothing matches, and the selection survives every
-re-filter because it travels in the form as hidden fields.
+re-filter because it travels in the form as hidden fields. After shadcn Combobox.
 
 **Platform features:**
-- `<input list>` + `<datalist>` (baseline 2020) gives native type-ahead from a fixed list
+- `<input list>` + `<datalist>` (Chrome 20, Firefox 4, Safari 12.1) gives native type-ahead from a fixed list
   the server already knows; `<optgroup>` inside it (Chrome 20, Firefox 4, Safari 12.1)
   groups the suggestions where the browser draws them grouped.
-- `<search>` element (baseline 2023) for semantics; the results are a plain list of links
+- `<search>` element (Chrome 118, Firefox 118, Safari 17) for semantics; the results are a plain list of links
   (a `listbox` of options cannot hold links, and without script it could not be operated
   as one), named "Results", with `aria-live="polite"` so a swapped list is announced.
 - Submitting the form (Enter or the button) re-renders with the server's results. Every
@@ -89,7 +89,7 @@ variants, light and dark (no moderate, serious or critical violation).
 through results with arrow keys and a live `aria-activedescendant`; suggestions come from
 the `<datalist>` sent with the page.
 
-**Fallback:** none needed; `Caps` is accepted for uniformity and unused.
+**Fallback:** none needed.
 
 **Without script:** results update per round trip and the arrow keys do not move into
 the list (Tab does). With the enhancement script the form is submitted as you type and

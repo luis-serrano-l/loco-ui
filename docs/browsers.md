@@ -43,7 +43,7 @@ and always gets the fallback in the last column.
 | Avatar | 77 | 75 | 15.4 | the initials are the fallback |
 | Stack | 84 | 63 | 14.1 | none needed |
 | Cluster | 84 | 63 | 14.1 | none needed |
-| Grid | 57 | 52 | 10.1 | none needed |
+| Grid | 79 | 75 | 11.1 | none needed |
 | Split | 57 | 41 | 12.1 | none needed |
 | Calendar | 105 | 121 | 15.4 | without :has() the picked radio's day is not filled in; it is still checked and posts |
 | Date picker | 125 | 147 | 26 | without popover the calendar is laid out in the form; .native() is the browser's own control |

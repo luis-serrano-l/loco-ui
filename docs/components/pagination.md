@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Pagination` | `ui.pagination(href: &str)` | beta |
+| `Pagination` | `ui.pagination(href: &str)` | stable |
 
 ## Props of `Pagination`
 

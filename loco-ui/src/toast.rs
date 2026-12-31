@@ -20,16 +20,16 @@
 //! in and rises on the `--lui-ease-spring` curve through `@starting-style` (Chrome 117,
 //! Firefox 129, Safari 17.5); older browsers show it at once.
 //!
-//! **Fallback:** without CSS animations the toasts stay until the next page; the dismiss link
-//! (`.dismiss()`) clears them sooner. `/lui/enhance.js` carries the list across a
-//! swap like the flash.
-//!
 //! **Accessibility:** `role="status"` (errors `role="alert"`) in a live list; dismiss links are
 //! named with the message. Checked by axe-core in headless Firefox on every demo route, both
 //! capability variants, light and dark (no moderate, serious or critical violation).
 //!
 //! **What it does not do without script:** it cannot appear without a request (a toast is the
 //! answer to a round trip), and dismissing one is a navigation, not an instant removal.
+//!
+//! **Fallback:** without CSS animations the toasts stay until the next page; the dismiss link
+//! (`.dismiss()`) clears them sooner. `/lui/enhance.js` carries the list across a
+//! swap like the flash.
 //!
 //! ```rust
 //! use loco_ui::prelude::*;
@@ -264,7 +264,7 @@ pub const CSS: &str = r#"
 .lui-toast:nth-last-child(n+4) { z-index: 0; opacity: 0; scale: 0.85; pointer-events: none; }
 .lui-toasts:hover > .lui-toast, .lui-toasts:focus-within > .lui-toast { grid-area: auto; translate: none; scale: none; opacity: 1; pointer-events: auto; }
 .lui-toast > .lui-icon { margin-top: 0.125rem; color: var(--lui-toast-tone); }
-.lui-toast-text { font-weight: 500; }
+.lui-toast-text { font-weight: 500; overflow-wrap: anywhere; }
 .lui-toast:hover, .lui-toast:focus-within { animation-play-state: paused; }
 .lui-toast-info { --lui-toast-tone: var(--lui-link); }
 .lui-toast-ok { --lui-toast-tone: var(--lui-ok); }

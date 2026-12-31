@@ -265,6 +265,11 @@ pub const CSS: &str = r#"
 .lui-badge.lui-badge-surface { background: color-mix(in srgb, var(--lui-badge-tone) 7%, transparent); border-color: color-mix(in srgb, var(--lui-badge-tone) 35%, transparent); }
 .lui-badge.lui-badge-outline { background: transparent; border-color: color-mix(in srgb, var(--lui-badge-tone) 45%, transparent); }
 a.lui-badge:hover { background: color-mix(in srgb, var(--lui-badge-tone) 22%, transparent); }
+/* A linked badge keeps its size; an invisible area around it makes the 44px target. */
+@media (pointer: coarse) {
+  a.lui-badge { position: relative; }
+  a.lui-badge::after { content: ""; position: absolute; inset-inline: 0; inset-block: calc((1.25rem + 2px - var(--lui-hit)) / 2); }
+}
 a.lui-badge.lui-badge-solid:hover { background: color-mix(in srgb, var(--lui-badge-tone) 88%, var(--lui-fg)); }
 /* .tone(..) for the two tones without a class (brand also beats the neutral outline), the ghost
    variant (the tone's text alone), and Radix's sizes 2 and 3. */

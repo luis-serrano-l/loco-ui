@@ -462,6 +462,12 @@ pub enum Text {
     MakeSmaller,
     /// "Make {} larger": resizable panes: the link that adds a step to the first pane.
     MakeLarger,
+    /// "up": stat: what a screen reader hears for the rising arrow.
+    TrendUp,
+    /// "down": stat: the falling arrow.
+    TrendDown,
+    /// "unchanged": stat: the flat arrow.
+    TrendFlat,
 }
 
 /// How many texts there are.
@@ -469,7 +475,7 @@ const N: usize = Text::ALL.len();
 
 impl Text {
     /// Every text, in table order.
-    pub const ALL: [Text; 199] = [
+    pub const ALL: [Text; 202] = [
         Text::Next,
         Text::Previous,
         Text::Back,
@@ -669,6 +675,9 @@ impl Text {
         Text::NoEvents,
         Text::MakeSmaller,
         Text::MakeLarger,
+        Text::TrendUp,
+        Text::TrendDown,
+        Text::TrendFlat,
     ];
 
     /// The month `number`, 1 to 12 (0 is January, 13 January again).
@@ -901,6 +910,9 @@ const ENGLISH: [&str; N] = [
     "Nothing planned",
     "Make {} smaller",
     "Make {} larger",
+    "up",
+    "down",
+    "unchanged",
 ];
 
 /// Which way a language's text runs: `<html dir>`.

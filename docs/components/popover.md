@@ -78,7 +78,7 @@
 A dropdown menu that opens on click, closes on outside click or Escape, no script. Items
 are links, `<form method="post">` actions, checkboxes and radio buttons that post their
 own form, headings, separators and submenus; each item can show an icon and a keyboard
-shortcut and be disabled or destructive.
+shortcut and be disabled or destructive. After Radix Themes DropdownMenu.
 
 **Platform features:**
 - `popover` attribute + `popovertarget` button (Chrome 114, Firefox 125, Safari 17). Light

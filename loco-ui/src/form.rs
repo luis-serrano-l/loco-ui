@@ -286,7 +286,7 @@ impl Form<'_> {
         Prop::new("method_override", PropKind::Value, "method: &'a str")
             .doc("A hidden `_method` (`\"delete\"`, `\"put\"`) that `loco::method_override` turns into the request's method."),
         Prop::new("inline", PropKind::Switch, "")
-            .doc("Labels beside the fields on screens wider than 40rem, above them on narrower ones."),
+            .doc("Labels beside the fields when the form is 30rem wide or more, above them when it is narrower."),
         Prop::new("get", PropKind::Switch, "")
             .doc("`method=\"get\"`: the fields go in the URL of the page it answers with (a filter, a search)."),
         Prop::new("values", PropKind::Value, "values: &'a [(String, String)]")
@@ -634,7 +634,7 @@ impl<'a> Form<'a> {
         self
     }
 
-    /// Labels beside the fields on screens wider than 40rem, above them on narrower ones.
+    /// Labels beside the fields when the form is 30rem wide or more, above them when it is narrower.
     pub fn inline(mut self) -> Self {
         self.inline = true;
         self

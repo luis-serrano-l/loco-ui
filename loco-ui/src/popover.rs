@@ -3,7 +3,7 @@
 //! A dropdown menu that opens on click, closes on outside click or Escape, no script. Items
 //! are links, `<form method="post">` actions, checkboxes and radio buttons that post their
 //! own form, headings, separators and submenus; each item can show an icon and a keyboard
-//! shortcut and be disabled or destructive.
+//! shortcut and be disabled or destructive. After Radix Themes DropdownMenu.
 //!
 //! **Platform features:**
 //! - `popover` attribute + `popovertarget` button (Chrome 114, Firefox 125, Safari 17). Light
@@ -642,7 +642,7 @@ pub const CSS: &str = r#"
    the shortcut right-aligned in --lui-gray-11, small --lui-gray-11 group labels, inset hairlines. A
    top-layer menu never outgrows the viewport: it scrolls inside. */
 .lui-popover nav {
-  padding: var(--lui-space-1); min-width: 14rem;
+  padding: var(--lui-space-1); min-width: min(14rem, calc(100vw - 2rem)); max-inline-size: calc(100vw - 2rem);
   background: var(--lui-popover); color: var(--lui-fg);
   border: 1px solid var(--lui-line); border-radius: var(--lui-radius);
   box-shadow: var(--lui-shadow-md), var(--lui-highlight);
@@ -670,7 +670,7 @@ pub const CSS: &str = r#"
 .lui-popover-icon { flex: none; width: 1rem; text-align: center; color: var(--lui-muted); }
 .lui-popover-item:hover .lui-popover-icon, .lui-popover-item:focus-visible .lui-popover-icon,
 .lui-popover-item:hover .lui-popover-kbd, .lui-popover-item:focus-visible .lui-popover-kbd { color: inherit; }
-.lui-popover-text { flex: 1; }
+.lui-popover-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .lui-popover-description { display: block; margin-top: 0.125rem; font-size: var(--lui-text-2); line-height: 1.125rem; color: var(--lui-muted); }
 .lui-popover-item:has(.lui-popover-description) { align-items: flex-start; padding-block: var(--lui-space-2); }
 .lui-popover-item:is(:hover, :focus-visible) .lui-popover-description { color: inherit; opacity: 0.85; }
@@ -691,7 +691,7 @@ pub const CSS: &str = r#"
 .lui-popover-end.lui-popover-details > nav { top: 100%; inset-inline-end: 0; margin-top: 4px; }
 .lui-popover-right.lui-popover-details > nav { top: 0; inset-inline-start: 100%; margin-inline-start: 4px; }
 .lui-popover-sub > .lui-popover-details > summary {
-  display: flex; align-items: center; min-height: 2rem; padding: 0 0.5rem; font-weight: 400; border: 0; border-radius: var(--lui-radius-sm); background: none; box-shadow: none;
+  display: flex; align-items: center; padding: 0 0.5rem; font-weight: 400; border: 0; border-radius: var(--lui-radius-sm); background: none; box-shadow: none;
 }
 /* Motion: menus (dropdowns, context and nav menus, submenus) fade in and drop 4px, and fade
    out as they close; display and overlay are discrete so a closing popover keeps its top-layer

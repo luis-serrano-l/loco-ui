@@ -274,7 +274,7 @@ pub const SPECS: &[ComponentSpec] = &[
         responsive: Responsive::Content,
         features: &[
             f("repeat(auto-fill", b("57", "52", "10.1")),
-            f("@media", ALWAYS),
+            f("min(", b("79", "75", "11.1")),
         ],
         fallback: "none needed",
         needs_js: NeedsJs::No,

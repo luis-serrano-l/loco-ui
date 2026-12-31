@@ -30,7 +30,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-badge` | `--lui-primary`, `--lui-on-primary`, `--lui-text-1`, `--lui-radius-sm`, `--lui-badge-tone`, `--lui-fg`, `--lui-duration-fast`, `--lui-text-2` |
+| `.lui-badge` | `--lui-primary`, `--lui-on-primary`, `--lui-text-1`, `--lui-radius-sm`, `--lui-badge-tone`, `--lui-fg`, `--lui-duration-fast`, `--lui-hit`, `--lui-text-2` |
 | `.lui-badge-outline` | `--lui-gray-11`, `--lui-badge-tone` |
 | `.lui-badge-secondary` | `--lui-gray-11` |
 | `.lui-badge-danger` | `--lui-danger`, `--lui-gray-1` |

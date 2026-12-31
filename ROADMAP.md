@@ -3911,10 +3911,40 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
   sort link and checks both dialog variants. Seen in Firefox: styled by `/lui.css`. Blitz
   shows it unstyled, since the test harness does not fetch a linked stylesheet. A Tera
   function per component stays left out, for the reasons in `docs/loco.md`.
-- [ ] auto · Stable first. Pick the twenty builders an app cannot do without (button, input,
+- [x] auto · Stable first. Pick the twenty builders an app cannot do without (button, input,
   form, table, dialog, card, tabs, toast, select, pagination and the rest by use in the two
   example apps), run `component-reviewer` and the look check on each, fix what they find and
   mark them `stable`. The README leads with those; the rest are listed as beta.
+  Done: the twenty are button, input, select, combobox, form, table, pagination, stat,
+  badge, empty_state, dialog, popover (`Menu`), tabs, flash, toast, card, stack, cluster,
+  grid and split. Nineteen were already stable; pagination moved from beta. Four
+  `component-reviewer` runs gave 62 FAILs; the defects among them are fixed:
+  - Dialog: a dialog the server opened (`?dialog=<id>`) could not be closed without
+    invoker commands, since its close links went to `#` and the `open` attribute stayed.
+    They now link to the page without the parameter.
+  - EmptyState: `.link()` and `.action()` kept only the last call, so the demo's first
+    link never showed. Both are adders now; the first action is the primary button.
+  - Stat: "up", "down" and "unchanged" for screen readers were English literals; they are
+    `Text::TrendUp`, `TrendDown`, `TrendFlat`, with Spanish in the demo.
+  - Tabs: the swap id goes through `enhance::swap_id`; size 1 has the smaller text its
+    doc promised; titles are 44px tall on a coarse pointer.
+  - Menu: a submenu opener in the `<details>` fallback stayed 32px on a coarse pointer; a
+    long label widened the menu past the viewport.
+  - Long unbroken text (an address, a file name) now wraps in card headings, toasts,
+    flash messages, field labels, help and errors, the empty state, stat tiles and dialog
+    titles; a button is never wider than its container; a split's side can shrink.
+  - Table: sort links, column chooser items, the detail summary and "clear" are 44px on a
+    coarse pointer; `total` is listed as an item. A linked badge has a 44px hit area.
+  - Headers: grid, split, flash, combobox, select, stat, empty state, popover and card
+    name their library and browser versions and no longer describe old behaviour; the
+    form's `inline` doc said 40rem where the CSS has 30rem.
+  Measured in Chrome at 320 and 1280px on the sixteen pages that show them: no sideways
+  overflow. Kept as they are, with the reason in FINDINGS (M57): tabs and table write
+  the wide layout as the base; dialog and toast use a viewport query; input's root is
+  `lui-field` and toast's parts are `lui-toast-*`; table spans four files; table's
+  checkboxes and export links are hand-written; select, combobox and the radio group
+  have no `.id()`; a `.get()` form does not fill itself from the query; combobox needs
+  the caller's swap root and shares tag input's chip CSS.
 - [x] auto · A threat model for what `cargo lui auth` generates, in `docs/security.md`:
   password hashing parameters, session cookie flags, session fixation and expiry, CSRF on
   the forms, sign-in timing, rate limiting (absent or not), and what the app owner must

@@ -51,8 +51,8 @@ Start a handler from `ui: Ui` (an Axum extractor, or `Ui::from_request(path, que
 - [Toast](toast.md): Short notices in a stack at the corner of the viewport, outside the page flow, that fade on their own: "Copied", "Invite sent".
 - [Breadcrumbs](breadcrumbs.md): Where this page sits: a trail of links ending in the current page.
 - [Skeleton](skeleton.md): Grey bars in the shape of content that is still coming: the placeholder for a streamed `Ui::slot` (feature `http`), a lazy panel, anything the server fills in later.
-- [Empty state](empty_state.md): What a list, table or search shows when there is nothing in it: what is missing, why, and the one thing to do next, as a real link or form button.
-- [Stat](stat.md): One number that matters, with its label and how it moved: the tiles at the top of a dashboard.
+- [Empty state](empty_state.md): What a list, table or search shows when there is nothing in it: what is missing, why, and what to do next, as real links or form buttons.
+- [Stat](stat.md): One number that matters, with its label and how it moved: the tiles at the top of a dashboard, after Tremor's KPI cards.
 - [Chart](chart.md): A bar chart, a line chart or a sparkline drawn on the server as inline SVG: one series of labelled values, a y axis rounded to readable steps, and the numbers themselves in a visually hidden table for anyone who cannot see the picture.
 - [Sidebar](sidebar.md): An app's navigation as a column: groups under small headings, each link with an optional icon and a count, the link to the current path highlighted.
 - [Navigation menu](nav_menu.md): A site's top navigation: a row of links, some of which open a panel of more links.

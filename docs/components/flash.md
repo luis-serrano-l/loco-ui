@@ -50,15 +50,15 @@
 One-shot status messages that survive a Post/Redirect/Get, no script. Four levels
 (`info`, `ok`, `warn`, `danger`), several at once stacked in arrival order, an optional
 dismiss link, and an optional auto-hide for the calm levels. Each message is an alert's
-callout, soft unless `.variant(..)` makes them surface or outline. `.title(..)` puts a
+callout (after Radix Themes Callout), soft unless `.variant(..)` makes them surface or outline. `.title(..)` puts a
 bold line over each message and `.action(..)` a link button under it.
 
 **Platform features:** a cookie with `Max-Age=60` set by `crate::Ui::redirect` on the
 redirect, read on the next request through `UiState`, and cleared by the next
 `crate::Ui::page` that shows it. `role="status"` announces info, ok and warn politely;
 `role="alert"` announces danger at once. Auto-hide is a CSS animation
-(`@keyframes`, `animation-fill-mode: forwards`) that `prefers-reduced-motion: reduce`
-switches off, so the message then stays until the next page.
+(`@keyframes`, `animation-fill-mode: forwards`: Chrome 43, Firefox 16, Safari 9) that
+`prefers-reduced-motion: reduce` (Chrome 74, Firefox 63, Safari 10.1) switches off, so the message then stays until the next page.
 
 The cookie value is plain text: one message per line, each optionally prefixed with its
 level (`ok:Saved.`). A line without a known prefix is `info`. `ui.redirect(to).ok(..)`

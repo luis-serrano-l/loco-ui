@@ -49,7 +49,7 @@
 | `empty` | value | `message: impl Render` | `No rows match.` |  | What the body says when there are no rows: text, or markup (a call to action). |
 | `loading` | condition | `loading: bool` | `off` |  | Skeleton rows with `aria-busy` instead of the rows. |
 | `caption` | value | `text: &'a str` |  |  | A `<caption>` naming the table for assistive tech, visually hidden. |
-| `total` | value | `key: &'a str, text: &'a str` |  |  | The cell of the column `key` in a totals row in `<tfoot>`. |
+| `total` | item | `key: &'a str, text: &'a str` |  |  | The cell of the column `key` in a totals row in `<tfoot>`. |
 | `footer` | item | `row: impl Into<Row<'a>>` |  |  | A row in `<tfoot>`, after the totals. |
 | `striped` | switch |  | `off` |  | Every other row on a gray band. |
 | `density` | value | `density: Density` | `Density::Comfortable` |  | `Density::Compact` halves the cell padding. |
@@ -69,12 +69,12 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-table` | `--lui-text-2`, `--lui-leading-2`, `--lui-line`, `--lui-muted`, `--lui-gray-2`, `--lui-duration-fast`, `--lui-fg` |
+| `.lui-table` | `--lui-text-2`, `--lui-leading-2`, `--lui-line`, `--lui-muted`, `--lui-gray-2`, `--lui-duration-fast`, `--lui-fg`, `--lui-hit` |
 | `.lui-table-toolbar` | `--lui-space`, `--lui-space-4` |
 | `.lui-table-filter` | `--lui-space` |
 | `.lui-table-filter-input` |  |
-| `.lui-table-clear` | `--lui-muted`, `--lui-text-2`, `--lui-fg` |
-| `.lui-table-cols` | `--lui-text-2`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-radius-sm`, `--lui-accent`, `--lui-on-accent` |
+| `.lui-table-clear` | `--lui-muted`, `--lui-text-2`, `--lui-fg`, `--lui-hit` |
+| `.lui-table-cols` | `--lui-text-2`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-radius-sm`, `--lui-accent`, `--lui-on-accent`, `--lui-hit` |
 | `.lui-table-cols-mark` | `--lui-fg` |
 | `.lui-table-scroll` | `--lui-line`, `--lui-radius-lg`, `--lui-bg`, `--lui-fg`, `--lui-gray-2` |
 | `.lui-table-has-select` | `--lui-bg` |
@@ -93,7 +93,7 @@
 | `.lui-table-more-p3` |  |
 | `.lui-table-p2` |  |
 | `.lui-table-more-p2` |  |
-| `.lui-table-detail` | `--lui-muted` |
+| `.lui-table-detail` | `--lui-muted`, `--lui-hit` |
 | `.lui-table-detail-body` | `--lui-text-2`, `--lui-muted` |
 | `.lui-table-bulk` | `--lui-space`, `--lui-space-4`, `--lui-text-2`, `--lui-muted` |
 | `.lui-table-skeleton` | `--lui-radius-sm`, `--lui-accent` |

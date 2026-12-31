@@ -748,7 +748,7 @@ impl Render for Button<'_> {
 pub const CSS: &str = r#"
 button, .lui-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: var(--lui-control-h); padding: 0.375rem 1rem; white-space: nowrap; cursor: pointer;
+  min-height: var(--lui-control-h); max-width: 100%; padding: 0.375rem 1rem; white-space: nowrap; cursor: pointer;
   font-family: inherit; font-size: var(--lui-text-2); line-height: 1.25rem; font-weight: 500; color: inherit;
   background: var(--lui-bg); border: 1px solid var(--lui-input); border-radius: var(--lui-radius-sm);
   box-shadow: var(--lui-shadow-xs); transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;

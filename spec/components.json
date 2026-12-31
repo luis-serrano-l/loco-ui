@@ -435,7 +435,7 @@
       "responsive": "content",
       "features": [
         { "name": "repeat(auto-fill", "baseline": { "chrome": "57", "firefox": "52", "safari": "10.1" } },
-        { "name": "@media", "baseline": { "chrome": "1", "firefox": "1", "safari": "1" } }
+        { "name": "min(", "baseline": { "chrome": "79", "firefox": "75", "safari": "11.1" } }
       ],
       "fallback": "none needed",
       "needs_js": "no",
@@ -587,7 +587,7 @@
             { "name": "id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "id", "doc": "The dialog's id instead of `lui-dialog-` and the trigger's slug." },
             { "name": "open", "kind": "condition", "args": "open: bool", "default": "off", "attr": "open", "doc": "Render the dialog already open (non-modal, no backdrop)." },
             { "name": "title", "kind": "value", "args": "title: &'a str", "default": "", "attr": "", "doc": "A title in a header with a close control." },
-            { "name": "size", "kind": "value", "args": "size: u8", "default": "2", "attr": "", "doc": "Radix's sizes 1–4: 20, 32, 42 or 56 rem wide, roomier padding as it grows." },
+            { "name": "size", "kind": "number", "args": "size: u8", "default": "2", "attr": "", "doc": "Radix's sizes 1–4: 20, 32, 42 or 56 rem wide, roomier padding as it grows." },
             { "name": "small", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "`.size(1)`: 20 rem wide." },
             { "name": "large", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "`.size(3)`: 42 rem wide." },
             { "name": "danger", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "A red solid confirm button." },
@@ -859,7 +859,7 @@
             { "name": "empty", "kind": "value", "args": "message: impl Render", "default": "No rows match.", "attr": "", "doc": "What the body says when there are no rows: text, or markup (a call to action)." },
             { "name": "loading", "kind": "condition", "args": "loading: bool", "default": "off", "attr": "", "doc": "Skeleton rows with `aria-busy` instead of the rows." },
             { "name": "caption", "kind": "value", "args": "text: &'a str", "default": "", "attr": "", "doc": "A `<caption>` naming the table for assistive tech, visually hidden." },
-            { "name": "total", "kind": "value", "args": "key: &'a str, text: &'a str", "default": "", "attr": "", "doc": "The cell of the column `key` in a totals row in `<tfoot>`." },
+            { "name": "total", "kind": "item", "args": "key: &'a str, text: &'a str", "default": "", "attr": "", "doc": "The cell of the column `key` in a totals row in `<tfoot>`." },
             { "name": "footer", "kind": "item", "args": "row: impl Into<Row<'a>>", "default": "", "attr": "", "doc": "A row in `<tfoot>`, after the totals." },
             { "name": "striped", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Every other row on a gray band." },
             { "name": "density", "kind": "value", "args": "density: Density", "default": "Density::Comfortable", "attr": "", "doc": "`Density::Compact` halves the cell padding." },
@@ -991,7 +991,7 @@
             { "name": "submit", "kind": "value", "args": "label: &'a str", "default": "Submit", "attr": "", "doc": "Label of the submit button." },
             { "name": "action_secondary", "kind": "value", "args": "label: &'a str, href: &'a str", "default": "", "attr": "", "doc": "A second action beside the submit button, a link (Cancel, Back)." },
             { "name": "method_override", "kind": "value", "args": "method: &'a str", "default": "", "attr": "", "doc": "A hidden `_method` (`\"delete\"`, `\"put\"`) that `loco::method_override` turns into the request's method." },
-            { "name": "inline", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Labels beside the fields on screens wider than 40rem, above them on narrower ones." },
+            { "name": "inline", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Labels beside the fields when the form is 30rem wide or more, above them when it is narrower." },
             { "name": "get", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "`method=\"get\"`: the fields go in the URL of the page it answers with (a filter, a search)." },
             { "name": "values", "kind": "value", "args": "values: &'a [(String, String)]", "default": "", "attr": "", "doc": "Submitted values by field name, as a form post parses them." },
             { "name": "errors", "kind": "value", "args": "errors: &'a [(&'a str, &'a str)]", "default": "", "attr": "", "doc": "Server messages `(field name, message)`." },
@@ -1662,8 +1662,8 @@
           "props": [
             { "name": "icon", "kind": "value", "args": "icon: impl Into<Glyph<'a>>", "default": "", "attr": "", "doc": "An icon, or a glyph or emoji, above the title, hidden from screen readers." },
             { "name": "body", "kind": "value", "args": "text: Markup", "default": "", "attr": "", "doc": "One or two sentences." },
-            { "name": "link", "kind": "value", "args": "label: &'a str, href: &'a str", "default": "", "attr": "", "doc": "A link to follow." },
-            { "name": "action", "kind": "value", "args": "label: &'a str, action: &'a str", "default": "", "attr": "", "doc": "A button posting to `action`." }
+            { "name": "link", "kind": "item", "args": "label: &'a str, href: &'a str", "default": "", "attr": "", "doc": "Adds a link to follow." },
+            { "name": "action", "kind": "item", "args": "label: &'a str, action: &'a str", "default": "", "attr": "", "doc": "Adds a button posting to `action`." }
           ],
           "keys": [
             { "keys": "Enter / Space", "does": "Sends the action button's form.", "script": false },
@@ -2605,7 +2605,7 @@
         {
           "builder": "Pagination",
           "lui": "Pagination",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.pagination(href: &str)"],
           "props": [
             { "name": "aria_label", "kind": "value", "args": "text: &'a str", "default": "Pages", "attr": "aria-label", "doc": "The landmark's name, for a page with two paged lists." },

@@ -14,8 +14,8 @@
 |---|---|---|---|---|---|
 | `icon` | value | `icon: impl Into<Glyph<'a>>` |  |  | An icon, or a glyph or emoji, above the title, hidden from screen readers. |
 | `body` | value | `text: Markup` |  |  | One or two sentences. |
-| `link` | value | `label: &'a str, href: &'a str` |  |  | A link to follow. |
-| `action` | value | `label: &'a str, action: &'a str` |  |  | A button posting to `action`. |
+| `link` | item | `label: &'a str, href: &'a str` |  |  | Adds a link to follow. |
+| `action` | item | `label: &'a str, action: &'a str` |  |  | Adds a button posting to `action`. |
 
 ## Keyboard of `EmptyState`
 
@@ -48,7 +48,7 @@
 ## Documentation
 
 What a list, table or search shows when there is nothing in it: what is missing, why, and
-the one thing to do next, as a real link or form button.
+what to do next, as real links or form buttons. After shadcn/ui Empty.
 
 **Platform features:** plain HTML; the action is an `<a>` or, for something that changes
 data, a `<form method="post">` button, so it works with nothing else.
