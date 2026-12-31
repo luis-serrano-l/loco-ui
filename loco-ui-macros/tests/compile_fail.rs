@@ -31,7 +31,9 @@ fn errors_point_at_what_was_written() {
             std::env::var_os("LUI_PINNED_RUSTC").is_none(),
             "the messages in tests/ui are pinned to rustc {pinned}, this is {running}"
         );
-        eprintln!("skipped: the messages in tests/ui are pinned to rustc {pinned}, this is {running}");
+        eprintln!(
+            "skipped: the messages in tests/ui are pinned to rustc {pinned}, this is {running}"
+        );
         return;
     }
     trybuild::TestCases::new().compile_fail("tests/ui/*.rs");

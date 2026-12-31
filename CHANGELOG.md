@@ -10,6 +10,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 #### M57
 
+- New: `docs/stability.md` says what a breaking change is here, including a change of
+  look, and what a beta builder may still change.
 - CI: a weekly run on the newest Rust, dependencies and Firefox (tests, installer, browser
   check, advisories) that opens an issue when one fails.
 - CI: the `lui!` error messages are checked on one pinned compiler (1.101), so a new Rust

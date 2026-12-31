@@ -15,7 +15,19 @@ import { setTimeout as sleep } from "node:timers/promises";
 const DEMO = "http://127.0.0.1:3001";
 const DRIVER = "http://127.0.0.1:4445";
 const server = spawn("target/debug/demo", { stdio: "ignore", env: { ...process.env, PORT: "3001" } });
-const driver = spawn("geckodriver", ["--port", "4445"], { stdio: "ignore" });
+// BROWSER picks the engine: firefox (the default), chrome or webkit. Each is driven by its
+// own WebDriver server, found on PATH or named in DRIVER_BIN; BROWSER_BIN names a browser
+// that is not where the driver looks for it.
+const BROWSER = process.env.BROWSER || "firefox";
+const BIN = process.env.BROWSER_BIN;
+const ENGINES = {
+  firefox: { bin: "geckodriver", args: ["--port", "4445"], caps: { browserName: "firefox", "moz:firefoxOptions": { args: ["-headless"], ...(BIN && { binary: BIN }) } } },
+  chrome: { bin: "chromedriver", args: ["--port=4445"], caps: { browserName: "chrome", "goog:chromeOptions": { args: ["--headless=new", "--window-size=1366,768"], ...(BIN && { binary: BIN }) } } },
+  webkit: { bin: "WebKitWebDriver", args: ["--port=4445"], caps: { browserName: "MiniBrowser", "webkitgtk:browserOptions": { binary: BIN || "/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser", args: ["--automation"] } } },
+};
+const ENGINE = ENGINES[BROWSER];
+if (!ENGINE) { console.error("BROWSER must be one of: " + Object.keys(ENGINES).join(", ")); process.exit(2); }
+const driver = spawn(process.env.DRIVER_BIN || ENGINE.bin, ENGINE.args, { stdio: "ignore" });
 const quit = (code) => { server.kill(); driver.kill(); process.exit(code); };
 
 async function wd(method, path, body) {
@@ -28,11 +40,19 @@ async function ready(url) {
   for (let i = 0; i < 50; i++) { try { await fetch(url); return; } catch { await sleep(100); } }
   throw new Error("not reachable: " + url);
 }
-const assert = (ok, msg) => { if (!ok) { console.error("FAIL: " + msg); quit(1); } console.log("ok   " + msg); };
+// ALL=1 goes on past a failed assertion and lists them all at the end: one run then shows
+// everything another engine does differently.
+const failed = [];
+const assert = (ok, msg) => {
+  if (ok) return console.log("ok   " + msg);
+  console.error("FAIL: " + msg);
+  if (!process.env.ALL) quit(1);
+  failed.push(msg);
+};
 
 await ready(DEMO + "/");
 await ready(DRIVER + "/status");
-const { sessionId } = await wd("POST", "/session", { capabilities: { alwaysMatch: { browserName: "firefox", "moz:firefoxOptions": { args: ["-headless"] } } } });
+const { sessionId } = await wd("POST", "/session", { capabilities: { alwaysMatch: ENGINE.caps } });
 const S = "/session/" + sessionId;
 const go = (path) => wd("POST", S + "/url", { url: DEMO + path });
 const js = (script, ...args) => wd("POST", S + "/execute/sync", { script, args });
@@ -767,5 +787,6 @@ try {
   quit(1);
 }
 await wd("DELETE", S);
+if (failed.length) { console.error(`${failed.length} failed in ${BROWSER}`); quit(1); }
 console.log("browser check OK");
 quit(0);

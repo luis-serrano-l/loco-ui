@@ -139,6 +139,8 @@ The components' own words are translatable (`i18n::Strings`; the demo has Spanis
 
 Every builder is `stable` or `beta`: a stable one changes only in a breaking release, with a
 migration note in the changelog; a beta one is new and a setter may still be renamed.
+What counts as breaking, including a change of look, is in
+[`docs/stability.md`](docs/stability.md).
 
 <details>
 <summary>Every component, the platform features it uses and its fallback</summary>

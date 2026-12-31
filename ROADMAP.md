@@ -3841,11 +3841,18 @@ Planned on 2026-12-30, from a review of the repository as someone choosing a com
 library for a Loco or Axum app would read it. In the order the gaps would stop them. Boxes
 marked "auto" need no decision and are worked top to bottom; "Yours" wait on the owner.
 
-- [ ] auto · A stability policy in `docs/stability.md` (served at `/docs/stability`, linked
+- [x] auto · A stability policy in `docs/stability.md` (served at `/docs/stability`, linked
   from the README): what a breaking change is (builder signatures, class names, markup a
   test or stylesheet can select, token names and token values), that a change of look ships
   only in a minor release with a CHANGELOG entry, and what `beta` allows. The M56 spacing
   change is the worked example.
+  Done: `docs/stability.md`, at `/docs/stability` and linked from the README's status
+  paragraph. It lists what is breaking (stable builders, class names, selectable markup,
+  token names, query and cookie names, i18n keys, MSRV and dependency ranges), says a change
+  of look ships only in a minor release with the old and new values, what `beta` allows,
+  what is never promised (whitespace, layer internals, script internals, pixels), and one
+  minor release of `#[deprecated]` before a removal. These are promises in the owner's
+  name: read them before the next release and strike what you will not keep.
 - [ ] auto · The browser check in Chromium and WebKit as well as Firefox.
   `scripts/browser-check.mjs` speaks WebDriver, so it takes the driver and browser from the
   environment (`chromedriver`, `safaridriver` or WebKitGTK's `WebKitWebDriver`); CI runs it
