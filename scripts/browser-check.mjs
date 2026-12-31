@@ -757,7 +757,11 @@ try {
   const press = (key) => wd("POST", S + "/actions", { actions: [{ type: "key", id: "kb", actions: [{ type: "keyDown", value: key }, { type: "keyUp", value: key }] }] });
   await go("/caps");
   await setCookies(caps.modern);
+  // M58: each is opened from the keyboard too (focus on its button, Enter), focus goes into
+  // a dialog, and after Escape it is back on the button that opened it.
   const overlays = [
+    ["/dialog", "main button[commandfor=confirm][command=show-modal]", "#confirm", "dialog"],
+    ["/popover", "main button[popovertarget=lui-menu-account]", "#lui-menu-account", "menu"],
     ["/dialog", "main button[commandfor=filters][command=show-modal]", "#filters", "drawer"],
     ["/popover-card", "main button[popovertarget=share]", "#share", "popover card"],
     ["/context-menu", "main button[popovertarget=ctx-report-pdf]", "#ctx-report-pdf", "context menu"],
@@ -772,6 +776,44 @@ try {
     await press("\ue00c");
     await until(async () => !(await isOpen(panel)), `${name} closed by Escape`);
     assert(true, `keyboard: Escape closes the ${name}`);
+    await js("document.querySelector(arguments[0]).focus()", trigger);
+    await press("\ue007");
+    await until(() => isOpen(panel), `${name} opened by Enter`);
+    const inside = await js("var p = document.querySelector(arguments[0]); return p.localName !== 'dialog' || p.contains(document.activeElement)", panel);
+    await press("\ue00c");
+    await until(async () => !(await isOpen(panel)), `${name} closed by Escape after Enter`);
+    assert(inside && await js("return document.activeElement === document.querySelector(arguments[0])", trigger), `keyboard: Enter opens the ${name}${panel && inside ? "" : " (focus stayed outside it)"}, Escape puts focus back on its button`);
+  }
+  // In a menu the arrow keys move between the items (the script), and Escape from an item
+  // still puts focus back on the button.
+  await go("/popover");
+  await js("document.querySelector('main button[popovertarget=lui-menu-account]').focus()");
+  await press("\ue007");
+  await until(() => isOpen("#lui-menu-account"), "menu opened by Enter");
+  await press("\ue015");
+  const onItem = await js("return !!document.activeElement.closest('#lui-menu-account')");
+  await press("\ue00c");
+  await until(async () => !(await isOpen("#lui-menu-account")), "menu closed from an item");
+  assert(onItem && await js("return document.activeElement.matches('main button[popovertarget=lui-menu-account]')"), "keyboard: Arrow Down moves into the menu, Escape from an item puts focus back on its button");
+  {
+    // The same menu without popover support: a <details>, closed by the script.
+    await go("/caps");
+    await setCookies(caps.old);
+    await go("/popover");
+    await js("document.querySelector('main #lui-menu-account > summary').focus()");
+    await press("\ue007");
+    await until(() => js("return document.querySelector('main #lui-menu-account').open"), "menu fallback opened by Enter");
+    await press("\ue004");
+    const within = await js("return !!document.activeElement.closest('#lui-menu-account') && document.activeElement.localName !== 'summary'");
+    await press("\ue00c");
+    await until(async () => !(await js("return document.querySelector('main #lui-menu-account').open")), "menu fallback closed by Escape");
+    assert(within && await js("return document.activeElement === document.querySelector('main #lui-menu-account > summary')"), "keyboard: the menu's <details> fallback opens with Enter, Tab goes into it, Escape puts focus back on its summary");
+    // A dialog without invoker commands is a page load (`?dialog=confirm`): it comes open,
+    // and its close link, reached by Tab, leads back to the page without it.
+    await go("/dialog?dialog=confirm");
+    assert(await js("return document.querySelector('#confirm').open"), "keyboard: without invoker commands the dialog comes open from the server");
+    await go("/caps");
+    await setCookies(caps.modern);
   }
 
   // Keyboard: without popover support the script closes the <details> fallback on Escape.
@@ -839,7 +881,13 @@ try {
     const main = document.querySelector("main") || [...document.querySelectorAll("*")].map((e) => e.shadowRoot && e.shadowRoot.querySelector("main")).find(Boolean);
     if (!main) return -1;
     window.__ktMain = main;
-    const sel = "a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]";
+    // What focus may change instead of an outline: the control's shadow, border and
+    // background (the OTP field's active cell), and the stroke of the shapes in it (a chart mark).
+    window.__ktLook = (el) => [el, ...el.querySelectorAll("rect, circle, path")].slice(0, 4).map((e) => {
+      const s = getComputedStyle(e);
+      return [s.boxShadow, s.borderTopColor, s.backgroundImage, s.stroke, s.strokeWidth].join("|");
+    }).join("||");
+    const sel ="a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]";
     const groups = new Map();
     let n = 0;
     for (const el of main.querySelectorAll(sel)) {
@@ -851,15 +899,42 @@ try {
         if (!groups.has(key)) groups.set(key, n++);
         el.dataset.kt = groups.get(key);
       } else el.dataset.kt = n++;
+      el.dataset.ktLook = window.__ktLook(el);
     }
     main.focus();
     return n;
+  };
+  // Where focus is: null outside <main>, else the control's number ("" for a stop that is
+  // not one, a scroller), whether focus can be seen there, and its name. Seen means an
+  // outline at least 2px wide and not transparent on the control, or on what is drawn in
+  // its place when the control itself is hidden (its label, its next sibling, a wrapper),
+  // or a shadow, border, background or stroke that focus changed (M58). A range slider
+  // draws its ring on the thumb, a pseudo-element computed style does not answer for
+  // (`::-moz-range-thumb`, `::-webkit-slider-thumb`): it is let through by class, and the
+  // screen-reader script (docs/screen-reader.md) has a line for looking at it.
+  const probe = () => {
+    let a = document.activeElement;
+    while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement;
+    if (!window.__ktMain.contains(a)) return null;
+    const drawn = (el) => {
+      if (!el) return false;
+      const s = getComputedStyle(el);
+      return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && !/transparent|, 0\)$/.test(s.outlineColor);
+    };
+    const up = a.parentElement;
+    const seen = [a, a.nextElementSibling, a.closest("label"), up, up && up.parentElement].some(drawn)
+      || (a.dataset.ktLook !== undefined && window.__ktLook(a) !== a.dataset.ktLook)
+      || a.matches(".lui-range-input");
+    const name = a.localName + (a.id ? "#" + a.id : "") + (typeof a.className === "string" && a.className ? "." + a.className.trim().split(/\s+/)[0] : "") + (a.name ? `[name=${a.name}]` : "");
+    return [(a.closest("[data-kt]") || a).dataset.kt ?? "", seen, name];
   };
   const describe = (i) => {
     const el = window.__ktMain.querySelector(`[data-kt="${i}"]`);
     return el.localName + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/)[0] : "") + (el.name ? `[name=${el.name}]` : "") + " " + (el.textContent || el.value || "").trim().slice(0, 20);
   };
   const unreached = [];
+  const disordered = [];
+  const unseen = new Set();
   let stops = 0;
   for (const [variant, cookie] of Object.entries(caps)) {
     await go("/caps");
@@ -869,11 +944,19 @@ try {
       const total = await js("return (" + mark + ")()");
       if (total < 0) { unreached.push(`${path} [${variant}]: no <main> (${await js("return location.href")})`); continue; }
       const reached = new Set();
+      let furthest = -1;
       for (let i = 0; i < total * 2 + 20; i++) {
         await tab();
-        const at = await js("var a = document.activeElement; while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement; return window.__ktMain.contains(a) ? (a.closest('[data-kt]') || a).dataset.kt ?? '' : null");
-        if (at === null) break;
-        if (at !== "") reached.add(at);
+        const stop = await js("return (" + probe + ")()");
+        if (stop === null) break;
+        const [at, seen, name] = stop;
+        if (at !== "") {
+          // The first visit of each control comes in the order the page is written in.
+          if (!reached.has(at) && Number(at) < furthest) disordered.push(`${path} [${variant}]: ${name} (${at}) after ${furthest}`);
+          furthest = Math.max(furthest, Number(at));
+          reached.add(at);
+          if (!seen) unseen.add(`${path} [${variant}]: ${name}`);
+        }
         stops++;
       }
       for (let i = 0; i < total; i++) if (!reached.has(String(i))) unreached.push(`${path} [${variant}]: ${await js("return (" + describe + ")(arguments[0])", i)}`);
@@ -881,6 +964,10 @@ try {
   }
   if (unreached.length) console.error(unreached.join("\n"));
   assert(unreached.length === 0, `keyboard: without the script, Tab reaches every control on ${pages.length} component pages x 2 caps (${stops} stops)`);
+  if (disordered.length) console.error(disordered.join("\n"));
+  assert(disordered.length === 0, "keyboard: Tab visits the controls in the order the page is written in");
+  if (unseen.size) console.error([...unseen].join("\n"));
+  assert(unseen.size === 0, "keyboard: every control Tab stops on shows where focus is (an outline of 2px or more, or a changed shadow, border, background or stroke)");
 } catch (e) {
   console.error("FAIL: " + e.message);
   await wd("DELETE", S).catch(() => {});

@@ -1418,3 +1418,20 @@ gaps found, and what came of them:
   writes a shell with a sidebar and `generate scaffold` writes bare pages, so `/books`
   has no navigation until the list is wrapped by hand (step 4 of the Loco tutorial). The
   templates cannot know the app has a shell; the tutorial says so instead.
+- **Visible focus cannot be read from the outline alone.** The keyboard walk asks at each
+  Tab stop for an outline of 2px or more on the control or on what is drawn in its place
+  (a label, a sibling, a wrapper). Three parts show focus another way and failed that
+  rule: the OTP field (a ring on the active cell, drawn in its background), a chart mark
+  (a stroke on the bar or dot inside the focused `<g>`) and the range slider (a ring on
+  the thumb). The walk now also accepts a shadow, border, background or stroke that
+  differs from the unfocused control, which covers the first two. The thumb is
+  `::-moz-range-thumb` / `::-webkit-slider-thumb`, which `getComputedStyle` does not
+  answer for, so `.lui-range-input` is let through by class and step 2.6 of
+  `docs/screen-reader.md` asks a person to look at it.
+- **Screen readers: untested.** axe and the keyboard walk are what a program can check.
+  `docs/screen-reader.md` is the script; until its "What was run" table has a row, no
+  claim about NVDA or VoiceOver is made anywhere. Tabs are links with `aria-current`, not
+  ARIA tabs, so a reader says "link, current", which the script states as expected.
+- **A dialog without invoker commands has no focus return to test.** It opens by a page
+  load (`?dialog=<id>`) and closes by a link to the page without it, so focus starts at
+  the top of the page both times. The walk asserts only that it comes open.

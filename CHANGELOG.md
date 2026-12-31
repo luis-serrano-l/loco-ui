@@ -105,6 +105,13 @@ Five changes to stable builders, each with what to do about it.
 - New: two tutorials, one CRUD screen each with its test: `docs/start/tutorial-loco.md`
   (the generator writes it) and `docs/start/tutorial-axum.md` (by hand). The installer's
   tests run every command and block of both pages from an empty directory.
+- New: the browser check walks the 77 component pages with the keyboard alone, with and
+  without the reported features: Tab visits the controls in the order the page is written
+  in, each stop shows where focus is, and a dialog, drawer, menu, popover card, context
+  menu, hover card and command palette opened with Enter put focus back on their button
+  after Escape. Nothing failed, so no component changed. `docs/screen-reader.md` is a
+  script of 54 steps for NVDA with Firefox and VoiceOver with Safari on the twenty; it has
+  not been run.
 
 #### M57
 

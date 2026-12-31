@@ -10,6 +10,8 @@ release commit by the M47 to M54 batch, not pushed):
 2. Posting the announcement (M26) and asking Loco for a link (M29), both after the publish.
 3. Filing the Blitz and browser gaps that FINDINGS marks "the owner files it".
 4. Which beta builders are deleted (M58, box 3), asked on 2026-12-31, below.
+5. Running `docs/screen-reader.md` by hand with NVDA and VoiceOver (M58, box 7) and filling
+   in its last table; a failed step goes to FINDINGS with its number.
 
 ## Which beta builders are deleted? (M58, box 3), open
 

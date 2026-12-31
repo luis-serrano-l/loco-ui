@@ -194,6 +194,10 @@ pub(crate) const NOT_SERVED: &[(&str, &str)] = &[
         "docs/deploy.md",
         "how to host this repository's demo and example, not documentation of the library",
     ),
+    (
+        "docs/screen-reader.md",
+        "a test script the owner runs by hand and fills in, not documentation",
+    ),
 ];
 
 /// A heading of a rendered file: its level, its id and its text.

@@ -4130,6 +4130,19 @@ pushed, published or posted without the owner's yes.
   stable builders in the browser check (focus order, focus return after dialog and menu
   close, visible focus), and a written screen-reader test script. Yours: running that
   script by hand.
+  Done but the run by hand: the walk covers all 77 component pages, not only the sixteen
+  that show the twenty, under both capability variants (20 243 Tab stops in Firefox). Added
+  to `scripts/browser-check.mjs`: the first visit of each control comes in document order;
+  each stop shows focus (an outline of 2px or more on the control or what is drawn in its
+  place, or a shadow, border, background or stroke that focus changed); dialog, menu,
+  drawer, popover card, context menu, hover card and palette are opened with Enter and
+  put focus back on their button after Escape; Arrow Down moves into the menu; the menu's
+  `<details>` fallback does the same through the script. Nothing failed in a component.
+  Kept different: the range slider is let through by class (its ring is on the thumb,
+  which computed style cannot read), and a dialog without invoker commands has no focus
+  return to assert (FINDINGS). `docs/screen-reader.md`: 54 steps for NVDA with Firefox and
+  VoiceOver with Safari, a column to fill in for each, not served by the demo. The box
+  stays open until the owner has run it (BLOCKED.md).
 - [ ] auto · Fix `scripts/look.sh` on the development machine (`firefox --headless
   --screenshot` hangs; drive it through WebDriver as `browser-check.mjs` does), then run
   the real look check on the twenty against their reference libraries, which M57 replaced

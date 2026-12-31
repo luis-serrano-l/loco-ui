@@ -137,6 +137,9 @@ Primitives (button, input, card, badge, icon, layouts), components built from th
 tabs, table, form, menu, combobox), widgets (calendar, kanban, uploads) and whole-page
 blocks (app shell, auth, settings, list, record, error pages). Each has a page in the
 [demo](https://luis-serrano-l.github.io/loco-ui/) with its code, props and keyboard keys.
+The browser check walks every component page with the keyboard alone (order, visible focus,
+focus back on the button after a dialog or menu closes); what a screen reader says is a
+script to run by hand, [`docs/screen-reader.md`](docs/screen-reader.md), not yet run.
 The components' own words are translatable (`i18n::Strings`; the demo has Spanish), and
 [`docs/components.md`](docs/components.md) writes a component of your own in about 30 lines.
 
