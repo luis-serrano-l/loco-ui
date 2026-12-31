@@ -4009,6 +4009,46 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
 - [ ] Yours: cut the surface. If the twenty stable builders are what you will support, say
   which of the other eighty are experiments that may be removed.
 
+## M58 · What still stops an outsider
+
+Planned on 2026-12-31, from what M57 wrote down and kept. "auto" boxes need no decision and
+are worked top to bottom; "Yours" wait on the owner. Each box is one local commit; nothing is
+pushed, published or posted without the owner's yes.
+
+- [ ] auto · Close the convention gaps left in the twenty stable builders (FINDINGS, M57):
+  `.id()` on select, combobox and the radio group; a `.get()` form fills itself from
+  `ui.params`; combobox emits its own swap root and its own chip CSS; tabs and table write
+  the narrow layout as the base; a bare checkbox in `Input`, so table stops hand-writing
+  one. Each is a breaking change in a stable builder and gets a migration note in the
+  changelog, as `docs/stability.md` asks.
+- [ ] auto · `cargo-semver-checks` in CI on the three published crates, so "stable" is
+  enforced by a tool and not by a document. State the MSRV and the Loco and Axum versions
+  supported, and test the oldest of each in CI.
+- [ ] auto, then Yours · Shrink the surface. 54 of 100 builders are beta. For each:
+  graduate it (reviewer plus browser measurement, as M57 did), move it behind a cargo
+  feature, or delete it. auto: the list with a recommendation per builder, the graduations
+  and the feature. Yours: which are deleted; nothing is deleted before you answer.
+- [ ] auto, then Yours · A live demo with a real server. The Pages export disables every
+  form, so a visitor never sees a round trip. auto: a deployable build of the demo and of
+  `examples/loco-app` (Dockerfile, health check, reset of seeded data). Yours: the deploy.
+- [ ] auto, after a push (Yours) · Safari is read from compatibility data, never measured.
+  Make the WebKit CI job block a release once it is green, and record every difference it
+  finds in FINDINGS. This closes M57's open WebKit box. The job cannot be run on the
+  development machine, so each round needs a push.
+- [ ] auto · A tutorial that builds one CRUD screen from `cargo loco new` to a sorted,
+  paged, validated table in under fifteen minutes, run from nothing in a test like the
+  quickstart, plus the same on plain Axum.
+- [ ] auto, then Yours · Accessibility beyond axe. auto: a keyboard-only walk of the twenty
+  stable builders in the browser check (focus order, focus return after dialog and menu
+  close, visible focus), and a written screen-reader test script. Yours: running that
+  script by hand.
+- [ ] auto · Fix `scripts/look.sh` on the development machine (`firefox --headless
+  --screenshot` hangs; drive it through WebDriver as `browser-check.mjs` does), then run
+  the real look check on the twenty against their reference libraries, which M57 replaced
+  with a measurement.
+- [ ] auto · An upgrade path: what `cargo lui` does to an app that already ran `install` or
+  `auth` on an older version, tested on `tests/fresh-loco-app`.
+
 ## After the publish (waits on the owner's `cargo publish`)
 - [ ] README "Install", `docs/loco.md` and the `cargo lui install` git `rev=` pin switch to
   the crates.io version (`cargo add loco-ui --features …`); the "not on crates.io yet" line goes.
