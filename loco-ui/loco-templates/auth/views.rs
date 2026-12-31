@@ -27,7 +27,7 @@ pub fn signup(ui: &Ui, values: &[(String, String)], errors: &[(&str, &str)]) -> 
             Form("/signup") values=(values) errors=(errors) submit="Sign up" {
                 text "name" "Name" required;
                 email "email" "Email" required;
-                password "password" "Password" required;
+                password "password" "Password" required help="At least 8 characters.";
             }
         }
     }
@@ -49,7 +49,7 @@ pub fn reset(ui: &Ui, action: &str, errors: &[(&str, &str)]) -> Markup {
     lui! {
         AuthPage("Choose a new password") {
             Form(action) errors=(errors) submit="Change password" {
-                password "password" "New password" required;
+                password "password" "New password" required help="At least 8 characters.";
             }
         }
     }
@@ -63,6 +63,16 @@ pub fn magic(ui: &Ui, values: &[(String, String)], errors: &[(&str, &str)]) -> M
             Form("/magic-link") values=(values) errors=(errors) submit="Email me a link" {
                 email "email" "Email" required;
             }
+        }
+    }
+}
+
+/// The page a sign-in link opens: one button, which posts to the link (`action`). Opening
+/// the link signs nobody in, so a mail scanner that follows it does not spend it.
+pub fn magic_confirm(ui: &Ui, action: &str) -> Markup {
+    lui! {
+        AuthPage("Sign in") description="This link signs you in once, then it stops working." {
+            Form(action) submit="Sign in" {}
         }
     }
 }

@@ -216,7 +216,9 @@ link), sign out, forgot and reset password, email verification and magic link. I
 starter's mail links at the pages (`/verify/<token>`, `/reset/<token>`,
 `/magic-link/<token>`) and does the cookie setting below in each `config/*.yaml`. The
 forgot and magic-link forms give the same answer whether or not an account exists, and each
-mailed link works once. `examples/loco-app` runs exactly these files, through Loco's router
+mailed link works once. A magic link opens a page with one button, so a mail scanner that
+follows the link does not spend it. What these pages protect against, and what they leave
+to you (rate limiting first), is in [Security](security.md#the-account-pages-cargo-lui-auth-writes). `examples/loco-app` runs exactly these files, through Loco's router
 and Blitz. Mail needs a `mailer:` section (`stub: true` drops every message, as the
 example does in development and tests; `smtp` on 1025 with Mailpit shows the links).
 

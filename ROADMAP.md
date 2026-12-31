@@ -3915,11 +3915,24 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
   form, table, dialog, card, tabs, toast, select, pagination and the rest by use in the two
   example apps), run `component-reviewer` and the look check on each, fix what they find and
   mark them `stable`. The README leads with those; the rest are listed as beta.
-- [ ] auto · A threat model for what `cargo lui auth` generates, in `docs/security.md`:
+- [x] auto · A threat model for what `cargo lui auth` generates, in `docs/security.md`:
   password hashing parameters, session cookie flags, session fixation and expiry, CSRF on
   the forms, sign-in timing, rate limiting (absent or not), and what the app owner must
   still do. Tests for each claim in `tests/install.rs`. Found weaknesses are fixed in the
   templates, not only written down.
+  Done: `docs/security.md` has "The account pages `cargo lui auth` writes": a table of
+  twelve threats that hold and a list of nine things that do not and are the owner's (rate
+  limiting first, then the unrevoked JWT). It says it is a threat model, not an outside
+  audit. Three weaknesses fixed in `loco-templates/auth/` and the example app: sign-up and
+  reset accepted a one-character password (now 8, `MIN_PASSWORD`, checked on the server);
+  an unknown email answered sign-in without running Argon2 (now one run, like a wrong
+  password); a magic link signed in on GET, so a mail scanner spent it, against convention
+  6 (now GET shows a button and the POST signs in; new view `magic_confirm`). The tests
+  are in `examples/loco-app/tests/pages.rs`, not `tests/install.rs`: that is where the
+  generated code runs behind Loco's router, and `install.rs` already fails when the
+  templates drift from it. Not fixed, written down: no rate limiting, sign-out does not
+  revoke the token, "That email is taken", mail sent before the answer, verification on
+  GET. Those need a store or a product decision the template cannot make.
 - [ ] auto · Beside other tools: a page each for Tailwind (the cascade layers mean utility
   classes win; which preflight rules collide), htmx and Alpine (swap roots, what
   `enhance.js` listens for, how to turn one off), with a test page per tool in the demo's

@@ -123,10 +123,10 @@ async fn world() -> World {
     }
 }
 
-/// The sign-up form for `name`: `<name>@example.com`, password `secret`.
+/// The sign-up form for `name`: `<name>@example.com`, password `secret-pass`.
 fn signup(name: &str) -> String {
     format!(
-        "name={name}&email={}%40example.com&password=secret",
+        "name={name}&email={}%40example.com&password=secret-pass",
         name.to_lowercase()
     )
 }
@@ -300,13 +300,13 @@ async fn accounts_sign_up_verify_sign_in_reset_and_magic_link() {
         "POST",
         "/signin",
         "",
-        "email=ada%40example.com&password=secret",
+        "email=ada%40example.com&password=secret-pass",
     )
     .await;
     assert_eq!(location(&res), "/");
     // Sent to sign in from a page, signing in goes back to it; a `next` off this site is
     // ignored.
-    let ada_signin = "email=ada%40example.com&password=secret";
+    let ada_signin = "email=ada%40example.com&password=secret-pass";
     let res = send(
         &router,
         "POST",
@@ -344,14 +344,22 @@ async fn accounts_sign_up_verify_sign_in_reset_and_magic_link() {
     );
     let res = send(&router, "POST", &reset, "", "password=").await;
     assert!(text(res).await.contains("This field is required."));
+    // A short password is refused by the server, on reset as on sign-up, and the link stays
+    // good for the next try.
     let res = send(&router, "POST", &reset, "", "password=better").await;
+    assert!(text(res).await.contains("Use at least 8 characters."));
+    let short = "name=Bea&email=bea%40example.com&password=1234567";
+    let res = send(&router, "POST", "/signup", "", short).await;
+    assert_eq!(res.status(), StatusCode::OK);
+    assert!(text(res).await.contains("Use at least 8 characters."));
+    let res = send(&router, "POST", &reset, "", "password=better-pass").await;
     assert_eq!(location(&res), "/signin");
     let res = send(
         &router,
         "POST",
         "/signin",
         "",
-        "email=ada%40example.com&password=secret",
+        "email=ada%40example.com&password=secret-pass",
     )
     .await;
     assert!(text(res).await.contains("Wrong email or password."));
@@ -360,7 +368,7 @@ async fn accounts_sign_up_verify_sign_in_reset_and_magic_link() {
         "POST",
         "/signin",
         "",
-        "email=ada%40example.com&password=better",
+        "email=ada%40example.com&password=better-pass",
     )
     .await;
     assert_eq!(location(&res), "/");
@@ -370,7 +378,8 @@ async fn accounts_sign_up_verify_sign_in_reset_and_magic_link() {
             .contains("Link expired")
     );
 
-    // Magic link: signs in once, then the link is spent.
+    // Magic link: opening it (a mail scanner does too) signs nobody in and spends nothing;
+    // the button on that page signs in once, then the link is spent.
     let res = send(
         &router,
         "POST",
@@ -384,7 +393,15 @@ async fn accounts_sign_up_verify_sign_in_reset_and_magic_link() {
         "/magic-link/{}",
         ada(&db).await.magic_link_token.expect("a sign-in link")
     );
-    let res = send(&router, "GET", &magic, "", "").await;
+    for _ in 0..2 {
+        let res = send(&router, "GET", &magic, "", "").await;
+        assert_eq!(res.status(), StatusCode::OK);
+        assert!(res.headers().get(header::SET_COOKIE).is_none());
+        let page = text(res).await;
+        let form = format!(r#"method="post" action="{magic}""#);
+        assert!(page.contains(&form), "{page}");
+    }
+    let res = send(&router, "POST", &magic, "", "").await;
     assert_eq!(location(&res), "/");
     auth_cookie(&res);
     assert!(
@@ -392,6 +409,127 @@ async fn accounts_sign_up_verify_sign_in_reset_and_magic_link() {
             .await
             .contains("Link expired")
     );
+}
+
+/// The claims of `docs/security.md` about the generated account pages, one by one.
+#[tokio::test]
+#[serial]
+async fn the_account_pages_hold_what_the_security_page_says() {
+    let World { router, db, .. } = world().await;
+    let res = send(&router, "POST", "/signup", "", &signup("Ada")).await;
+    let auth = auth_cookie(&res);
+
+    // The session cookie: script cannot read it, another site's post does not carry it, it
+    // lasts as long as the token, and it is `Secure` when the request was HTTPS.
+    let set = |res: &Response<Body>| {
+        let all = res.headers().get_all(header::SET_COOKIE);
+        let mut all = all.iter().filter_map(|v| v.to_str().ok());
+        all.find(|v| v.starts_with("auth=")).unwrap().to_string()
+    };
+    let cookie = set(&res);
+    for flag in [
+        "; HttpOnly",
+        "; SameSite=Lax",
+        "; Path=/",
+        "; Max-Age=604800",
+    ] {
+        assert!(cookie.contains(flag), "{flag}: {cookie}");
+    }
+    assert!(!cookie.contains("Secure"), "plain HTTP: {cookie}");
+    let signin = "email=ada%40example.com&password=secret-pass";
+    let post = |header_name: &'static str, value: &'static str| {
+        Request::builder()
+            .method("POST")
+            .uri("/signin")
+            .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+            .header(header::HOST, "notes.example")
+            .header(header_name, value)
+            .body(Body::from(signin))
+            .unwrap()
+    };
+    let https = post("x-forwarded-proto", "https");
+    let res = router.clone().oneshot(https).await.unwrap();
+    assert!(set(&res).ends_with("; Secure"), "{}", set(&res));
+
+    // A form on another site cannot post here, signed in or not (no login CSRF either).
+    for (name, value) in [
+        ("origin", "https://evil.example"),
+        ("origin", "null"),
+        ("sec-fetch-site", "cross-site"),
+        ("sec-fetch-site", "same-site"),
+    ] {
+        let res = router.clone().oneshot(post(name, value)).await.unwrap();
+        assert_eq!(res.status(), StatusCode::FORBIDDEN, "{name}: {value}");
+    }
+    let own = router
+        .clone()
+        .oneshot(post("origin", "https://notes.example"));
+    assert_eq!(own.await.unwrap().status(), StatusCode::SEE_OTHER);
+
+    // The password is stored as Argon2id with a salt of its own, never as typed.
+    let hash = ada(&db).await.password;
+    assert!(
+        hash.starts_with("$argon2id$v=19$m=19456,t=2,p=1$"),
+        "{hash}"
+    );
+
+    // An unknown email takes about as long to refuse as a wrong password: both run Argon2
+    // once. (Without that, the unknown one answers in well under a tenth of the time.)
+    let timed = |form: &'static str| {
+        let router = router.clone();
+        async move {
+            let start = std::time::Instant::now();
+            for _ in 0..3 {
+                let res = send(&router, "POST", "/signin", "", form).await;
+                assert!(text(res).await.contains("Wrong email or password."));
+            }
+            start.elapsed()
+        }
+    };
+    let wrong = timed("email=ada%40example.com&password=not-the-one").await;
+    let unknown = timed("email=nobody%40example.com&password=not-the-one").await;
+    assert!(
+        unknown * 3 > wrong,
+        "{unknown:?} for nobody, {wrong:?} for Ada"
+    );
+
+    // Links stop working with time: reset after 30 minutes, magic link after 5.
+    send(&router, "POST", "/forgot", "", "email=ada%40example.com").await;
+    send(
+        &router,
+        "POST",
+        "/magic-link",
+        "",
+        "email=ada%40example.com",
+    )
+    .await;
+    let user = ada(&db).await;
+    let reset = format!("/reset/{}", user.reset_token.unwrap());
+    let magic = format!("/magic-link/{}", user.magic_link_token.unwrap());
+    let ago = |minutes| chrono::Local::now() - chrono::Duration::minutes(minutes);
+    user_rows::Entity::update_many()
+        .col_expr(user_rows::Column::ResetSentAt, Expr::value(ago(31)))
+        .col_expr(user_rows::Column::MagicLinkExpiration, Expr::value(ago(1)))
+        .exec(&db)
+        .await
+        .unwrap();
+    for (method, link) in [
+        ("GET", &reset),
+        ("POST", &reset),
+        ("GET", &magic),
+        ("POST", &magic),
+    ] {
+        let res = send(&router, method, link, "", "password=long-enough").await;
+        assert!(res.headers().get(header::SET_COOKIE).is_none());
+        assert!(text(res).await.contains("Link expired"), "{method} {link}");
+    }
+
+    // Signing out removes the cookie from this browser. The token itself is not revoked: a
+    // copy taken before still works until it expires (the page says so, under "Yours").
+    let res = send(&router, "POST", "/signout", &auth, "").await;
+    assert!(set(&res).starts_with("auth=; ") && set(&res).contains("Max-Age=0"));
+    let res = send(&router, "GET", "/notes", &auth, "").await;
+    assert_eq!(res.status(), StatusCode::OK, "the copied token");
 }
 
 /// Notes: a notebook, a note with tags, the reading view, the tag filter, the table, pin and

@@ -22,6 +22,13 @@ pub const COOKIE: &str = "auth";
 pub const HOME: &str = "/";
 /// What the forgot-password and magic-link forms say, whether or not the email has an account.
 const SENT: &str = "If an account uses that email, a link is on its way. It works once.";
+/// The shortest password sign-up and reset accept, counted in characters.
+pub const MIN_PASSWORD: usize = 8;
+const TOO_SHORT: &str = "Use at least 8 characters.";
+
+fn long_enough(password: &str) -> bool {
+    password.chars().count() >= MIN_PASSWORD
+}
 
 /// The `Set-Cookie` value that signs `user` in: `HttpOnly`, and `Secure` over HTTPS.
 fn session(ui: &Ui, ctx: &AppContext, user: &users::Model) -> Result<String> {
@@ -64,8 +71,17 @@ async fn signin(
     let email = form.required::<String>("email");
     let password = form.required::<String>("password");
     let user = match (email, password) {
-        (Some(email), Some(password)) => found(users::Model::find_by_email(&ctx.db, &email).await)?
-            .filter(|user| user.verify_password(&password)),
+        (Some(email), Some(password)) => {
+            match found(users::Model::find_by_email(&ctx.db, &email).await)? {
+                Some(user) => Some(user).filter(|user| user.verify_password(&password)),
+                None => {
+                    // An unknown email costs one Argon2 run as well, so how long the answer
+                    // takes does not say whether the account exists.
+                    loco_rs::hash::hash_password(&password).ok();
+                    None
+                }
+            }
+        }
         _ => None,
     };
     if let Some(user) = user {
@@ -96,8 +112,13 @@ async fn signup(
     let name = form.required::<String>("name");
     let email = form.required::<String>("email");
     let password = form.required::<String>("password");
-    let mut taken = false;
+    // One more message than the blank-field ones, keyed to its field.
+    let mut extra = None;
     let errors = match (name, email, password) {
+        (Some(_), Some(_), Some(password)) if !long_enough(&password) => {
+            extra = Some(("password", TOO_SHORT));
+            FieldErrors::default()
+        }
         (Some(name), Some(email), Some(password)) => {
             let params = RegisterParams {
                 name,
@@ -116,7 +137,7 @@ async fn signup(
                     return welcome(&ui, &ctx, &user, &message);
                 }
                 Err(ModelError::EntityAlreadyExists) => {
-                    taken = true;
+                    extra = Some(("email", "That email is taken."));
                     FieldErrors::default()
                 }
                 Err(ModelError::Validation(e)) => FieldErrors::from(&e),
@@ -126,9 +147,7 @@ async fn signup(
         _ => form.errors(),
     };
     let mut pairs = errors.pairs();
-    if taken {
-        pairs.push(("email", "That email is taken."));
-    }
+    pairs.extend(extra);
     let body = views::account::signup(&ui, form.values(), &pairs);
     Ok(ui.page("Sign up", body).into_response())
 }
@@ -214,9 +233,14 @@ async fn reset(
         return Ok(expired(&ui, "/forgot").into_response());
     };
     let mut form = Submitted::new(posted);
-    let Some(password) = form.required::<String>("password") else {
+    let password = form.required::<String>("password");
+    let Some(password) = password.filter(|password| long_enough(password)) else {
         let errors = form.errors();
-        let body = views::account::reset(&ui, &format!("/reset/{token}"), &errors.pairs());
+        let mut pairs = errors.pairs();
+        if pairs.is_empty() {
+            pairs.push(("password", TOO_SHORT));
+        }
+        let body = views::account::reset(&ui, &format!("/reset/{token}"), &pairs);
         return Ok(ui.page("Choose a new password", body).into_response());
     };
     user.into_active_model()
@@ -253,7 +277,22 @@ async fn magic(
     Ok(ui.redirect("/signin").ok(SENT).into_response())
 }
 
-/// The link in the magic-link email: signs in once, then the link is spent.
+/// The link in the magic-link email. Opening it signs nobody in and spends nothing, since
+/// mail scanners and link previews open links too: it shows one button, which posts.
+#[debug_handler]
+async fn magic_confirm(
+    ui: Ui,
+    State(ctx): State<AppContext>,
+    Path(token): Path<String>,
+) -> Result<Response> {
+    if found(users::Model::find_by_magic_token(&ctx.db, &token).await)?.is_none() {
+        return Ok(expired(&ui, "/magic-link").into_response());
+    }
+    let body = views::account::magic_confirm(&ui, &format!("/magic-link/{token}"));
+    Ok(ui.page("Sign in", body).into_response())
+}
+
+/// The button on that page: signs in once, then the link is spent.
 #[debug_handler]
 async fn magic_signin(
     ui: Ui,
@@ -281,5 +320,5 @@ pub fn routes() -> Routes {
         .add("/forgot", get(forgot_page).post(forgot))
         .add("/reset/{token}", get(reset_page).post(reset))
         .add("/magic-link", get(magic_page).post(magic))
-        .add("/magic-link/{token}", get(magic_signin))
+        .add("/magic-link/{token}", get(magic_confirm).post(magic_signin))
 }

@@ -14,6 +14,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
   look, and what a beta builder may still change.
 - New: `docs/browsers.md`, generated: per component, the first Chrome, Firefox and Safari
   version with its full behaviour, and what is tested.
+- Fixed, in what `cargo lui auth` writes (rerun it, or copy the three changes from
+  `loco-templates/auth/`): sign-up and reset refuse a password under 8 characters; sign-in
+  takes as long for an unknown email as for a wrong password; a magic link opened with GET
+  shows a button and only its POST signs in, so a mail scanner no longer spends the link.
+- Docs: a threat model for the generated account pages in `docs/security.md`, with what is
+  left to the app (rate limiting, token revocation).
 - Docs: components inside a Tera view of a Loco app, in `docs/start/loco.md`; the example
   app's `/about` is one.
 - CI: the browser check runs in Chrome as well as Firefox (`BROWSER=chrome`); WebKitGTK
