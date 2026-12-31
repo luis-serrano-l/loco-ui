@@ -22,6 +22,22 @@ use crate::{
 
 pub struct App;
 
+/// Loco's Tera engine over `assets/views/`, as a generated Loco app has it. Only `/about`
+/// uses it: the one page kept in Tera to show components inside a Tera view.
+struct TeraViews;
+
+#[async_trait]
+impl Initializer for TeraViews {
+    fn name(&self) -> String {
+        "view-engine".to_string()
+    }
+
+    async fn after_routes(&self, router: axum::Router, _ctx: &AppContext) -> Result<axum::Router> {
+        use loco_rs::controller::views::{ViewEngine, engines::TeraView};
+        Ok(router.layer(axum::Extension(ViewEngine::from(TeraView::build()?))))
+    }
+}
+
 #[async_trait]
 impl Hooks for App {
     fn app_name() -> &'static str {
@@ -42,6 +58,7 @@ impl Hooks for App {
         Ok(vec![
             Box::new(loco_ui::loco::Initializer),
             Box::new(loco_ui::loco::SignIn("/signin")),
+            Box::new(TeraViews),
         ])
     }
 
@@ -78,6 +95,7 @@ impl Hooks for App {
             .add_route(controllers::account::routes())
             .add_route(controllers::notes::routes())
             .add_route(controllers::home::routes())
+            .add_route(controllers::about::routes())
     }
 
     async fn connect_workers(_ctx: &AppContext, _queue: &Queue) -> Result<()> {

@@ -37,6 +37,9 @@ What wrote what:
 - **By hand**: notes (`src/controllers/notes.rs`, `src/views/notes.rs`, the migration that
   recreates the table), the overview, the shell (`src/views/shell.rs`), the look
   (`src/views/look.rs`, one layer in `App::after_routes`) and the seed.
+- **A Tera view**: `/about` (`src/controllers/about.rs`, `assets/views/about.html`) keeps
+  Loco's Tera engine and prints a table and a dialog the controller rendered. The other
+  pages do not use Tera.
 - **`cargo lui auth`**: `src/controllers/account.rs` and `src/views/account.rs`, on the
   starter's `users` model and `AuthMailer` (`src/mailers/`); a test in `loco-ui` fails if they
   drift from the templates. Development and tests send no mail (`mailer.stub`); set

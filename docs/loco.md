@@ -430,5 +430,7 @@ and left out:
 - Maud escapes by default and checks the markup at compile time; Tera output would have to be
   marked `| safe`.
 
-A Tera page can still link to or embed a Maud-rendered fragment from its own route; there is
-nothing to share at template level.
+What does work is the other direction: the controller renders a component and hands the
+string to the template, which prints it with `| safe`. The component gets `ui` as usual and
+the template stays Tera. The recipe is in
+[An app that keeps its Tera views](start/loco.md#an-app-that-keeps-its-tera-views).

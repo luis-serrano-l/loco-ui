@@ -162,6 +162,44 @@ async fn ada_with_rows(router: &Router) -> String {
 /// Signed out: a signed-in page sends to the sign-in form and back, the front page is the
 /// landing page, a session whose user is gone is signed out, and a path no route answers is
 /// loco-ui's 404 page.
+/// `/about` stays a Tera view: the components arrive as strings, unescaped once, styled by
+/// the linked stylesheet, and they still read the request (the sort, the capabilities).
+#[tokio::test]
+#[serial]
+async fn a_tera_view_holds_components() {
+    let World { router, tag, .. } = world().await;
+    let html = text(send(&router, "GET", "/about", "", "").await).await;
+    assert!(html.contains("<title>About · Notes</title>"), "{html}");
+    assert!(html.contains(r#"class="lui-table""#), "{html}");
+    assert!(!html.contains("&lt;div"), "escaped twice: {html}");
+    assert!(html.contains(loco_ui::layout::stylesheet_url()));
+    assert_eq!(html.matches("<script").count(), 1);
+    assert!(html.contains(&tag));
+    // A browser that has reported nothing gets the beacons and the fallback dialog.
+    assert!(html.contains(r#"class="lui-caps""#), "{html}");
+    assert!(!html.contains("commandfor="), "{html}");
+
+    // The sort link the table wrote is followed: the rows come back in that order.
+    let start = html.find(r#"href="/about?"#).expect("a sort link") + 6;
+    let link = &html[start..start + html[start..].find('"').unwrap()];
+    let sorted = text(send(&router, "GET", &link.replace("&amp;", "&"), "", "").await).await;
+    assert!(sorted.contains("aria-sort="), "{link}: {sorted}");
+    let at = |name: &str| sorted.find(&format!(">{name}</a>")).unwrap();
+    assert!(at("About") < at("Notebooks") && at("Notebooks") < at("Tasks"));
+
+    // With every capability reported, the same template gets the modal dialog.
+    let cookie: Vec<String> = (loco_ui::Cap::ALL.iter())
+        .map(|cap| format!("lui-cap-{}=1", cap.name()))
+        .collect();
+    let modern = text(send(&router, "GET", "/about", &cookie.join("; "), "").await).await;
+    assert!(modern.contains("commandfor="), "{modern}");
+    assert!(!modern.contains(r#"class="lui-caps""#));
+
+    let mut page = Page::render(router.clone(), "/about", "").await;
+    assert!(page.is_visible("h1") && page.is_visible(".lui-table"));
+    page.screenshot(format!("{SHOTS}/loco-about.png")).unwrap();
+}
+
 #[tokio::test]
 #[serial]
 async fn signed_out_visitors_get_the_sign_in_form_the_landing_page_and_the_404() {

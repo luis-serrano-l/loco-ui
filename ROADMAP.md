@@ -3896,11 +3896,21 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
   Done: `deny` stays out of `pages`' needs, as the comment there argues, and is the fourth
   check of the weekly run, read against the committed lockfile, so an advisory becomes an
   issue within a week. Dependabot already covered `cargo` (monthly); nothing to add.
-- [ ] auto · Loco with Tera: find out and write down whether one component can be used in an
+- [x] auto · Loco with Tera: find out and write down whether one component can be used in an
   app that keeps its Tera views (a Tera function that renders a builder, or a Maud fragment
   passed into the template context). If it works, `docs/start/loco.md` gets the recipe and
   the example app one Tera page that uses it; if it does not, the page says so first, with
   what moving a view to Maud costs.
+  Done: it works with a fragment in the context and no new API. The controller takes
+  `ui: Ui`, renders the component to a string and passes it in `data!`; the template prints
+  it with `| safe`, links `layout::stylesheet_url()` and prints `caps::beacons` and
+  `enhance::script_tag`. `docs/start/loco.md` has the recipe ("An app that keeps its Tera
+  views") with what the template does not get (the app's `Look`, the flash, the title) and
+  what moving the view to Maud costs; `docs/loco.md` points to it. The example app has
+  `/about` on Loco's Tera engine with a sortable table and a dialog; its test follows the
+  sort link and checks both dialog variants. Seen in Firefox: styled by `/lui.css`. Blitz
+  shows it unstyled, since the test harness does not fetch a linked stylesheet. A Tera
+  function per component stays left out, for the reasons in `docs/loco.md`.
 - [ ] auto · Stable first. Pick the twenty builders an app cannot do without (button, input,
   form, table, dialog, card, tabs, toast, select, pagination and the rest by use in the two
   example apps), run `component-reviewer` and the look check on each, fix what they find and

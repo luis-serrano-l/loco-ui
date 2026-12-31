@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Notes</title>
+  {# The components' styles: one cached file, in CSS layers, so this page's own rules win. #}
+  <link rel="stylesheet" href="{{ stylesheet }}">
+  <style>
+    .about { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+  <main class="about">
+    <h1>About this app</h1>
+    <p>This page is a Tera view. The table and the dialog below are loco-ui components, rendered
+      in the controller and passed in as strings.</p>
+
+    {# Rendered by Maud, which has already escaped the data: print it as it is. #}
+    {{ pages | safe }}
+    {{ credits | safe }}
+
+    <p><a href="/">Back to the notes</a></p>
+  </main>
+
+  {# Teach the server what this browser supports, and the optional in-place updates. #}
+  {{ beacons | safe }}
+  {{ script | safe }}
+</body>
+</html>

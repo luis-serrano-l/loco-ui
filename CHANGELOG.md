@@ -14,6 +14,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
   look, and what a beta builder may still change.
 - New: `docs/browsers.md`, generated: per component, the first Chrome, Firefox and Safari
   version with its full behaviour, and what is tested.
+- Docs: components inside a Tera view of a Loco app, in `docs/start/loco.md`; the example
+  app's `/about` is one.
 - CI: the browser check runs in Chrome as well as Firefox (`BROWSER=chrome`); WebKitGTK
   runs it and reports.
 - CI: a weekly run on the newest Rust, dependencies and Firefox (tests, installer, browser

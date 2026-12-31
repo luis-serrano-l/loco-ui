@@ -42,6 +42,69 @@ cargo lui install      # the dependency, scaffold templates, layout view, Look, 
 cargo lui auth         # sign-in, sign-up, reset password, email verification, magic link
 ```
 
+## An app that keeps its Tera views
+
+A component works inside a Tera view: the controller renders it to a string and the template
+prints it. Nothing has to move to Maud first, and `cargo lui install` is not needed, only the
+dependency and the [initializer line](../loco.md#the-initializer-line).
+
+```rust
+// src/controllers/about.rs
+use loco_rs::prelude::*;
+use loco_ui::prelude::*;
+
+async fn show(ui: Ui, ViewEngine(v): ViewEngine<TeraView>) -> Result<Response> {
+    let pages = lui! {
+        Table("pages", "/about") hide_search {
+            column "page" "Page" sortable;
+            column "how" "Built with";
+            rows ([("Notes", "Maud"), ("About", "Tera")]);
+        }
+    };
+    format::render().view(&v, "about.html", data!({
+        "stylesheet": loco_ui::layout::stylesheet_url(),
+        "pages": pages.into_string(),
+        "beacons": loco_ui::caps::beacons(&ui.caps).into_string(),
+        "script": loco_ui::enhance::script_tag().into_string(),
+    }))
+}
+```
+
+```html
+<!-- assets/views/about.html -->
+<head>
+  <link rel="stylesheet" href="{{ stylesheet }}">
+</head>
+<body>
+  <h1>About</h1>
+  {{ pages | safe }}
+  {{ beacons | safe }}
+  {{ script | safe }}
+</body>
+```
+
+- `ui: Ui` is an extractor like any other, so the component still reads the request: the sort
+  and page in the query, the saved state, what the browser supports.
+- `| safe` is right here and only here: Maud has already escaped the data inside the markup.
+  Never pass user text that way.
+- `stylesheet` is `/lui.css?v=<hash>`, which the initializer serves and browsers cache for a
+  year. It is in CSS layers, so the app's own rules win without `!important`. It also sets
+  base rules for bare elements (`body`, headings, links, `p`); a page with its own
+  stylesheet keeps its look where it says so and takes loco-ui's where it does not.
+- `beacons` tells the server what the browser supports. Leave it out and every component
+  renders its fallback, which works but is the plainer variant. `script` is the optional
+  in-place updates; leave it out and every link and form is a full page load.
+
+What the template does not get: an app `Look` is added by `ui.page`, so a Tera page shows
+the default colours unless it prints `LOOK.tokens.css()` in a `<style>`; and the flash, toasts and
+page title that `ui.page` writes are the template's job. When most of a view is components,
+moving it to Maud is less work than passing each part through: the view becomes one
+function that takes `&Ui` and the rows ([Views: Maud, not Tera](../loco.md#views-maud-not-tera)),
+and the controller's last line becomes `Ok(ui.page("About", views::about::show(&ui, &rows)))`.
+
+[`examples/loco-app`](../../examples/loco-app) has this page at `/about`
+(`src/controllers/about.rs`, `assets/views/about.html`), with a test that follows a sort link.
+
 ## By hand
 
 Add the dependency:
