@@ -1531,7 +1531,8 @@ input[type=radio]::before {
 input:is([type=checkbox], [type=radio]):checked::before { scale: 1; }
 input[type=range] { min-height: 0; padding: 0; border: 0; box-shadow: none; accent-color: var(--lui-primary); }
 input[type=color] { padding: 0.25rem; }
-input[type=file] { padding-block: 0.25rem; }
+/* One line as tall as the control: with block padding the button and file name sat 3px high (M58). */
+input[type=file] { padding-block: 0; line-height: calc(var(--lui-control-h) - 2px); }
 input::file-selector-button { font: inherit; font-weight: 500; color: var(--lui-fg); background: transparent; border: 0; padding: 0 0.5rem 0 0; }
 :is(input, select, textarea):focus-visible { border-color: var(--lui-ring); }
 /* Radix disabled: a --lui-gray-2 fill, --lui-gray-6 border and --lui-gray-11 text, not a faded control. */

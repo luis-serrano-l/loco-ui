@@ -357,8 +357,10 @@ pub const CSS: &str = r#"
 .lui-tabs[data-orientation=vertical] { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; }
 .lui-tabs[data-orientation=vertical] .lui-tabs-select { grid-column: 1 / -1; }
 .lui-tabs[data-orientation=vertical] .lui-tabs-list {
-  grid-column: 1 / -1; justify-self: start; flex-direction: column; flex-wrap: nowrap; align-self: stretch; padding: 0;
-  background: none; border-radius: 0; border-inline-end: 1px solid var(--lui-line);
+  grid-column: 1 / -1; flex-direction: column; flex-wrap: nowrap; align-self: stretch; padding: 0;
+  /* Stacked (narrow): the titles take the width and the rule is under them, not beside
+     them where it would divide nothing (M58). */
+  background: none; border-radius: 0; border-block-end: 1px solid var(--lui-line);
 }
 .lui-tabs[data-orientation=vertical] .lui-tabs-trigger { padding: 0.5rem 1rem; border-radius: 0; }
 .lui-tabs[data-orientation=vertical] .lui-tabs-mark { inset: 0 -1px 0 auto; width: 2px; border-radius: 0; background: var(--lui-fg); box-shadow: none; }
@@ -380,7 +382,7 @@ pub const CSS: &str = r#"
   .lui-tabs-select { display: none; }
   .lui-tabs-select ~ .lui-tabs-list { display: inline-flex; }
   .lui-tabs-underline .lui-tabs-select ~ .lui-tabs-list { display: flex; }
-  .lui-tabs[data-orientation=vertical] .lui-tabs-list { grid-column: 1; }
+  .lui-tabs[data-orientation=vertical] .lui-tabs-list { grid-column: 1; justify-self: start; border-block-end: 0; border-inline-end: 1px solid var(--lui-line); }
   .lui-tabs[data-orientation=vertical] .lui-tabs-panel { grid-column: 2; padding: 0 0 0 var(--lui-space-4); }
 }
 "#;

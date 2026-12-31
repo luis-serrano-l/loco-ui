@@ -1554,6 +1554,9 @@ pub const CSS: &str = r#"
     linear-gradient(to left, var(--lui-bg) 40%, transparent) right / 1.5rem 100% no-repeat local,
     radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--lui-fg) 16%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--lui-fg) 16%, transparent), transparent) right / 0.75rem 100% no-repeat scroll;
+  /* The frame is one surface: the sticky cells and the shadows' covers paint --lui-bg, so
+     on a card or panel of another colour the rest of the table must too (M58). */
+  background-color: var(--lui-bg);
 }
 .lui-table-scroll > table { width: 100%; margin: 0; }
 .lui-table-scroll :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--lui-bg); }

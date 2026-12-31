@@ -5,8 +5,9 @@ description: Compare a loco-ui demo page with the library it copies - `scripts/l
 
 # Look check
 
-`scripts/look.sh` drives headless Firefox against the debug demo on port 3009. Nothing in it
-is a test: you are the comparison.
+`scripts/look.sh` drives headless Firefox against the debug demo on port 3009, through
+geckodriver (`scripts/look-shot.mjs`; needs node 22 for its WebSocket). Nothing in it is a
+test: you are the comparison.
 
 ## Steps
 
@@ -22,7 +23,9 @@ is a test: you are the comparison.
    scripts/look.sh --only <name> --no-ref        # skip the reference page
    ```
    It writes `<name>-{light,dark}-{1280,768,420}.png` and `<name>-ref.png` (the reference at
-   1280, light). Each shot can take up to 90 seconds; give the command a ten-minute timeout.
+   1280, light). `--only` takes several names with commas between them
+   (`--only button,field,table`): one run, one demo, one Firefox per colour scheme. A page
+   takes about two seconds; a reference page that never finishes loading is shot after 45.
 4. Read every PNG with the Read tool: the six of ours and the reference. Check:
    - **Against the reference:** heights, paddings, radii, gaps, font sizes and weights,
      borders, shadows, the colour step of each state (hover and focus do not show in a still
@@ -39,11 +42,13 @@ is a test: you are the comparison.
 
 ## Notes
 
-- The first visit in each profile teaches the server the browser's capabilities; look.sh
-  makes it before shooting, so the shots are the modern variant. For the fallback variant,
+- The first visit in each browser (one per colour scheme) teaches the server its
+  capabilities; look-shot.mjs makes it before shooting, so the shots are the modern variant. For the fallback variant,
   read the Blitz shots in `target/shots/<page>-fallback.png` (after `cargo test -p loco-ui-test`) instead, then delete them.
 - Firefox here is a snap: output paths must be absolute and inside the project, which
   look.sh already does. Do not move the output to `/tmp`.
-- Reduced motion is on in both profiles, so a dialog or drawer is never caught mid-animation.
+- The 420 shots are a real 420px viewport (WebDriver BiDi); a WebDriver window alone stops
+  at 500.
+- Reduced motion is on in both browsers, so a dialog or drawer is never caught mid-animation.
 - A reference page that changed or moved shows a 404 or a cookie banner: say so and compare
   with what you know of the library.

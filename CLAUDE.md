@@ -31,7 +31,7 @@ cargo bench -p loco-ui           # criterion: stylesheet, layout, table with 1 0
 scripts/bench-gate.sh [percent]    # after `cargo bench -p loco-ui --bench render -- --baseline base`: fails when a median got that much slower (25); CI reports it on PRs
 scripts/bench.sh                   # latency baseline: curl p50/p95 TTFB and Firefox navigation timing on 3001
 node scripts/bench-swap.mjs [runs] # click-to-paint of in-place updates: the script beside htmx 2 on the same answers
-scripts/look.sh [--only <name>] [--tag <tag>] [--no-ref]  # Firefox shots of every page (light/dark, 1280/768/420) beside its M34 reference, into target/look/[<tag>/]
+scripts/look.sh [--only <name>[,<name>…]] [--tag <tag>] [--no-ref]  # Firefox shots (geckodriver, scripts/look-shot.mjs) of every page (light/dark, 1280/768/420) beside its M34 reference, into target/look/[<tag>/]
 cargo run -p demo -- spec write    # regenerate spec/components.json and the README feature matrix from loco_ui::spec::SPECS
 scripts/snapshot.sh [dir]          # static GitHub Pages snapshot of every GET page into target/site/
 scripts/images.sh                  # docker: build demo/Dockerfile and examples/loco-app/Dockerfile, start each, wait for its health check (docs/deploy.md; CI's `images` job)

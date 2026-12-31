@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Side-by-side look check (M20, M34): Firefox screenshots of every component page, light and
 # dark, 1280, 768 and 420 wide, plus the reference library's page for the same component, into
-# target/look/ (or target/look/<tag>/). Needs a built demo (`cargo build -p demo`) and Firefox.
+# target/look/ (or target/look/<tag>/). Needs a built demo (`cargo build -p demo`), Firefox,
+# geckodriver and node 22 (scripts/look-shot.mjs takes the shots through WebDriver).
 # Nothing here is a test: compare by eye, then delete the PNGs.
-# Usage: scripts/look.sh [--only <name>] [--tag <before|after|…>] [--no-ref]
+# Usage: scripts/look.sh [--only <name>[,<name>…]] [--tag <before|after|…>] [--no-ref]
 set -eu
 cd "$(dirname "$0")/.."
 only="" tag="" ref=1
@@ -16,12 +17,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 out="$PWD/target/look${tag:+/$tag}"
-mkdir -p "$out/light" "$out/dark"
-echo 'user_pref("layout.css.prefers-color-scheme.content-override", 1);' > "$out/light/user.js"
-printf 'user_pref("layout.css.prefers-color-scheme.content-override", 0);\nuser_pref("ui.systemUsesDarkTheme", 1);\n' > "$out/dark/user.js"
-# Reduced motion: every duration is zero, so a shot never catches an opening dialog, drawer or
-# menu at its @starting-style first frame (they looked blank or half-slid in).
-for scheme in light dark; do echo 'user_pref("ui.prefersReducedMotion", 1);' >> "$out/$scheme/user.js"; done
+mkdir -p "$out"
 
 # name | demo path | reference page (the M34 box's library; empty: no counterpart)
 radix=https://www.radix-ui.com/themes/docs/components
@@ -105,31 +101,40 @@ changelog|/changelog|
 examples|/examples|
 stage-both|/button?themes=both&stage=narrow|
 "
-if [ -n "$only" ] && ! echo "$pages" | grep -q "^$only|"; then
-  echo "no page named $only in scripts/look.sh" >&2; exit 2
-fi
+# --only takes one name or several with commas between them.
+for one in $(echo "$only" | tr ',' ' '); do
+  if ! echo "$pages" | grep -q "^$one|"; then
+    echo "no page named $one in scripts/look.sh" >&2; exit 2
+  fi
+done
 
+# A run straight after another finds the port still held for a moment: wait for it, then
+# start the demo and say so when it does not come up.
+for _ in $(seq 40); do curl -s -o /dev/null http://127.0.0.1:3009/ || break; sleep 0.25; done
 PORT=3009 target/debug/demo >/dev/null 2>&1 &
 server=$!
-trap 'kill $server' EXIT
-for _ in $(seq 20); do curl -s -o /dev/null http://127.0.0.1:3009/ && break; sleep 0.25; done
+trap 'kill $server 2>/dev/null || true' EXIT
+up=0
+for _ in $(seq 40); do
+  if curl -s -o /dev/null http://127.0.0.1:3009/; then up=1; break; fi
+  sleep 0.25
+done
+if [ "$up" = 0 ] || ! kill -0 $server 2>/dev/null; then
+  echo "the demo did not start on port 3009 (build it: cargo build -p demo; or the port is taken)" >&2; exit 1
+fi
 
-shot() { timeout 90 firefox --headless --profile "$out/$1" --window-size="$2" --screenshot "$out/$3.png" "$4" >/dev/null 2>&1 || true; }
-# First visit teaches the server the browser's capabilities; screenshots come from the second.
-shot light 1280,900 warm-light http://127.0.0.1:3009/
-shot dark 1280,900 warm-dark http://127.0.0.1:3009/
-rm -f "$out"/warm-*.png
+# One job a line for look-shot.mjs: scheme|width|height|file|url. It visits the demo's front
+# page first in each browser, which teaches the server the browser's capabilities.
 echo "$pages" | while IFS='|' read -r name path url; do
   [ -n "$name" ] || continue
-  [ -z "$only" ] || [ "$name" = "$only" ] || continue
+  case ",$only," in ",," | *",$name,"*) ;; *) continue ;; esac
   for scheme in light dark; do
     for width in 1280 768 420; do
-      shot "$scheme" "$width,1600" "$name-$scheme-$width" "http://127.0.0.1:3009$path"
+      echo "$scheme|$width|1600|$out/$name-$scheme-$width.png|http://127.0.0.1:3009$path"
     done
   done
   if [ -n "$url" ] && [ "$ref" = 1 ]; then
-    shot light 1280,2600 "$name-ref" "$url"
+    echo "light|1280|2600|$out/$name-ref.png|$url"
   fi
-  echo "shot $name"
-done
+done | node scripts/look-shot.mjs http://127.0.0.1:3009/ || echo "some shots are missing (above)" >&2
 ls "$out"/*.png | wc -l | xargs -I{} echo "{} PNGs under ${out#$PWD/}/"

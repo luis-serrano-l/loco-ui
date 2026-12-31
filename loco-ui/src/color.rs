@@ -252,7 +252,7 @@ pub const CSS: &str = r#"
   background: var(--lui-color-value); border: 2px solid var(--lui-bg); box-shadow: 0 0 0 1px var(--lui-input);
 }
 .lui-color-presets .lui-button:hover { background: var(--lui-color-value); box-shadow: 0 0 0 1px var(--lui-gray-8); }
-.lui-color-presets .lui-button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--lui-primary); }
+.lui-color-presets .lui-button.lui-button[aria-pressed=true] { background: var(--lui-color-value); box-shadow: 0 0 0 2px var(--lui-primary); }
 @media (pointer: coarse) { .lui-color-presets .lui-button { width: var(--lui-hit); height: var(--lui-hit); } }
 "#;
 
