@@ -7,6 +7,8 @@ error[E0061]: this method takes 1 argument but 0 arguments were supplied
 note: method defined here
  --> $WORKSPACE/loco-ui/src/tabs.rs
   |
+  | impl Ui {
+  |     /// An empty strip named `name` (the key in `?tab.<name>=`); add tabs with [`Tabs::tab`].
   |     pub fn tabs<'a>(&'a self, name: &'a str) -> Tabs<'a> {
   |            ^^^^
 help: provide the argument

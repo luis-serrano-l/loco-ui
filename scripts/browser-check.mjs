@@ -38,8 +38,14 @@ const go = (path) => wd("POST", S + "/url", { url: DEMO + path });
 const js = (script, ...args) => wd("POST", S + "/execute/sync", { script, args });
 const find = (css) => wd("POST", S + "/element", { using: "css selector", value: css }).then((e) => Object.values(e)[0]);
 // A swap can land between find and click; a stale reference just means "find it again".
-const click = async (css) => wd("POST", S + `/element/${await find(css)}/click`, {})
-  .catch((e) => (/stale/.test(e.message) ? click(css) : Promise.reject(e)));
+// Firefox 162 runs a view transition between documents, and for its 120ms a click on a part
+// that has a `view-transition-name` (a table row) answers "could not be scrolled into view".
+const click = async (css, tries = 10) => wd("POST", S + `/element/${await find(css)}/click`, {})
+  .catch(async (e) => {
+    if (/stale/.test(e.message)) return click(css, tries);
+    if (tries > 0 && /scrolled into view/.test(e.message)) { await sleep(100); return click(css, tries - 1); }
+    throw e;
+  });
 const type = async (css, text) => wd("POST", S + `/element/${await find(css)}/value`, { text });
 const navigations = () => js("return performance.getEntriesByType('navigation').length");
 async function until(fn, what, ms = 3000) {

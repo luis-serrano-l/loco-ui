@@ -1,5 +1,7 @@
 error[E0080]: evaluation panicked: `tone="dangr"` is not a `Tone`: write one of `loco_ui::variant::Tone::NAMES`
  --> tests/ui/unknown_choice.rs:5:42
   |
+3 | fn main() {
+4 |     let ui = Ui::from_request("/", "", "");
 5 |     let _ = lui! { Button("Delete") tone="dangr"; };
   |                                          ^^^^^^^ evaluation of `main::__LUI_CHOICE` failed here
