@@ -2,6 +2,9 @@
   "private": true,
   "description": "Test-only tools for scripts/browser-check.mjs; nothing here is served.",
   "devDependencies": {
-    "axe-core": "4.14.0"
+    "@alpinejs/csp": "3.17.6",
+    "@tailwindcss/browser": "4.3.5",
+    "axe-core": "4.14.0",
+    "htmx.org": "2.0.11"
   }
 }

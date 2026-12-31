@@ -3933,14 +3933,35 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
   templates drift from it. Not fixed, written down: no rate limiting, sign-out does not
   revoke the token, "That email is taken", mail sent before the answer, verification on
   GET. Those need a store or a product decision the template cannot make.
-- [ ] auto · Beside other tools: a page each for Tailwind (the cascade layers mean utility
+- [x] auto · Beside other tools: a page each for Tailwind (the cascade layers mean utility
   classes win; which preflight rules collide), htmx and Alpine (swap roots, what
   `enhance.js` listens for, how to turn one off), with a test page per tool in the demo's
   test suite that loads both and fails on a console error.
-- [ ] auto · `lui!` in the editor: measure what rust-analyzer gives inside the macro
+  Done: `docs/beside.md` (`/docs/beside`), one page with a section per tool, since the
+  three rest on the same two facts (the layers, and a script that only listens on
+  `document`). Measured with Tailwind 4.3.5, htmx 2.0.11 and Alpine 3.17.6. Found:
+  Tailwind's Preflight beats the components (its `base` layer is declared after the
+  library's), so the page says to import Tailwind without it, and then utilities win and
+  nothing else moves; `hx-boost` made a link in a swap root fetch twice, fixed in
+  `enhance.rs` (a click another script has cancelled is left alone, as submits already
+  were); standard Alpine and `hx-on:*` are refused by `script-src 'self'`, so the page
+  names Alpine's CSP build. Kept different from the box: the demo ships one script, so
+  there is no demo page that loads a second one; `scripts/browser-check.mjs` puts each
+  tool into a demo page, as it does axe, and fails on an uncaught error, a rejected
+  promise or a policy violation. The three are exact-pinned dev dependencies of `scripts/`.
+- [x] auto · `lui!` in the editor: measure what rust-analyzer gives inside the macro
   (completion of setters, go to definition, the position of an error) and record it in
   `docs/ergonomics.md`. Where spans can be improved in `loco-ui-macros`, improve them; the
   `trybuild` files pin the result.
+  Done: `docs/ergonomics.md` has "`lui!` in the editor", measured at fourteen positions
+  by driving rust-analyzer 1.101 over LSP on a throwaway test file (kept short: the page
+  has a 96 KB budget). Hover, go to definition and the
+  position of an error are exact for components, setters and items; setter and item
+  completion works once a letter is typed. Two gaps, both in how rust-analyzer completes
+  inside a macro, written down and not fixed: nothing on an empty place before `;`, and
+  no completion of component names (the macro turns `Button` into `button`). No span in
+  `loco-ui-macros` needed changing, so no `trybuild` file changed. A flat module of
+  builder names would give name completion; not built, it is a hundred items for one row.
 - [x] auto · The compiler-message tests no longer break with each Rust release: pin them to
   the MSRV toolchain in CI, or normalise the context lines, so `test` fails only when the
   macro's own message changes.

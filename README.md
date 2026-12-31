@@ -142,6 +142,8 @@ migration note in the changelog; a beta one is new and a setter may still be ren
 What counts as breaking, including a change of look, is in
 [`docs/stability.md`](docs/stability.md). The first Chrome, Firefox and Safari version with each
 component's full behaviour, and what is tested, is in [`docs/browsers.md`](docs/browsers.md).
+An app that already uses Tailwind, htmx or Alpine keeps it:
+[`docs/beside.md`](docs/beside.md) has the one setting each needs.
 
 <details>
 <summary>Every component, the platform features it uses and its fallback</summary>

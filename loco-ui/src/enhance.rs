@@ -17,7 +17,8 @@
 //! **Contract:** an element with an `id` and `data-lui="swap"` is a swap root. Submitting a
 //! form or following a same-origin link inside it fetches the response, parses it, and
 //! replaces the root with the element of the same `id` from the new document. The flash
-//! messages, the toast list, `<title>` and `data-theme` are synced too, and the URL follows the response.
+//! messages, the toast list, `<title>` and `data-theme` are synced too, and the URL follows the response. A click or submit that
+//! another script has already cancelled (`preventDefault`) is left to that script.
 //! A form or link anywhere may name its root instead with `data-lui-target="#id"`, and
 //! `data-lui-swap="outer|inner|append|prepend"` (default `outer`) says how the new element
 //! lands: replace the root, replace its children, or add them at the end or the start. The
@@ -292,7 +293,7 @@ document.addEventListener("submit", function (e) {
 
 document.addEventListener("click", function (e) {
   var a = e.target.closest("a[href]");
-  if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   var d = a.closest(".lui-dialog");
   if (d && a.hash && a.hash.length > 1 && a.hash === "#" + (d.querySelector("dialog") || {}).id) {
     var dialog = d.querySelector("dialog");

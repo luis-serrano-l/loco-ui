@@ -552,6 +552,81 @@ try {
   await go("/blocks/record");
   assert(await js("const [t, d] = ['.lui-record-fields dt', '.lui-record-fields dd'].map((s) => document.querySelector(s).getBoundingClientRect()); return d.left > t.right && Math.abs(t.top - d.top) < 1"), "record page: fields side by side in the card");
 
+  // Beside other tools (docs/beside.md): Tailwind, htmx and Alpine loaded into a demo page,
+  // each with the enhancement script running, under the demo's Content-Security-Policy. The
+  // demo ships one script, so this driver puts the other in, as it does axe. Any uncaught
+  // error, rejected promise or policy violation fails.
+  const tool = (file) => readFileSync(new URL("./node_modules/" + file, import.meta.url), "utf8");
+  const load = (source) => wd("POST", S + "/execute/sync", {
+    args: [source],
+    script: `const note = (m) => { document.documentElement.dataset.errors = (document.documentElement.dataset.errors || "") + m + "\\n"; };
+      addEventListener("error", (e) => note(e.message));
+      addEventListener("unhandledrejection", (e) => note(String(e.reason)));
+      addEventListener("securitypolicyviolation", (e) => note("csp: " + e.violatedDirective));
+      (0, eval)(arguments[0]);`,
+  });
+  const errors = () => js("return document.documentElement.dataset.errors || ''");
+  const style = (css, prop) => js("return getComputedStyle(document.querySelector(arguments[0]))[arguments[1]]", css, prop);
+  const requests = (kind) => js("return performance.getEntriesByType('resource').filter((r) => r.initiatorType === arguments[0] && r.name.includes('sort.files')).length", kind);
+  const sorted = async () => (await js("return document.querySelector('.lui-table th[aria-sort]')?.textContent.trim()")) === "Size▲";
+  const sort = "document.querySelector(\".lui-table th a[href*='sort.files=size']\").click()";
+
+  // Tailwind 4, its browser build. Imported without Preflight, a component keeps its look
+  // and a utility class on it wins; with Preflight (the default import) the button loses
+  // its padding and border, which is why the page says to leave it out.
+  const tailwind = async (css) => {
+    await go("/button");
+    const before = [await style("main .lui-button", "paddingLeft"), await style("main h1", "fontSize")];
+    await js(`const s = document.createElement("style"); s.type = "text/tailwindcss"; s.textContent = arguments[0]; document.head.append(s);
+      const d = document.createElement("div"); d.id = "tw"; d.className = "pl-8"; document.querySelector("main").append(d);`, css);
+    await load(tool("@tailwindcss/browser/dist/index.global.js"));
+    await until(async () => (await style("#tw", "paddingLeft")) === "32px", "Tailwind compiled its utilities");
+    return before;
+  };
+  let [padding, heading] = await tailwind('@import "tailwindcss/theme.css" layer(theme); @import "tailwindcss/utilities.css" layer(utilities);');
+  assert(await style("main .lui-button", "paddingLeft") === padding && await style("main .lui-button", "borderTopWidth") === "1px" && await style("main h1", "fontSize") === heading, "Tailwind without Preflight: buttons and headings keep their look");
+  await js("document.querySelector('main .lui-button').classList.add('p-8', 'rounded-none')");
+  await until(async () => (await style("main .lui-button", "paddingLeft")) === "32px", "a utility on a button");
+  assert(await style("main .lui-button", "borderTopLeftRadius") === "0px", "Tailwind: a utility class wins over the component's rule");
+  assert(await errors() === "", "Tailwind: no error beside the script");
+  [padding] = await tailwind('@import "tailwindcss";');
+  assert(padding !== "0px" && await style("main .lui-button", "paddingLeft") === "0px" && await style("main .lui-button", "borderTopWidth") === "0px", "Tailwind with Preflight: its reset beats the components (the documented collision)");
+
+  // htmx 2. Unmarked, it leaves a swap root to the script: one fetch, no reload. An element
+  // with hx-get works on the same page.
+  await go("/table");
+  await js(`const b = document.createElement("button"); b.id = "hx"; b.type = "button"; b.setAttribute("hx-get", "/button"); b.setAttribute("hx-select", "h1"); b.setAttribute("hx-target", "#hx-out");
+    const o = document.createElement("div"); o.id = "hx-out"; document.querySelector("main").append(b, o);`);
+  await load(tool("htmx.org/dist/htmx.min.js"));
+  await js(sort);
+  await until(sorted, "sorted beside htmx");
+  assert(await requests("fetch") === 1 && await requests("xmlhttprequest") === 0 && await navigations() === 1, "htmx: a swap root is still the script's, one request");
+  await js("document.querySelector('#hx').click()");
+  await until(async () => (await js("return document.querySelector('#hx-out').textContent")) === "Buttons and badges", "hx-get answered");
+  assert(await errors() === "", "htmx: no error beside the script");
+  // hx-boost on the body: htmx cancels the click and the script stands back, so the page is
+  // fetched once, by htmx. The script's own behaviour still works in the body htmx put in.
+  await go("/table");
+  await js("document.body.setAttribute('hx-boost', 'true')");
+  await load(tool("htmx.org/dist/htmx.min.js"));
+  await js(sort);
+  await until(sorted, "sorted through hx-boost");
+  assert(await requests("xmlhttprequest") === 1 && await requests("fetch") === 0, "htmx: a boosted link is fetched once, by htmx");
+  assert(await errors() === "", "htmx: no error with hx-boost");
+
+  // Alpine 3, the CSP build (the standard build evaluates strings, which the policy
+  // refuses). State outside a swap root survives a swap.
+  await go("/table");
+  await js(`const d = document.createElement("div"); d.id = "alpine"; d.setAttribute("x-data", "{ n: 1 }");
+    d.innerHTML = '<button type="button" x-on:click="n++">+</button><output x-text="n"></output>'; document.querySelector("main").prepend(d);`);
+  await load(tool("@alpinejs/csp/dist/cdn.min.js"));
+  await js("document.querySelector('#alpine button').click()");
+  await until(async () => (await js("return document.querySelector('#alpine output').textContent")) === "2", "Alpine counted");
+  await js(sort);
+  await until(sorted, "sorted beside Alpine");
+  assert(await js("return document.querySelector('#alpine output').textContent") === "2" && await navigations() === 1, "Alpine: its state outside a swap root survives the swap");
+  assert(await errors() === "", "Alpine (CSP build): no error beside the script");
+
   // Accessibility: axe-core on every route, as each visitor variant sees it.
   // Runs in the page: load axe, check, answer the violations. One pattern is let through
   // (FINDINGS, M29): the <button><selectedcontent> of a customisable select, which Firefox

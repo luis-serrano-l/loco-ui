@@ -62,6 +62,22 @@ Dialog("Delete account") id="confirm" title="Delete account?" small danger
 | Route lines (`demo/src/routes/`) | 1791 | 1798: nested blocks take a line more, loops a few less |
 | Where to read a component's options | its **Setters** paragraph | the same, plus `loco_ui::props()`, `spec/components.json` and a props table on each demo page |
 
+## `lui!` in the editor
+
+What rust-analyzer 1.101 answers inside `lui!`, asked over its protocol (M57):
+
+- Hover on a component, setter or item (`Button`, `primary`, `tab`): the method's
+  signature and doc comment. Go to definition: its `pub fn` in the component's file.
+- A mistyped setter or item (`vertcal`): the error sits on that word and offers
+  `vertical`. A mistyped component (`Butto`): on the name, offering `button`, the method
+  behind `Button`.
+- Completion of a setter or item after one letter (`Button("Next") pri`), or between the
+  component and a setter already there: the builder's methods.
+- No completion on an empty place before `;`, and none of component names: the macro
+  turns `Button` into `button`, so the name rust-analyzer tries does not come back.
+
+No span needed changing; the `trybuild` cases pin the error positions.
+
 <details>
 <summary>History: the M17 audit and M18 (the API before builders)</summary>
 

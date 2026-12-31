@@ -139,6 +139,13 @@ pub(crate) const DOCS: &[Doc] = &[
         source: include_str!("../../docs/latency.md"),
     },
     Doc {
+        href: "/docs/beside",
+        file: "docs/beside.md",
+        label: "Beside Tailwind, htmx, Alpine",
+        group: "Guides",
+        source: include_str!("../../docs/beside.md"),
+    },
+    Doc {
         href: "/docs/comparison",
         file: "docs/comparison.md",
         label: "Comparison",
