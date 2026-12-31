@@ -1406,3 +1406,15 @@ gaps found, and what came of them:
 - **A reset has to keep the demo account's id.** Loco's session cookie names the user by
   `pid`, and `create_with_password` draws a new one, so the first version of the reset
   signed the demo account out every interval. The seed now sets a fixed `pid`.
+- **A tutorial that is its own test has to be written for the test.** Each edit on the two
+  tutorial pages is one of three sentences ("Create `file`:", "In `file`, replace … with",
+  "In `file`, add at the end:") so a test can apply it, and every block must be one of
+  them. What that caught on the first runs: rustfmt wraps the pasted test code differently
+  at the Loco app's depth of nesting than it reads on the page (five places), and
+  `loco_rs::testing::prelude::*` is an unused import beside `use super::*` in a controller
+  (the scaffold already imports Loco's prelude). A reader who ran the starter's
+  `scripts/check.sh` would have hit both.
+- **The scaffold's pages are not in the starter's app shell.** `cargo lui new --loco`
+  writes a shell with a sidebar and `generate scaffold` writes bare pages, so `/books`
+  has no navigation until the list is wrapped by hand (step 4 of the Loco tutorial). The
+  templates cannot know the app has a shell; the tutorial says so instead.

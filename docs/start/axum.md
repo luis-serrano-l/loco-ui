@@ -102,6 +102,8 @@ run.
 
 ## Next
 
+- [The tutorial](tutorial-axum.md): a list that searches, sorts and pages and a form for
+  new and edit, with its test, on the app `cargo lui new` writes.
 - Keep a value between requests with `Saved<T>` (a serde value in a cookie) and
   `redirect.save(&value)`; read posts by name with `Posted`, files included.
 - Give the app its look once with a `Look` layer: [Theming](../theming.md).

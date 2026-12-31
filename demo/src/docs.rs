@@ -62,6 +62,20 @@ pub(crate) const DOCS: &[Doc] = &[
         source: include_str!("../../docs/start/any-server.md"),
     },
     Doc {
+        href: "/start/tutorial-loco",
+        file: "docs/start/tutorial-loco.md",
+        label: "Tutorial: Loco",
+        group: "Get started",
+        source: include_str!("../../docs/start/tutorial-loco.md"),
+    },
+    Doc {
+        href: "/start/tutorial-axum",
+        file: "docs/start/tutorial-axum.md",
+        label: "Tutorial: Axum",
+        group: "Get started",
+        source: include_str!("../../docs/start/tutorial-axum.md"),
+    },
+    Doc {
         href: "/docs/api",
         file: "docs/api.md",
         label: "API rules",
@@ -178,8 +192,7 @@ pub(crate) const NOT_SERVED: &[(&str, &str)] = &[
     ),
     (
         "docs/deploy.md",
-        "how to host this repository's demo and example, not documentation of the library; \
-         one more link in the docs navigation also puts /docs/ergonomics over the 96 KB budget",
+        "how to host this repository's demo and example, not documentation of the library",
     ),
 ];
 

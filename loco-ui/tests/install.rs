@@ -90,7 +90,12 @@ fn read(app: &Path, file: &str) -> String {
     fs::read_to_string(app.join(file)).unwrap()
 }
 
+/// The target directory the built apps share. `LUI_INSTALL_TARGET` names another, an empty
+/// one to time a build from nothing (the tutorials' "under fifteen minutes").
 fn target() -> PathBuf {
+    if let Some(dir) = std::env::var_os("LUI_INSTALL_TARGET") {
+        return PathBuf::from(dir);
+    }
     Path::new(SOURCE).join("../target/lui-install-target")
 }
 
@@ -495,6 +500,183 @@ fn an_ejected_app_compiles() {
     install(&app);
     lui(&["eject"], &app, &[]);
     cargo(&app, &["check"]);
+}
+
+/// One instruction of a tutorial page (`docs/start/tutorial-*.md`), in the order written.
+#[derive(Debug, PartialEq)]
+enum Step {
+    /// A line of an `sh` block.
+    Run(String),
+    /// "Create `file`:" and the block under it.
+    Create(String, String),
+    /// "In `file`, add at the end:" and the block under it.
+    Append(String, String),
+    /// "In `file`, replace", a block, "with", a block.
+    Replace(String, String, String),
+}
+
+/// The steps of a tutorial page. Every fenced block has to be one: a block the test would
+/// not run is a block nobody checks, so it fails here.
+fn steps(markdown: &str) -> Vec<Step> {
+    let mut steps = Vec::new();
+    let mut said = "";
+    let mut replacing: Option<(String, String)> = None;
+    let mut lines = markdown.lines();
+    while let Some(line) = lines.next() {
+        let Some(language) = line.strip_prefix("```") else {
+            if !line.trim().is_empty() {
+                said = line.trim();
+            }
+            continue;
+        };
+        let mut block = String::new();
+        for inner in lines.by_ref().take_while(|l| *l != "```") {
+            block.push_str(inner);
+            block.push('\n');
+        }
+        // "… In `src/lib.rs`, replace": the file between the last pair of backticks.
+        let file = || {
+            let name = said.rsplit('`').nth(1);
+            name.unwrap_or_else(|| panic!("no file named in: {said}"))
+                .to_string()
+        };
+        if language == "sh" {
+            let commands = block.lines().map(|l| l.split(" #").next().unwrap().trim());
+            steps.extend(
+                commands
+                    .filter(|l| !l.is_empty())
+                    .map(|l| Step::Run(l.into())),
+            );
+        } else if said == "with" {
+            let (file, old) = replacing
+                .take()
+                .expect("a \"with\" block after a \"replace\"");
+            steps.push(Step::Replace(file, old, block));
+        } else if said.ends_with(", replace") {
+            replacing = Some((file(), block));
+        } else if said.ends_with(", add at the end:") {
+            steps.push(Step::Append(file(), block));
+        } else if said.starts_with("Create `") {
+            steps.push(Step::Create(file(), block));
+        } else {
+            panic!("a block the test does not run, under: {said}");
+        }
+    }
+    assert!(replacing.is_none(), "a \"replace\" block with no \"with\"");
+    steps
+}
+
+/// Do what a tutorial page says, in a new directory: its commands (the installer is the
+/// binary built here, `new --loco` starts from the fixture in place of `loco new`, and the
+/// lines that install a tool or start a server are left out) and its file edits. The page
+/// ends with `cargo test`, so this fails when its own test does. Returns the seconds taken.
+fn follow(name: &str, markdown: &str) -> u64 {
+    let started = std::time::Instant::now();
+    let mut dir = scratch(name);
+    fs::create_dir_all(&dir).unwrap();
+    let mut tested = false;
+    for step in steps(markdown) {
+        match step {
+            Step::Run(line) => {
+                let words: Vec<&str> = line.split_whitespace().collect();
+                match words.as_slice() {
+                    ["cargo", "install", ..] | ["cargo", "loco", "start"] => {}
+                    ["cd", to] => dir = dir.join(to),
+                    ["cargo", "lui", "new", app, rest @ ..] => {
+                        let from: &[&str] = if rest.contains(&"--loco") {
+                            &["--from", FIXTURE]
+                        } else {
+                            &[]
+                        };
+                        let rest = [rest, from, &["--dep-path", SOURCE]].concat();
+                        lui(&["new"], &dir.join(app), &rest);
+                    }
+                    ["cargo", rest @ ..] => {
+                        tested |= rest.first() == Some(&"test");
+                        cargo(&dir, rest);
+                    }
+                    _ => panic!("a command the test does not know: {line}"),
+                }
+            }
+            Step::Create(file, text) => {
+                let path = dir.join(&file);
+                assert!(!path.exists(), "{file} is there already");
+                fs::create_dir_all(path.parent().unwrap()).unwrap();
+                fs::write(path, text).unwrap();
+            }
+            Step::Append(file, text) => {
+                let was = read(&dir, &file);
+                fs::write(dir.join(&file), format!("{was}\n{text}")).unwrap();
+            }
+            Step::Replace(file, old, new) => {
+                let was = read(&dir, &file);
+                assert_eq!(was.matches(&old).count(), 1, "{file} has not once:\n{old}");
+                fs::write(dir.join(&file), was.replacen(&old, &new, 1)).unwrap();
+            }
+        }
+    }
+    assert!(tested, "{name}: the page never runs `cargo test`");
+    // What the page has the reader paste is formatted and warning-free, as the starter's
+    // `scripts/check.sh` asks.
+    cargo(&dir, &["fmt", "--check"]);
+    cargo(&dir, &["clippy", "--all-targets", "--", "-D", "warnings"]);
+    started.elapsed().as_secs()
+}
+
+#[test]
+fn a_tutorial_page_is_read_as_steps() {
+    let page = "Intro.\n\n```sh\ncargo lui new shelf   # a comment\ncd shelf\n```\n\nCreate `src/a.rs`:\n\n```rust\nfn a() {}\n```\n\nThen. In `src/lib.rs`, replace\n\n```rust\nmod b;\n```\n\nwith\n\n```rust\nmod a;\nmod b;\n```\n\nIn `src/a.rs`, add at the end:\n\n```rust\nfn c() {}\n```\n";
+    let run = |line: &str| Step::Run(line.into());
+    assert_eq!(
+        steps(page),
+        [
+            run("cargo lui new shelf"),
+            run("cd shelf"),
+            Step::Create("src/a.rs".into(), "fn a() {}\n".into()),
+            Step::Replace(
+                "src/lib.rs".into(),
+                "mod b;\n".into(),
+                "mod a;\nmod b;\n".into()
+            ),
+            Step::Append("src/a.rs".into(), "fn c() {}\n".into()),
+        ]
+    );
+}
+
+/// Both tutorials have steps and end with a test; the ignored tests below run them.
+#[test]
+fn the_tutorials_are_all_steps() {
+    for page in [TUTORIAL_AXUM, TUTORIAL_LOCO] {
+        let steps = steps(&tutorial(page));
+        assert!(steps.len() > 8, "{steps:?}");
+        assert_eq!(steps.last(), Some(&Step::Run("cargo test".into())));
+    }
+}
+
+const TUTORIAL_AXUM: &str = "tutorial-axum.md";
+const TUTORIAL_LOCO: &str = "tutorial-loco.md";
+
+/// A page of `docs/start/`, read from the repository (it is outside the packaged crate).
+fn tutorial(file: &str) -> String {
+    read(Path::new(SOURCE), &format!("../docs/start/{file}"))
+}
+
+/// `docs/start/tutorial-axum.md` from an empty directory: the starter, the books screen as
+/// the page writes it, then the page's own test of the sorted, searched and paged list and
+/// the form that comes back.
+#[test]
+#[ignore]
+fn the_axum_tutorial_runs_from_nothing() {
+    let seconds = follow("tutorial_axum", &tutorial(TUTORIAL_AXUM));
+    eprintln!("the Axum tutorial's commands and builds took {seconds} s");
+}
+
+/// `docs/start/tutorial-loco.md` the same way, from `loco new`'s files.
+#[test]
+#[ignore]
+fn the_loco_tutorial_runs_from_nothing() {
+    let seconds = follow("tutorial_loco", &tutorial(TUTORIAL_LOCO));
+    eprintln!("the Loco tutorial's commands and builds took {seconds} s");
 }
 
 /// `examples/loco-app` generates its scaffolds from its own copy of the templates; that copy

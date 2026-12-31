@@ -102,6 +102,9 @@ Five changes to stable builders, each with what to do about it.
   reads `HOST` for the address it binds. The notes app has a production configuration and
   `DEMO_RESET_MINUTES`, which seeds the demo account and puts the data back on that
   interval. `scripts/images.sh` and CI's `images` job build and start both.
+- New: two tutorials, one CRUD screen each with its test: `docs/start/tutorial-loco.md`
+  (the generator writes it) and `docs/start/tutorial-axum.md` (by hand). The installer's
+  tests run every command and block of both pages from an empty directory.
 
 #### M57
 

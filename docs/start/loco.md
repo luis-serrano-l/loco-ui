@@ -26,6 +26,9 @@ and everything still works.
 
 ## Next steps
 
+[The tutorial](tutorial-loco.md) goes on from here: a rule on a field, the list in the app
+shell, and a test of the sorted, paged list and the form that comes back.
+
 ```sh
 cargo loco generate migration AddPinnedToArticles pinned:bool   # a new column; add its field to src/views/articles.rs
 cargo lui add badge                                          # copy a component into src/ui/ to edit

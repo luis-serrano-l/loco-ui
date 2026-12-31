@@ -4105,9 +4105,27 @@ pushed, published or posted without the owner's yes.
   Make the WebKit CI job block a release once it is green, and record every difference it
   finds in FINDINGS. This closes M57's open WebKit box. The job cannot be run on the
   development machine, so each round needs a push.
-- [ ] auto · A tutorial that builds one CRUD screen from `cargo loco new` to a sorted,
+- [x] auto · A tutorial that builds one CRUD screen from `cargo loco new` to a sorted,
   paged, validated table in under fifteen minutes, run from nothing in a test like the
   quickstart, plus the same on plain Axum.
+  Done: `docs/start/tutorial-loco.md` and `docs/start/tutorial-axum.md`, served at
+  `/start/tutorial-loco` and `/start/tutorial-axum` and linked from the README and the
+  three start pages. Loco: `cargo lui new --loco`, `generate scaffold book`, a
+  `#[validate(range(..))]` rule, the list in the app shell, a test in the controller.
+  Axum: the starter, a `books` module by hand (`ui.table_query`, `sort_by`, `page_of`,
+  one form for new and edit, 422 with the page on a mistake), a test file. Each page is
+  its own test: `the_loco_tutorial_runs_from_nothing` and
+  `the_axum_tutorial_runs_from_nothing` (`loco-ui/tests/install.rs`, ignored, run by CI's
+  `install` job) read the Markdown, run its `sh` lines and apply its "Create", "replace …
+  with" and "add at the end" blocks in an empty directory, run the page's closing
+  `cargo test`, then `cargo fmt --check` and clippy with warnings denied. A block that is
+  none of those fails the quick test `the_tutorials_are_all_steps`, so no code on the
+  page goes unrun. Measured from an empty build directory (`LUI_INSTALL_TARGET`): 20 s
+  for Axum, 159 s for Loco, on the development machine; the `cargo install` lines are
+  not run by the test (it uses the binary it built, and the fixture in place of
+  `loco new`) and are not in those figures. Kept different from the plan: the Axum
+  tutorial keeps its books in memory, not in SQLite through `sqlx`, so the page is the
+  screen and nothing else; it points at `examples/admin` for the database.
 - [ ] auto, then Yours · Accessibility beyond axe. auto: a keyboard-only walk of the twenty
   stable builders in the browser check (focus order, focus return after dialog and menu
   close, visible focus), and a written screen-reader test script. Yours: running that

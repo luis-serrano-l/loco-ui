@@ -49,6 +49,8 @@ page works with script off, and why a reload or a shared link shows the same thi
 
 ## Next
 
+- A tutorial, one CRUD screen with its test: [on Loco](tutorial-loco.md), where a generator
+  writes it, or [on Axum](tutorial-axum.md), by hand.
 - [Write your own component](../components.md) from the same primitives.
 - [Theming](../theming.md): every colour, size and corner is a `--lui-*` token.
 - [State](../state.md): what travels in the URL, what in cookies.

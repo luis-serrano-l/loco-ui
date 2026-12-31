@@ -191,6 +191,9 @@ async fn pages_ship_only_the_enhancement_script() {
                 "/changelog" => 160,
                 // The longest guide, the whole API reference.
                 "/docs/api" => 112,
+                // The second longest guide; M58's two tutorials, a link each in every page's
+                // navigation and search box, took it from 95 to 97 KB.
+                "/docs/ergonomics" => 104,
                 _ => 96,
             } * 1024;
             assert!(

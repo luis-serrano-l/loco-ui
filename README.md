@@ -35,7 +35,9 @@ cargo loco start                   # http://localhost:5150
 Sign in as the seeded account (`demo@example.com` / `demo-password`) and open `/articles`:
 a list that pages, searches and sorts in the database, a form that shows its mistakes again,
 a delete that asks first, and a CSV download. Turn JavaScript off and all of it still works.
-[`docs/start/loco.md`](docs/start/loco.md) goes on from here.
+[`docs/start/loco.md`](docs/start/loco.md) goes on from here, and two tutorials build one
+screen step by step with its test: [on Loco](docs/start/tutorial-loco.md) and
+[on plain Axum](docs/start/tutorial-axum.md). A test runs both from an empty directory.
 
 ## What a page looks like in code
 
