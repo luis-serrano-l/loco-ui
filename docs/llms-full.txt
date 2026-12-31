@@ -506,6 +506,7 @@ assert_eq!(lui! { Button("Continue") primary large block trailing=(Icon::ArrowRi
 | `required` | switch |  | `off` | `required` | One choice must be picked before the form submits. |
 | `help` | value | `help: &'a str` |  |  | Help text under the choices. |
 | `error` | value | `message: &'a str` |  |  | A server message under the choices. |
+| `id` | value | `id: &'a str` |  | `id` | What the choices' ids are built from, `f-<name>` by default. |
 
 ## Keyboard of `Input`
 
@@ -531,7 +532,7 @@ assert_eq!(lui! { Button("Continue") primary large block trailing=(Icon::ArrowRi
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-switch` | `--lui-on-primary`, `--lui-duration-fast`, `--lui-ease-spring`, `--lui-gray-5`, `--lui-gray-6`, `--lui-shadow-xs`, `--lui-duration`, `--lui-primary`, `--lui-gray-4` |
+| `.lui-switch` | `--lui-on-primary`, `--lui-duration-fast`, `--lui-ease-spring`, `--lui-gray-5`, `--lui-gray-6`, `--lui-shadow-xs`, `--lui-duration`, `--lui-primary`, `--lui-gray-4`, `--lui-hit` |
 | `.lui-field` | `--lui-text-2`, `--lui-danger`, `--lui-control-h-sm`, `--lui-control-h-lg`, `--lui-text-3`, `--lui-brand-3` |
 | `.lui-error` | `--lui-danger`, `--lui-text-2` |
 | `.lui-radio-group-text` |  |
@@ -1957,7 +1958,7 @@ assert_eq!(same.into_string(), html);
 | `tab` | item | `title: &'a str, body: Markup` |  |  | A tab titled `title` with its panel. |
 | `lazy` | item | `title: &'a str, body: impl Fn() -> Markup + 'a` |  |  | A tab whose panel is rendered only when it is the open one. |
 | `badge` | modifier | `text: impl Display` |  |  | A count after the title of the tab added last. |
-| `vertical` | switch |  | `off` |  | Titles in a column on the left, the open panel beside them. |
+| `vertical` | switch |  | `off` |  | Titles in a column, the open panel beside them from 30rem of the tabs' own width and under them below that. |
 | `select_below` | switch |  | `off` |  | Under 30rem of its own width the titles give way to a `<select>`. |
 | `underline` | switch |  | `off` |  | Titles on a hairline, the open one marked by a 2px bar (Radix TabNav). |
 | `size` | choice: 1, 2, 3 | `size: impl Into<Size>` | `2` |  | The titles' text and padding: smaller at 1, larger at 3. |
@@ -1989,8 +1990,9 @@ assert_eq!(same.into_string(), html);
 |---|---|---|---|
 | `hidden` | 1 | 1 | 1 |
 | `view-transition-name` | 111 | 144 | 18 |
+| `container query` | 105 | 110 | 16 |
 
-- Fallback: no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button
+- Fallback: no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button; without container queries the tabs keep their narrow layout
 - Needs script: no
 - Responsive by: container
 - Look after: Radix Themes Tabs and TabNav
@@ -2013,6 +2015,9 @@ morphs to the next one on switch.
   the new tab, across documents through the layout's `@view-transition` rule and in place
   with the enhancement script. `view-transition-class: lui-tabs-mark` (Chrome 125,
   Firefox 144, Safari 18.2) gives the slide the `--lui-ease-spring` curve.
+- A container query (Chrome 105, Firefox 110, Safari 16) on the tabs' own width: the
+  narrow layout is the base, and from 30rem `.select_below()` tabs show their titles and
+  `.vertical()` tabs sit beside their panel.
 
 **Accessibility:** each tab is a link, the open one `aria-current="true"` (one tab stop
 each, Enter follows it); the narrow select is named "Tab"; not the ARIA tablist pattern,
@@ -2023,7 +2028,9 @@ serious or critical violation).
 **What it does not do without script:** arrow keys between tabs (the WAI-ARIA tabs
 pattern); each tab is a link reached by Tab.
 
-**Fallback:** none needed: links, a flex row and a grid work everywhere. Without
+**Fallback:** links, a flex row and a grid work everywhere. Without container queries
+the tabs keep their narrow layout at every width: the select in place of the titles
+under `.select_below()`, and vertical titles above their panel. Without
 `Caps::ViewTransitions` the chip carries no transition name and simply appears on the new
 tab.
 
@@ -2200,6 +2207,8 @@ assert_eq!(same.into_string(), html);
 | `keep` | item | `name: &'a str` |  |  | A query parameter of this page (`view`) carried, with the request's value, by the search form, every result and every chip's remove link. |
 | `disabled` | switch |  | `off` | `disabled` | The box and its button disabled, the chips without remove links, no results. |
 | `readonly` | switch |  | `off` |  | The box `readonly`, the chips without remove links, no results. |
+| `id` | value | `id: &'a str` |  | `id` | What its ids are built from instead of `name`, for two comboboxes with one name on a page. |
+| `target` | value | `id: &'a str` |  |  | The id of a swap root of the caller's that the script updates instead of the combobox alone (`data-lui-target`). |
 
 ## Keyboard of `Combobox`
 
@@ -2218,6 +2227,7 @@ assert_eq!(same.into_string(), html);
 | `.lui-combobox` | `--lui-space-2` |
 | `.lui-combobox-input` |  |
 | `.lui-combobox-chips` |  |
+| `.lui-combobox-chip` | `--lui-radius-sm`, `--lui-brand-3`, `--lui-brand-11`, `--lui-text-1`, `--lui-leading-1`, `--lui-brand-5`, `--lui-hit` |
 | `.lui-combobox-results` | `--lui-space-2`, `--lui-space-4` |
 | `.lui-combobox-status` | `--lui-space-2`, `--lui-text-2`, `--lui-muted` |
 | `.lui-combobox-list` | `--lui-space-1`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-text-2`, `--lui-space-2`, `--lui-radius-sm`, `--lui-primary`, `--lui-on-primary`, `--lui-hit` |
@@ -2271,7 +2281,9 @@ the `<datalist>` sent with the page.
 
 **Without script:** results update per round trip and the arrow keys do not move into
 the list (Tab does). With the enhancement script the form is submitted as you type and
-ArrowDown/ArrowUp walk the input and the results.
+ArrowDown/ArrowUp walk the input and the results. The combobox is its own swap root
+(`id="lui-combobox-<name>"`), so only it is replaced; where the selection filters
+something beside it, `.target("list")` names the caller's swap root to replace instead.
 
 ```rust
 use loco_ui::prelude::*;
@@ -2470,10 +2482,9 @@ assert_eq!(same.into_string(), m);
 | `.lui-table-edit` |  |
 | `.lui-table-edit-input` |  |
 | `.lui-table-empty` | `--lui-muted`, `--lui-space-6` |
-| `.lui-table-more` | `--lui-space-1`, `--lui-text-2`, `--lui-muted`, `--lui-fg` |
-| `.lui-table-p3` |  |
-| `.lui-table-more-p3` |  |
 | `.lui-table-p2` |  |
+| `.lui-table-p3` |  |
+| `.lui-table-more` | `--lui-space-1`, `--lui-text-2`, `--lui-muted`, `--lui-fg` |
 | `.lui-table-more-p2` |  |
 | `.lui-table-detail` | `--lui-muted`, `--lui-hit` |
 | `.lui-table-detail-body` | `--lui-text-2`, `--lui-muted` |
@@ -2511,8 +2522,9 @@ assert_eq!(same.into_string(), m);
 | `position: sticky` | 56 | 32 | 13 |
 | `view-transition-name` | 111 | 144 | 18 |
 | `aria-busy` | 1 | 1 | 1 |
+| `container query` | 105 | 110 | 16 |
 
-- Fallback: none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes
+- Fallback: without container queries the table keeps its narrow form, low-priority columns listed under the first cell; otherwise none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes
 - Needs script: no
 - Responsive by: container
 - Look after: shadcn data table, Origin UI
@@ -2555,6 +2567,9 @@ it as text boxes posting to one form, Post/Redirect/Get).
 - `view-transition-name` on the body so re-sorted rows fade rather than jump.
 - `aria-busy` on a loading body, drawn as skeleton bars, for a table filled by a later
   stream chunk.
+- A container query (Chrome 105, Firefox 110, Safari 16) on the table's own width: the
+  narrow table is the base, `.priority(2)` columns show from 30rem and `.priority(3)`
+  from 48rem.
 
 **Accessibility:** a `<table>` with `scope="col"` headers, an optional hidden
 `<caption>`, `aria-sort` on the first sort key, labelled filter and page-size controls,
@@ -2566,7 +2581,9 @@ capability variants, light and dark (no moderate, serious or critical violation)
 "Columns" chooser and `?cols.<id>=` choose and order them), collapse a group, or keep row
 selection across sorts.
 
-**Fallback:** none needed. Without `Caps::ViewTransitions` the transition name is
+**Fallback:** without container queries the table keeps its narrow form at every width:
+`.priority(2)` and `.priority(3)` columns listed under the first cell. Nothing else
+needs one. Without `Caps::ViewTransitions` the transition name is
 omitted; sorting, filtering, choosing columns and the bulk form are plain navigations and
 posts either way.
 
@@ -3585,6 +3602,7 @@ assert_eq!(state.set_cookies().len(), 2); // remember tab.settings, clear the fl
 | `disabled` | switch |  | `off` | `disabled` | `disabled` and `aria-disabled`: shown greyed and not posted. |
 | `readonly` | switch |  | `off` |  | Shown and posted, not changeable: a disabled select and a hidden input per picked value. |
 | `multiple` | switch |  | `off` | `multiple` | Several options may be picked (a list box; no rich trigger). |
+| `id` | value | `id: &'a str` |  | `id` | The control's id, `f-<name>` by default. |
 | `hide_label` | switch |  | `off` |  | Only the select, the label kept as its `aria-label`. |
 | `size` | choice: 1, 2, 3 | `size: impl Into<Size>` | `2` |  | The trigger's height and text: Radix's sizes 1 to 3. |
 | `variant` | choice: solid, soft, surface, outline, ghost | `variant: Variant` | `surface` |  | The trigger's look: surface (a border), soft (a tint) or ghost (neither). |
@@ -8762,7 +8780,8 @@ with GET and the tag becomes a chip; each chip's × is a link to the page withou
 
 After the Origin UI tag inputs and the shadcn/ui badge: one bordered box holding soft
 brand chips (a remove × in each), the text box and the Add button, wrapping as it fills.
-A combobox's selected values use the same chips (`.lui-tag-input-chip`).
+A combobox's selected values look the same and carry their own class
+(`.lui-combobox-chip`).
 
 **Platform features:** hidden inputs named `<name>[]` (every browser), a button with
 `formmethod="get"`, `formaction` and `formnovalidate` (baseline 2015) for Add, plain links

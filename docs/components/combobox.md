@@ -22,6 +22,8 @@
 | `keep` | item | `name: &'a str` |  |  | A query parameter of this page (`view`) carried, with the request's value, by the search form, every result and every chip's remove link. |
 | `disabled` | switch |  | `off` | `disabled` | The box and its button disabled, the chips without remove links, no results. |
 | `readonly` | switch |  | `off` |  | The box `readonly`, the chips without remove links, no results. |
+| `id` | value | `id: &'a str` |  | `id` | What its ids are built from instead of `name`, for two comboboxes with one name on a page. |
+| `target` | value | `id: &'a str` |  |  | The id of a swap root of the caller's that the script updates instead of the combobox alone (`data-lui-target`). |
 
 ## Keyboard of `Combobox`
 
@@ -40,6 +42,7 @@
 | `.lui-combobox` | `--lui-space-2` |
 | `.lui-combobox-input` |  |
 | `.lui-combobox-chips` |  |
+| `.lui-combobox-chip` | `--lui-radius-sm`, `--lui-brand-3`, `--lui-brand-11`, `--lui-text-1`, `--lui-leading-1`, `--lui-brand-5`, `--lui-hit` |
 | `.lui-combobox-results` | `--lui-space-2`, `--lui-space-4` |
 | `.lui-combobox-status` | `--lui-space-2`, `--lui-text-2`, `--lui-muted` |
 | `.lui-combobox-list` | `--lui-space-1`, `--lui-popover`, `--lui-line`, `--lui-radius`, `--lui-shadow-md`, `--lui-highlight`, `--lui-text-2`, `--lui-space-2`, `--lui-radius-sm`, `--lui-primary`, `--lui-on-primary`, `--lui-hit` |
@@ -93,7 +96,9 @@ the `<datalist>` sent with the page.
 
 **Without script:** results update per round trip and the arrow keys do not move into
 the list (Tab does). With the enhancement script the form is submitted as you type and
-ArrowDown/ArrowUp walk the input and the results.
+ArrowDown/ArrowUp walk the input and the results. The combobox is its own swap root
+(`id="lui-combobox-<name>"`), so only it is replaced; where the selection filters
+something beside it, `.target("list")` names the caller's swap root to replace instead.
 
 ```rust
 use loco_ui::prelude::*;

@@ -175,7 +175,7 @@ struct Group<'a> {
 ///
 /// **Setters.** Values and items: `.options(..)`, `.group(..)`, `.groups(..)`, `.search(..)`,
 /// `.search_over(..)`, `.value(..)`, `.error(..)`, `.help(..)`, `.placeholder(..)`,
-/// `.size(..)`, `.variant(..)`; switches: `.required()`, `.disabled()`, `.readonly()`,
+/// `.size(..)`, `.variant(..)`, `.id(..)`; switches: `.required()`, `.disabled()`, `.readonly()`,
 /// `.multiple()`, `.hide_label()`.
 #[derive(Clone, Debug)]
 pub struct Select<'a> {
@@ -267,6 +267,9 @@ impl Select<'_> {
         Prop::new("multiple", PropKind::Switch, "")
             .attr("multiple")
             .doc("Several options may be picked (a list box; no rich trigger)."),
+        Prop::new("id", PropKind::Value, "id: &'a str")
+            .attr("id")
+            .doc("The control's id, `f-<name>` by default."),
         Prop::new("hide_label", PropKind::Switch, "")
             .doc("Only the select, the label kept as its `aria-label`."),
         Prop::new(
@@ -449,6 +452,13 @@ impl<'a> Select<'a> {
         self
     }
 
+    /// The control's id, `f-<name>` by default: for two selects with one name on a page.
+    /// Help and error ids follow it (`<id>-help`, `<id>-error`).
+    pub fn id(mut self, id: &'a str) -> Self {
+        self.id = Some(id);
+        self
+    }
+
     /// Only the select, the label kept as its `aria-label`: a sort order in a toolbar. Help
     /// and error still follow it.
     pub fn hide_label(mut self) -> Self {
@@ -599,6 +609,25 @@ mod tests {
 
     fn sizes() -> [(&'static str, &'static str); 2] {
         [("s", "Small"), ("l", "Large")]
+    }
+
+    #[test]
+    fn id_renames_the_control_and_what_describes_it() {
+        let m = (Ui::default().select("size", "Size").options(sizes()))
+            .id("size-2")
+            .help("Pick one.")
+            .error("Required.")
+            .render()
+            .into_string();
+        assert!(
+            m.contains(r#"<label for="size-2">"#) && m.contains(r#"<select id="size-2""#),
+            "{m}"
+        );
+        assert!(
+            m.contains(r#"id="size-2-help""#) && m.contains(r#"id="size-2-error""#),
+            "{m}"
+        );
+        assert!(!m.contains("f-size"), "{m}");
     }
 
     #[test]

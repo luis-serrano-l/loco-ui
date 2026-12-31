@@ -6,6 +6,7 @@ use maud::{Markup, html};
 
 use super::{Ctx, prio};
 use crate::i18n::Text;
+use crate::input::Input;
 
 /// The sort a click on the header of `key` asks for: flipped when it is the first key (the
 /// others kept behind it), else that column alone, ascending.
@@ -35,7 +36,7 @@ pub(super) fn head(cx: &Ctx) -> Markup {
     html! {
         colgroup {
             @if v.bulk.is_some() { col class="lui-table-select-col"; }
-            @for (_, c) in cx.visible { col class=[prio(c)] style=[c.width.map(|w| format!("width: {w}"))]; }
+            @for (_, c) in cx.visible { col class=[prio(cx, c)] style=[c.width.map(|w| format!("width: {w}"))]; }
             @if v.edit.is_some() { col class="lui-table-edit-col"; }
             @if cx.has_menu { col class="lui-table-menu-col"; }
             @if cx.has_link { col class="lui-table-go-col"; }
@@ -44,7 +45,7 @@ pub(super) fn head(cx: &Ctx) -> Markup {
             @if v.bulk.is_some() {
                 th scope="col" class="lui-table-select" {
                     @if v.select_all {
-                        input type="checkbox" class="lui-table-all" name="all" value="1" form=(cx.bulk_id) aria-label=(v.strings.fill(Text::SelectAllMatching, &[&v.matching]));
+                        (Input::check_box("all", &v.strings.fill(Text::SelectAllMatching, &[&v.matching]), "1").class("lui-table-all").form(cx.bulk_id))
                     } @else {
                         span class="lui-sr" { (cx.t(Text::Select)) }
                     }
@@ -55,7 +56,7 @@ pub(super) fn head(cx: &Ctx) -> Markup {
                 @let sorted = at.and_then(|i| v.sort.get(i)).copied();
                 // aria-sort belongs on one header at a time (ARIA 1.2): the first key's.
                 @let aria = sorted.filter(|_| at == Some(0)).map(|(_, d)| if d { "descending" } else { "ascending" });
-                th scope="col" aria-sort=[aria] class={ @if sorted.is_some() { "lui-table-sorted" } @if col.numeric { " lui-table-num" } @if let Some(p) = prio(col) { " " (p) } } {
+                th scope="col" aria-sort=[aria] class={ @if sorted.is_some() { "lui-table-sorted" } @if col.numeric { " lui-table-num" } @if let Some(p) = prio(cx, col) { " " (p) } } {
                     @if col.sortable {
                         a href=(cx.link(&header_sort(v.sort, col.key), cx.carried)) {
                             (col.label)

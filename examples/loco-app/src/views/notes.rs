@@ -63,14 +63,18 @@ pub fn list(ui: &Ui, heading: &str, path: &str, items: &[Listed], tags: &[String
         .filter(|tag| !typed.is_empty() && tag.contains(&typed))
         .collect();
     let chosen: Vec<&str> = ui.params("sel").collect();
+    // One swap root around the filters and the list: the tag box names it (`target`), so
+    // picking a tag updates the notes as well as the box.
     lui! {
+      div id="notes-list" data-lui="swap" {
         div class="notes-bar" {
             h1 { (heading) }
             LinkButton("New note", "/notes/new") primary;
         }
         div class="notes-filters" {
             Combobox("tag", path) options=(tags.iter().map(String::as_str)) results=(results)
-                multiple label="Tags" placeholder="Filter by tag" keep="q" keep="view";
+                multiple label="Tags" placeholder="Filter by tag" keep="q" keep="view"
+                target="notes-list";
             form class="notes-view" method="get" action=(path) {
                 // The switch keeps the search and the chosen tags.
                 @if let Some(query) = ui.param("q") { input type="hidden" name="q" value=(query); }
@@ -92,6 +96,7 @@ pub fn list(ui: &Ui, heading: &str, path: &str, items: &[Listed], tags: &[String
         } @else {
             Grid("17rem") { @for listed in items { (card(ui, listed)) } }
         }
+      }
     }
 }
 

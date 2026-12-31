@@ -61,17 +61,15 @@ pub(crate) const PREVIEWS: &[super::Preview] = &[
 
 fn combobox(ui: &Ui) -> Markup {
     lui! {
-            // One swap root around the form and its results: the script searches as you type.
-            div id="langs" data-lui="swap" {
-                // code: /combobox
-                Combobox("q", "/combobox") multiple create="/combobox/new"
-                    label="Language" placeholder="Type a language" {
-                    group "Systems" (["Rust", "Zig", "Swift"]);
-                    group "Scripting" (["Ruby", "Python", "Racket"]);
-                    options(["Prolog", "Scala"]);
-                }
-                // end code
+            // The combobox is its own swap root: the script searches as you type.
+            // code: /combobox
+            Combobox("q", "/combobox") multiple create="/combobox/new"
+                label="Language" placeholder="Type a language" {
+                group "Systems" (["Rust", "Zig", "Swift"]);
+                group "Scripting" (["Ruby", "Python", "Racket"]);
+                options(["Prolog", "Scala"]);
             }
+            // end code
     }
 }
 

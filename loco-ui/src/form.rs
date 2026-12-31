@@ -164,6 +164,9 @@ pub struct Form<'a> {
     method: Option<&'a str>,
     inline: bool,
     values: &'a [(String, String)],
+    /// The request's query, which a `.get()` form fills itself from. A copy, so the form
+    /// does not borrow the `Ui` that made it.
+    query: Vec<(String, String)>,
     errors: &'a [(&'a str, &'a str)],
     id: Option<&'a str>,
     last: Last,
@@ -321,6 +324,7 @@ impl Ui {
             caps: self.caps,
             inline: false,
             values: &[],
+            query: self.query_slice().to_vec(),
             errors: &[],
             id: None,
             last: Last::Nothing,
@@ -641,8 +645,10 @@ impl<'a> Form<'a> {
     }
 
     /// `method="get"`: the fields go in the URL of the page it answers with (a filter, a
-    /// search), which reads them back with `ui.param(..)`. Still a swap root, so with the
-    /// script the answer replaces the form in place.
+    /// search), and the form shows them again: a field with no `.value(..)` and nothing in
+    /// `.values(..)` takes the request's query parameter of its name (every `<name>[]` for
+    /// checkboxes). Still a swap root, so with the script the answer replaces the form in
+    /// place.
     pub fn get(mut self) -> Self {
         self.get = true;
         self
@@ -671,7 +677,7 @@ impl<'a> Form<'a> {
 
     /// Every field, with the values and errors filled in by name. A read-only field keeps
     /// its own value: a post cannot change what it shows.
-    pub(crate) fn filled(&self) -> impl Iterator<Item = Group<'a>> + '_ {
+    pub(crate) fn filled<'s>(&'s self) -> impl Iterator<Item = Group<'s>> + 's {
         self.groups
             .iter()
             .filter(|g| g.legend.is_some() || !g.fields.is_empty())
@@ -681,11 +687,24 @@ impl<'a> Form<'a> {
                         FieldKind::Checkboxes(_) => format!("{}[]", f.name),
                         _ => f.name.to_string(),
                     };
-                    let posted: Vec<&'a str> = if f.value.is_empty() && !f.readonly {
-                        (self.values.iter())
+                    let named = |from: &'s [(String, String)]| -> Vec<&'s str> {
+                        (from.iter())
                             .filter(|(n, _)| *n == key)
                             .map(|(_, v)| v.as_str())
                             .collect()
+                    };
+                    let posted: Vec<&'s str> = if f.value.is_empty() && !f.readonly {
+                        let posted = named(self.values);
+                        // A `.get()` form answers with its own fields in the URL, so it
+                        // shows them again; a password never comes back from a URL.
+                        let from_query = self.get
+                            && posted.is_empty()
+                            && !matches!(f.kind, FieldKind::Password | FieldKind::File { .. });
+                        if from_query {
+                            named(&self.query)
+                        } else {
+                            posted
+                        }
                     } else {
                         Vec::new()
                     };
@@ -717,8 +736,8 @@ impl<'a> Form<'a> {
 
     /// The error summary: every field with a message, linked by its id and named by its
     /// label, then the messages that name no field.
-    fn summary(&self) -> crate::error_summary::ErrorSummary<'a> {
-        let fields: Vec<Field<'a>> = self.filled().flat_map(|g| g.fields).collect();
+    fn summary(&self) -> crate::error_summary::ErrorSummary<'_> {
+        let fields: Vec<Field<'_>> = self.filled().flat_map(|g| g.fields).collect();
         let mut items: Vec<_> = fields
             .iter()
             .filter_map(|f| {
@@ -855,6 +874,40 @@ mod tests {
     fn first_submit(m: &str) -> &str {
         let at = m.find("<button type=\"submit\"").expect("a submit button");
         &m[at..at + m[at..].find('>').unwrap()]
+    }
+
+    #[test]
+    fn a_get_form_fills_itself_from_the_query() {
+        let ui = Ui::from_request(
+            "/find",
+            "q=late+fee&kind%5B%5D=a&kind%5B%5D=b&pw=secret",
+            "",
+        );
+        let build = |f: Form<'static>| {
+            f.text("q", "Search")
+                .checkboxes("kind", "Kind", [("a", "A"), ("b", "B"), ("c", "C")])
+                .password("pw", "Password")
+        };
+        let m = html(build(ui.form("/find")).get());
+        assert!(
+            m.contains(r#"name="q" type="text" value="late fee""#),
+            "{m}"
+        );
+        assert_eq!(m.matches(" checked").count(), 2, "both ticked kinds: {m}");
+        assert!(
+            !m.contains("secret"),
+            "a password is never read back from a URL"
+        );
+        // `.values(..)` and a field's own value still win.
+        let values = [("q".to_string(), "posted".to_string())];
+        let m = html(build(ui.form("/find")).get().values(&values));
+        assert!(
+            m.contains(r#"value="posted""#) && !m.contains("late fee"),
+            "{m}"
+        );
+        // A posting form leaves the query alone.
+        let m = html(build(ui.form("/find")));
+        assert!(!m.contains("late fee") && !m.contains(" checked"), "{m}");
     }
 
     #[test]

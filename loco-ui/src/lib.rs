@@ -2948,6 +2948,27 @@ mod tests {
                 ui.combobox("q", "/s").label("Language").render(),
             ]
         }),
+        ("Combobox", "id", |ui| {
+            [
+                ui.combobox("q", "/s").render(),
+                ui.combobox("q", "/s").id("lang").render(),
+            ]
+        }),
+        ("Select", "id", |ui| {
+            [
+                ui.select("s", "S").render(),
+                ui.select("s", "S").id("size").render(),
+            ]
+        }),
+        ("RadioGroup", "id", |ui| {
+            [
+                ui.radio_group("p", "P").option("a", "A").render(),
+                ui.radio_group("p", "P")
+                    .option("a", "A")
+                    .id("plan")
+                    .render(),
+            ]
+        }),
         ("Counter", "min", |ui| {
             [
                 ui.counter("/c", 3).typed().render(),

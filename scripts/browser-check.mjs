@@ -98,6 +98,9 @@ try {
 
   // Tabs: click a title, panel switches, URL updated, no reload.
   await go("/tabs");
+  // The narrow layout is the base; from 30rem of the tabs' own width the titles replace the select and vertical tabs sit beside their panel.
+  assert(await js("return document.querySelector('#lui-tabs-demo .lui-tabs-select').offsetParent === null && document.querySelector('#lui-tabs-demo .lui-tabs-trigger').offsetParent !== null"), "tabs: wide tabs show the titles, not the select");
+  assert(await js("var t = document.querySelector('#lui-tabs-side .lui-tabs-trigger').getBoundingClientRect(), p = document.querySelector('#lui-tabs-side .lui-tabs-panel[data-state=active]').getBoundingClientRect(); return p.left >= t.right - 1 && Math.abs(p.top - t.top) < 4"), "tabs: wide vertical tabs sit beside their panel");
   // The switch comes from the script, before the answer: the strip it happens in is still the original.
   assert(await wd("POST", S + "/execute/async", { args: [], script: "var cb = arguments[0], a = document.querySelector(\"#lui-tabs-demo .lui-tabs-trigger[href*='tab.demo=1']\"); new MutationObserver(function (m, o) { if (a.getAttribute('data-state') === 'active') { o.disconnect(); cb(a.isConnected && !!a.querySelector('.lui-tabs-mark') && !document.querySelectorAll('#lui-tabs-demo .lui-tabs-panel')[1].hidden); } }).observe(a, { attributes: true }); a.click();" }), "tabs: the clicked tab opens and takes the underline before the answer");
   await until(async () => (await text("#lui-tabs-demo .lui-tabs-trigger[data-state=active]")).startsWith("Use"), "tab switch");
@@ -121,6 +124,10 @@ try {
   await wd("POST", S + "/window/rect", { width: 500, height: 800 });
   await until(async () => await js("return document.querySelector('#lui-tabs-demo .lui-tabs-select').offsetParent !== null"), "select shown on a narrow screen");
   assert(await js("return document.querySelector('#lui-tabs-demo .lui-tabs-trigger').offsetParent === null"), "tabs: titles hidden when the select shows");
+  await wd("POST", S + "/window/rect", { width: 400, height: 800 });
+  await until(async () => await js("var l = document.querySelector('#lui-tabs-side .lui-tabs-list').getBoundingClientRect(), p = document.querySelector('#lui-tabs-side .lui-tabs-panel[data-state=active]').getBoundingClientRect(); return p.top >= l.bottom - 1 && Math.abs(p.left - l.left) < 2"), "tabs: narrow vertical tabs put the panel under the titles");
+  assert(true, "tabs: narrow vertical tabs put the panel under the titles");
+  await wd("POST", S + "/window/rect", { width: 500, height: 800 });
   await js("var s = document.querySelector('#lui-tabs-demo select'); s.value = '0'; s.dispatchEvent(new Event('change', { bubbles: true }))");
   await until(async () => (await js("return document.querySelector('#lui-tabs-demo select').value")) === "0" && (await js("return document.querySelector('#lui-tabs-demo .lui-tabs-trigger[data-state=active]').textContent")) === "Install", "select switched the tab");
   assert(await navigations() === 1 && await js("return location.search") === "?tab.demo=0", "tabs: select change swapped in place");
@@ -146,7 +153,7 @@ try {
   // Combobox: results as you type, focus kept.
   await go("/combobox");
   await type("main input[type=search]", "ru");
-  await until(async () => (await js("return [...document.querySelectorAll('#langs .lui-combobox-list li')].map(l => l.textContent).join()")) === "Rust,Ruby", "search results");
+  await until(async () => (await js("return [...document.querySelectorAll('#lui-combobox-q .lui-combobox-list li')].map(l => l.textContent).join()")) === "Rust,Ruby", "search results");
   assert(await js("return document.activeElement.name") === "q", "combobox: focus stays in the input");
   await js("document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))");
   assert(await js("return document.activeElement.textContent") === "Rust", "combobox: ArrowDown moves from the input to the first result");
@@ -379,6 +386,16 @@ try {
   assert(await js("return getComputedStyle(document.activeElement).outlineWidth") === "3px", "button: the focus ring is a 3px outline");
 
   // Table: edit a row in place; Save posts, the redirect comes back with the new value.
+  // Priorities: every column at this width, none hidden behind the narrow base.
+  await go("/table?per.files=5");
+  await wd("POST", S + "/window/rect", { width: 1400, height: 700 });
+  await until(async () => await js("return [...document.querySelectorAll('#lui-table-files th.lui-table-p2, #lui-table-files th.lui-table-p3')].every(c => getComputedStyle(c).display === 'table-cell') && [...document.querySelectorAll('#lui-table-files .lui-table-more')].every(m => getComputedStyle(m).display === 'none')"), "table: a wide table shows its priority columns");
+  assert(await js("return document.querySelectorAll('#lui-table-files th.lui-table-p2, #lui-table-files th.lui-table-p3').length > 0"), "table: a wide table shows its priority columns and no lines under the first cell");
+  assert(await js("var cols = [...document.querySelectorAll('#lui-table-files col.lui-table-p2, #lui-table-files col.lui-table-p3')]; return cols.length > 0 && cols.every(c => getComputedStyle(c).display === 'table-column')"), "table: a shown priority column's <col> is still a column, not a cell");
+  await wd("POST", S + "/window/rect", { width: 400, height: 700 });
+  await until(async () => await js("return [...document.querySelectorAll('#lui-table-files th.lui-table-p2, #lui-table-files th.lui-table-p3')].every(c => getComputedStyle(c).display === 'none') && getComputedStyle(document.querySelector('#lui-table-files .lui-table-more')).display === 'grid'"), "table: a narrow table hides them");
+  assert(true, "table: a narrow table hides its priority columns and lists their values under the first cell");
+  await wd("POST", S + "/window/rect", { width: 1000, height: 700 });
   await go("/table?per.files=5&edit.files=src/build.rs");
   await js("const i = document.querySelector('.lui-table-edit-input'); i.value = 'rust'");
   await click(".lui-table-editing .lui-button-primary");

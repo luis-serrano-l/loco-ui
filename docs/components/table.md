@@ -88,10 +88,9 @@
 | `.lui-table-edit` |  |
 | `.lui-table-edit-input` |  |
 | `.lui-table-empty` | `--lui-muted`, `--lui-space-6` |
-| `.lui-table-more` | `--lui-space-1`, `--lui-text-2`, `--lui-muted`, `--lui-fg` |
-| `.lui-table-p3` |  |
-| `.lui-table-more-p3` |  |
 | `.lui-table-p2` |  |
+| `.lui-table-p3` |  |
+| `.lui-table-more` | `--lui-space-1`, `--lui-text-2`, `--lui-muted`, `--lui-fg` |
 | `.lui-table-more-p2` |  |
 | `.lui-table-detail` | `--lui-muted`, `--lui-hit` |
 | `.lui-table-detail-body` | `--lui-text-2`, `--lui-muted` |
@@ -129,8 +128,9 @@
 | `position: sticky` | 56 | 32 | 13 |
 | `view-transition-name` | 111 | 144 | 18 |
 | `aria-busy` | 1 | 1 | 1 |
+| `container query` | 105 | 110 | 16 |
 
-- Fallback: none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes
+- Fallback: without container queries the table keeps its narrow form, low-priority columns listed under the first cell; otherwise none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes
 - Needs script: no
 - Responsive by: container
 - Look after: shadcn data table, Origin UI
@@ -173,6 +173,9 @@ it as text boxes posting to one form, Post/Redirect/Get).
 - `view-transition-name` on the body so re-sorted rows fade rather than jump.
 - `aria-busy` on a loading body, drawn as skeleton bars, for a table filled by a later
   stream chunk.
+- A container query (Chrome 105, Firefox 110, Safari 16) on the table's own width: the
+  narrow table is the base, `.priority(2)` columns show from 30rem and `.priority(3)`
+  from 48rem.
 
 **Accessibility:** a `<table>` with `scope="col"` headers, an optional hidden
 `<caption>`, `aria-sort` on the first sort key, labelled filter and page-size controls,
@@ -184,7 +187,9 @@ capability variants, light and dark (no moderate, serious or critical violation)
 "Columns" chooser and `?cols.<id>=` choose and order them), collapse a group, or keep row
 selection across sorts.
 
-**Fallback:** none needed. Without `Caps::ViewTransitions` the transition name is
+**Fallback:** without container queries the table keeps its narrow form at every width:
+`.priority(2)` and `.priority(3)` columns listed under the first cell. Nothing else
+needs one. Without `Caps::ViewTransitions` the transition name is
 omitted; sorting, filtering, choosing columns and the bulk form are plain navigations and
 posts either way.
 

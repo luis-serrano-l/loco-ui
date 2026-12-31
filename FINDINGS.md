@@ -1298,23 +1298,59 @@ gaps found, and what came of them:
 - **Where the twenty stable builders still differ from the conventions**, found by the
   review and kept, since each fix would rename a class or change behaviour in a stable
   builder:
-  - Tabs and table write the wide layout as the base and narrow it with
+  - ~~Tabs and table write the wide layout as the base and narrow it with
     `@container (width < …)`, so Blitz and a browser without container queries show the
-    wide layout. Turning them round changes what those browsers get.
+    wide layout. Turning them round changes what those browsers get.~~ Closed in M58.
   - Dialog and toast use a viewport `@media (max-width: 30rem)`: both sit in the top
     layer or at the viewport's corner, where the viewport is the container.
   - Input's root class is `lui-field` (shared with select and the radio group), with
     `lui-error` and `lui-switch` beside it; toast's parts are `lui-toast-*` under a
     `lui-toasts` root; `.lui-swatch` in select's CSS is styled but never emitted.
-  - Table spans `table.rs` and four files under `table/`; its row checkboxes and the CSV
-    and JSON links are hand-written, since `Input` has no bare checkbox.
-  - Select, combobox and the radio group derive their ids from the field name and have
-    no `.id()`, so two with one name on a page collide.
-  - A `.get()` form shows only the values passed to `.values(..)`, not `ui.params`.
-  - Combobox submits as you type only inside a swap root the caller writes, and its
+  - Table spans `table.rs` and four files under `table/`; its CSV and JSON links are
+    hand-written. ~~Its row checkboxes are too, since `Input` has no bare checkbox.~~
+    Closed in M58.
+  - ~~Select, combobox and the radio group derive their ids from the field name and have
+    no `.id()`, so two with one name on a page collide.~~ Closed in M58.
+  - ~~A `.get()` form shows only the values passed to `.values(..)`, not `ui.params`.~~
+    Closed in M58.
+  - ~~Combobox submits as you type only inside a swap root the caller writes, and its
     chips are styled by tag input's CSS, so `.subset(&[Component::Combobox])` must name
-    `TagInput` too.
+    `TagInput` too.~~ Closed in M58.
   - The layouts (stack, cluster, grid, split) name no library: their look is spacing
     alone. `.lui-pad-*` lives in `stack.rs` and cluster borrows it.
   - A fallback submenu opens beside a menu at least 14rem wide and can leave a 320px
     viewport; there is no `position-try` without anchor positioning.
+
+### M58 · What still stops an outsider, 2026-12-31
+
+- **A container query cannot style its own container.** `@container lui-tabs (…)` matches
+  for the descendants of the element that sets `container: lui-tabs`, never for that
+  element. Tabs had `.lui-tabs[data-orientation=vertical] { display: block; }` inside
+  such a query since M34, so vertical tabs never stacked in a narrow container, and no test
+  noticed: Blitz has no `@container` (see M34 above) and the browser check only looked at
+  the select. The root is now a two-column grid at every width and the query moves the
+  children (`grid-column: 1 / -1` in the base, `1` and `2` from 30rem). A scan of every
+  `@container lui-<c>` block against the selector that sets `container: lui-<c>` found no
+  other case. When a root itself must change, either wrap it or lay its children out.
+- **Narrow as the base costs Blitz the wide shots.** With tabs and table turned round,
+  Blitz draws priority columns as lines under the first cell and `.select_below()` tabs as
+  a select. The Blitz assertions for the strip moved to `/settings` (tabs with no select)
+  and the wide layouts are asserted in the browser check at 1400 and 400px instead. The
+  tracked shots under `docs/examples/` were taken before this and still show the wide
+  tables, which is what a browser shows; a refresh from Blitz would show the narrow ones.
+- **A hidden column hides its edit box.** In a narrow table a `.priority(2)` column that
+  is `.editable()` is `display: none`, and so was its text box while its row was edited:
+  the value posted unchanged and the user could not reach it. This was true below 30rem
+  before M58 and became the base with it. `:has(.lui-table-editing)` would fix it in CSS
+  but Blitz has no `:has()` (see M34 above), so the server leaves the priority classes out
+  of a response that edits a row.
+- **Kept from the M58 review of tabs and table**, each a class or markup change in a stable
+  builder: the tabs root carries a second class (`lui-tabs-underline`, and
+  `lui-tabs-vertical`, which no rule selects); a tab's count is a hand-written
+  `lui-tabs-badge`, not `ui.badge`; a `.priority(2)` first column hides the cell that holds
+  the lines of the hidden columns; skeleton rows and the totals row have no such lines; a
+  stale `?edit.<id>=` key that matches no row still shows every column.
+- **One search box, two roots.** The nearest swap root wins, so a combobox that became its
+  own root stopped updating the list it filters in `examples/loco-app` (the notes page).
+  `.target(id)` names the caller's root through `data-lui-target`, and the script's
+  type-ahead now also runs for a search box under `[data-lui-target]`.

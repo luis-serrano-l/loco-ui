@@ -60,7 +60,8 @@ with GET and the tag becomes a chip; each chip's × is a link to the page withou
 
 After the Origin UI tag inputs and the shadcn/ui badge: one bordered box holding soft
 brand chips (a remove × in each), the text box and the Add button, wrapping as it fills.
-A combobox's selected values use the same chips (`.lui-tag-input-chip`).
+A combobox's selected values look the same and carry their own class
+(`.lui-combobox-chip`).
 
 **Platform features:** hidden inputs named `<name>[]` (every browser), a button with
 `formmethod="get"`, `formaction` and `formnovalidate` (baseline 2015) for Add, plain links

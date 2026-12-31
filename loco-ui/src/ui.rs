@@ -264,6 +264,11 @@ impl Ui {
         self.strings.fill(text, args)
     }
 
+    /// Every query parameter of the request, in order: what a `.get()` form fills itself from.
+    pub(crate) fn query_slice(&self) -> &[(String, String)] {
+        &self.params
+    }
+
     /// The first value of the query parameter `key`.
     pub fn param(&self, key: &str) -> Option<&str> {
         self.params

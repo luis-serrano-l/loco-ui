@@ -41,7 +41,7 @@ pub(super) fn body(cx: &Ctx) -> Markup {
 fn body_row(cx: &Ctx, row: &Row) -> Markup {
     let v = cx.v;
     let editing = v.edit.is_some_and(|e| e.key.is_some() && e.key == row.key);
-    let more = cx.visible.iter().any(|(_, c)| c.priority > 1);
+    let more = !cx.editing() && cx.visible.iter().any(|(_, c)| c.priority > 1);
     let link = row.href.filter(|_| !row.disabled);
     let class = [
         editing.then_some("lui-table-editing"),
@@ -57,12 +57,12 @@ fn body_row(cx: &Ctx, row: &Row) -> Markup {
         tr class=[(!class.is_empty()).then_some(class)] aria-disabled=[row.disabled.then_some("true")] {
             @if v.bulk.is_some() {
                 td class="lui-table-select" {
-                    @if let (Some(k), false) = (row.key, row.disabled) { input type="checkbox" class="lui-table-check" name="row" value=(k) form=(cx.bulk_id) aria-label=(v.strings.fill(Text::SelectRow, &[&k])); }
+                    @if let (Some(k), false) = (row.key, row.disabled) { (Input::check_box("row", &v.strings.fill(Text::SelectRow, &[&k]), k).class("lui-table-check").form(cx.bulk_id)) }
                 }
             }
             @for (n, (i, col)) in cx.visible.iter().enumerate() {
                 @let cell = row.cells.get(*i);
-                @let class = [col.numeric.then_some("lui-table-num"), prio(col)].into_iter().flatten().collect::<Vec<_>>().join(" ");
+                @let class = [col.numeric.then_some("lui-table-num"), prio(cx, col)].into_iter().flatten().collect::<Vec<_>>().join(" ");
                 td class=[(!class.is_empty()).then_some(class)] {
                     @if editing && col.editable {
                         (Input::text_box(col.key, col.label, row.values.get(*i).copied().unwrap_or("")).form(cx.edit_id).class("lui-table-edit-input"))

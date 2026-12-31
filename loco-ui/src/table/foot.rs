@@ -17,7 +17,7 @@ pub(super) fn tfoot(cx: &Ctx) -> Markup {
         html! {
             @if v.bulk.is_some() { td class="lui-table-select" {} }
             @for (i, col) in cx.visible {
-                @let class = [col.numeric.then_some("lui-table-num"), prio(col)].into_iter().flatten().collect::<Vec<_>>().join(" ");
+                @let class = [col.numeric.then_some("lui-table-num"), prio(cx, col)].into_iter().flatten().collect::<Vec<_>>().join(" ");
                 td class=[(!class.is_empty()).then_some(class)] { @if let Some(t) = text(*i, col.key) { (t) } }
             }
             @for _ in 0..trailing { td {} }

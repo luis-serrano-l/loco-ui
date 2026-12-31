@@ -26,6 +26,7 @@
 | `disabled` | switch |  | `off` | `disabled` | `disabled` and `aria-disabled`: shown greyed and not posted. |
 | `readonly` | switch |  | `off` |  | Shown and posted, not changeable: a disabled select and a hidden input per picked value. |
 | `multiple` | switch |  | `off` | `multiple` | Several options may be picked (a list box; no rich trigger). |
+| `id` | value | `id: &'a str` |  | `id` | The control's id, `f-<name>` by default. |
 | `hide_label` | switch |  | `off` |  | Only the select, the label kept as its `aria-label`. |
 | `size` | choice: 1, 2, 3 | `size: impl Into<Size>` | `2` |  | The trigger's height and text: Radix's sizes 1 to 3. |
 | `variant` | choice: solid, soft, surface, outline, ghost | `variant: Variant` | `surface` |  | The trigger's look: surface (a border), soft (a tint) or ghost (neither). |

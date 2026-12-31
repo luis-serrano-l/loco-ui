@@ -73,6 +73,7 @@
 | `required` | switch |  | `off` | `required` | One choice must be picked before the form submits. |
 | `help` | value | `help: &'a str` |  |  | Help text under the choices. |
 | `error` | value | `message: &'a str` |  |  | A server message under the choices. |
+| `id` | value | `id: &'a str` |  | `id` | What the choices' ids are built from, `f-<name>` by default. |
 
 ## Keyboard of `Input`
 
@@ -98,7 +99,7 @@
 
 | Class | Tokens it reads |
 |---|---|
-| `.lui-switch` | `--lui-on-primary`, `--lui-duration-fast`, `--lui-ease-spring`, `--lui-gray-5`, `--lui-gray-6`, `--lui-shadow-xs`, `--lui-duration`, `--lui-primary`, `--lui-gray-4` |
+| `.lui-switch` | `--lui-on-primary`, `--lui-duration-fast`, `--lui-ease-spring`, `--lui-gray-5`, `--lui-gray-6`, `--lui-shadow-xs`, `--lui-duration`, `--lui-primary`, `--lui-gray-4`, `--lui-hit` |
 | `.lui-field` | `--lui-text-2`, `--lui-danger`, `--lui-control-h-sm`, `--lui-control-h-lg`, `--lui-text-3`, `--lui-brand-3` |
 | `.lui-error` | `--lui-danger`, `--lui-text-2` |
 | `.lui-radio-group-text` |  |

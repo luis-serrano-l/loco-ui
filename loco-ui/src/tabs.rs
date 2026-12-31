@@ -16,6 +16,9 @@
 //!   the new tab, across documents through the layout's `@view-transition` rule and in place
 //!   with the enhancement script. `view-transition-class: lui-tabs-mark` (Chrome 125,
 //!   Firefox 144, Safari 18.2) gives the slide the `--lui-ease-spring` curve.
+//! - A container query (Chrome 105, Firefox 110, Safari 16) on the tabs' own width: the
+//!   narrow layout is the base, and from 30rem `.select_below()` tabs show their titles and
+//!   `.vertical()` tabs sit beside their panel.
 //!
 //! **Accessibility:** each tab is a link, the open one `aria-current="true"` (one tab stop
 //! each, Enter follows it); the narrow select is named "Tab"; not the ARIA tablist pattern,
@@ -26,7 +29,9 @@
 //! **What it does not do without script:** arrow keys between tabs (the WAI-ARIA tabs
 //! pattern); each tab is a link reached by Tab.
 //!
-//! **Fallback:** none needed: links, a flex row and a grid work everywhere. Without
+//! **Fallback:** links, a flex row and a grid work everywhere. Without container queries
+//! the tabs keep their narrow layout at every width: the select in place of the titles
+//! under `.select_below()`, and vertical titles above their panel. Without
 //! `Caps::ViewTransitions` the chip carries no transition name and simply appears on the new
 //! tab.
 //!
@@ -150,7 +155,7 @@ impl Tabs<'_> {
             .applies_to(&["tab", "lazy"])
             .doc("A count after the title of the tab added last."),
         Prop::new("vertical", PropKind::Switch, "")
-            .doc("Titles in a column on the left, the open panel beside them."),
+            .doc("Titles in a column, the open panel beside them from 30rem of the tabs' own width and under them below that."),
         Prop::new("select_below", PropKind::Switch, "")
             .doc("Under 30rem of its own width the titles give way to a `<select>`."),
         Prop::new("underline", PropKind::Switch, "")
@@ -216,7 +221,8 @@ impl<'a> Tabs<'a> {
         self
     }
 
-    /// Titles in a column on the left, the open panel beside them.
+    /// Titles in a column, the open panel beside them from 30rem of the tabs' own width and
+    /// under them below that.
     pub fn vertical(mut self) -> Self {
         self.vertical = true;
         self
@@ -321,10 +327,12 @@ pub const CSS: &str = r#"
   position: relative; display: flex; align-items: center; padding: 0.25rem 0.75rem;
   border-radius: var(--lui-radius-sm); font-size: var(--lui-text-2); line-height: 1.25rem; font-weight: 500;
   white-space: nowrap; text-decoration: none; color: color-mix(in srgb, var(--lui-muted) 70%, var(--lui-fg));
+  /* A title longer than the tabs is cut at their edge instead of leaving them. */
+  box-sizing: border-box; max-width: 100%; min-width: 0;
 }
 .lui-tabs-trigger:hover, .lui-tabs-trigger[data-state="active"] { color: var(--lui-fg); }
 /* Positioned after the chip, so the title paints over it. */
-.lui-tabs-label { position: relative; display: flex; align-items: center; gap: 0.375rem; }
+.lui-tabs-label { position: relative; display: flex; align-items: center; gap: 0.375rem; min-width: 0; overflow: hidden; }
 .lui-tabs[data-size="1"] .lui-tabs-trigger { font-size: var(--lui-text-1); padding-inline: 0.5rem; }
 @media (pointer: coarse) { .lui-tabs-trigger { min-height: var(--lui-hit); } }
 .lui-tabs[data-size="3"] .lui-tabs-trigger { font-size: var(--lui-text-3); line-height: 1.5rem; padding-inline: 1rem; }
@@ -342,17 +350,19 @@ pub const CSS: &str = r#"
 }
 .lui-tabs-trigger[data-state="active"] .lui-tabs-badge { background: var(--lui-primary); color: var(--lui-on-primary); }
 .lui-tabs-panel { padding: 1rem 0; }
-/* Vertical: a plain list with a rule, the open title marked by a bar on the rule; the open
-   panel beside the titles. */
+/* Vertical: a plain list with a rule, the open title marked by a bar on the rule. The root is
+   a two-column grid at every width, since a container query cannot restyle its own
+   container: in the narrow base each part spans both columns, so the panel sits under the
+   titles; from 30rem (below) the titles take the first column and the panel the second. */
 .lui-tabs[data-orientation=vertical] { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; }
 .lui-tabs[data-orientation=vertical] .lui-tabs-select { grid-column: 1 / -1; }
 .lui-tabs[data-orientation=vertical] .lui-tabs-list {
-  grid-column: 1; flex-direction: column; flex-wrap: nowrap; align-self: stretch; padding: 0;
+  grid-column: 1 / -1; justify-self: start; flex-direction: column; flex-wrap: nowrap; align-self: stretch; padding: 0;
   background: none; border-radius: 0; border-inline-end: 1px solid var(--lui-line);
 }
 .lui-tabs[data-orientation=vertical] .lui-tabs-trigger { padding: 0.5rem 1rem; border-radius: 0; }
 .lui-tabs[data-orientation=vertical] .lui-tabs-mark { inset: 0 -1px 0 auto; width: 2px; border-radius: 0; background: var(--lui-fg); box-shadow: none; }
-.lui-tabs[data-orientation=vertical] .lui-tabs-panel { grid-column: 2; padding: 0 0 0 var(--lui-space-4); }
+.lui-tabs[data-orientation=vertical] .lui-tabs-panel { grid-column: 1 / -1; }
 /* .underline() (Radix Tabs/TabNav): no pill; the list carries the full-width hairline and the
    open title is marked by a 2px primary bar on it, the chip element restyled, so it slides the
    same way. Titles are muted, fg when open. */
@@ -360,14 +370,18 @@ pub const CSS: &str = r#"
 .lui-tabs-underline .lui-tabs-trigger { padding: 0.625rem 0.75rem; border-radius: 0; color: var(--lui-muted); }
 .lui-tabs-underline .lui-tabs-trigger:hover, .lui-tabs-underline .lui-tabs-trigger[data-state="active"] { color: var(--lui-fg); }
 .lui-tabs-underline .lui-tabs-mark { inset: auto 0.5rem -1px; height: 2px; border-radius: 1px; background: var(--lui-primary); box-shadow: none; }
-/* Narrow tabs: the titles give way to the select (needs the enhancement script for
-   submit-on-change; the Go button is always there). */
-.lui-tabs-select { display: none; gap: var(--lui-space-2); margin-bottom: var(--lui-space-2); }
-@container lui-tabs (width < 30rem) {
-  .lui-tabs-select ~ .lui-tabs-list { display: none; }
-  .lui-tabs-select { display: flex; }
-  .lui-tabs[data-orientation=vertical] { display: block; }
-  .lui-tabs[data-orientation=vertical] .lui-tabs-panel { padding: 1rem 0; }
+/* Narrow tabs are the base: with .select_below() the select stands in for the titles
+   (submit-on-change needs the enhancement script; the Go button is always there), and
+   vertical tabs stack. From 30rem the titles come back and vertical tabs sit beside their
+   panel. A browser without container queries keeps the narrow layout. */
+.lui-tabs-select { display: flex; gap: var(--lui-space-2); margin-bottom: var(--lui-space-2); }
+.lui-tabs-select ~ .lui-tabs-list { display: none; }
+@container lui-tabs (width >= 30rem) {
+  .lui-tabs-select { display: none; }
+  .lui-tabs-select ~ .lui-tabs-list { display: inline-flex; }
+  .lui-tabs-underline .lui-tabs-select ~ .lui-tabs-list { display: flex; }
+  .lui-tabs[data-orientation=vertical] .lui-tabs-list { grid-column: 1; }
+  .lui-tabs[data-orientation=vertical] .lui-tabs-panel { grid-column: 2; padding: 0 0 0 var(--lui-space-4); }
 }
 "#;
 

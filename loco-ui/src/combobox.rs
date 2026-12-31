@@ -29,7 +29,9 @@
 //!
 //! **Without script:** results update per round trip and the arrow keys do not move into
 //! the list (Tab does). With the enhancement script the form is submitted as you type and
-//! ArrowDown/ArrowUp walk the input and the results.
+//! ArrowDown/ArrowUp walk the input and the results. The combobox is its own swap root
+//! (`id="lui-combobox-<name>"`), so only it is replaced; where the selection filters
+//! something beside it, `.target("list")` names the caller's swap root to replace instead.
 //!
 //! ```rust
 //! use loco_ui::prelude::*;
@@ -65,7 +67,7 @@ use crate::{Icon, Ui};
 /// [`Ui::combobox`]. Single choice, labelled "Search", unless told otherwise.
 ///
 /// **Setters.** Values and items: `.options(..)`, `.group(..)`, `.results(..)`, `.create(..)`,
-/// `.label(..)`, `.placeholder(..)`, `.keep(..)`; switches: `.multiple()`, `.disabled()`, `.readonly()`.
+/// `.label(..)`, `.placeholder(..)`, `.keep(..)`, `.id(..)`, `.target(..)`; switches: `.multiple()`, `.disabled()`, `.readonly()`.
 #[derive(Clone, Debug)]
 pub struct Combobox<'a> {
     ui: &'a Ui,
@@ -80,6 +82,8 @@ pub struct Combobox<'a> {
     keep: Vec<&'a str>,
     disabled: bool,
     readonly: bool,
+    id: Option<&'a str>,
+    target: Option<&'a str>,
 }
 
 impl Combobox<'_> {
@@ -144,6 +148,11 @@ impl Combobox<'_> {
             .doc("The box and its button disabled, the chips without remove links, no results."),
         Prop::new("readonly", PropKind::Switch, "")
             .doc("The box `readonly`, the chips without remove links, no results."),
+        Prop::new("id", PropKind::Value, "id: &'a str")
+            .attr("id")
+            .doc("What its ids are built from instead of `name`, for two comboboxes with one name on a page."),
+        Prop::new("target", PropKind::Value, "id: &'a str")
+            .doc("The id of a swap root of the caller's that the script updates instead of the combobox alone (`data-lui-target`)."),
     ];
 }
 
@@ -164,6 +173,8 @@ impl Ui {
             keep: Vec::new(),
             disabled: false,
             readonly: false,
+            id: None,
+            target: None,
         }
     }
 }
@@ -235,6 +246,22 @@ impl<'a> Combobox<'a> {
         self.readonly = true;
         self
     }
+
+    /// What its ids are built from instead of `name` (`<id>-input`, `<id>-options`,
+    /// `<id>-results` and the root's `lui-combobox-<id>`), for two comboboxes with one name
+    /// on a page.
+    pub fn id(mut self, id: &'a str) -> Self {
+        self.id = Some(id);
+        self
+    }
+
+    /// The id of a swap root of the caller's (`id` + `data-lui="swap"`) that the script
+    /// updates instead of the combobox alone: a list beside it that the selection filters.
+    /// The combobox is then not a swap root itself.
+    pub fn target(mut self, id: &'a str) -> Self {
+        self.target = Some(id.trim_start_matches('#'));
+        self
+    }
 }
 
 impl Render for Combobox<'_> {
@@ -252,7 +279,12 @@ impl Render for Combobox<'_> {
             ref keep,
             disabled,
             readonly,
+            id,
+            target,
         } = *self;
+        let base = id.unwrap_or(name);
+        let root_id = crate::enhance::swap_id("lui-combobox", base);
+        let target = target.map(|t| format!("#{t}"));
         let still = disabled || readonly;
         let query = ui.param(name).unwrap_or("");
         let selected: Vec<&str> = ui.params("sel").collect();
@@ -267,9 +299,9 @@ impl Render for Combobox<'_> {
                 .filter(|v| v.to_lowercase().contains(&needle))
                 .collect(),
         };
-        let list_id = format!("{name}-options");
-        let results_id = format!("{name}-results");
-        let input_id = format!("{name}-input");
+        let list_id = format!("{base}-options");
+        let results_id = format!("{base}-results");
+        let input_id = format!("{base}-input");
         let kept: Vec<(&str, &str)> = (keep.iter())
             .filter_map(|&k| Some((k, ui.param(k).filter(|v| !v.is_empty())?)))
             .collect();
@@ -307,13 +339,14 @@ impl Render for Combobox<'_> {
         let search = ui.button(ui.text(Text::Search)).primary();
         let search = if still { search.disabled() } else { search };
         html! {
-            search class="lui-combobox" {
+            search class="lui-combobox" id=(root_id) data-lui=[target.is_none().then_some("swap")]
+                data-lui-target=[target.as_deref()] {
                 form method="get" action=(action) {
                     @for (k, v) in &kept { input type="hidden" name=(k) value=(v); }
                     @if !selected.is_empty() {
                         ul class="lui-combobox-chips" aria-label=(ui.text(Text::Selected)) {
                             @for v in &selected {
-                                li class="lui-combobox-chip lui-tag-input-chip" {
+                                li class="lui-combobox-chip" {
                                     (v)
                                     input type="hidden" name="sel" value=(v);
                                     @if !still {
@@ -368,9 +401,18 @@ pub const CSS: &str = r#"
 /* One row of chips, search box and button that wraps by itself. */
 .lui-combobox form { display: flex; flex-wrap: wrap; gap: var(--lui-space-2); align-items: center; }
 .lui-combobox-input { flex: 1; min-width: min(10rem, 100%); }
-.lui-combobox-chips { display: contents; }
-/* Picked values are the tag input's chips (.lui-tag-input-chip in tag_input.rs): soft
-   badges with a remove link. */
+.lui-combobox-chips { display: contents; list-style: none; }
+/* Picked values: soft badges with a remove link, the look of the tag input's chips. */
+.lui-combobox-chip {
+  display: inline-flex; align-items: center; gap: 0.25rem; max-width: 100%; padding-block: 0.125rem; padding-inline: 0.5rem 0.25rem;
+  border-radius: var(--lui-radius-sm); background: var(--lui-brand-3); color: var(--lui-brand-11);
+  font-size: var(--lui-text-1); line-height: var(--lui-leading-1); font-weight: 500; overflow-wrap: anywhere;
+}
+.lui-combobox-chip a { color: inherit; text-decoration: none; padding: 0 0.25rem; border-radius: var(--lui-radius-sm); }
+.lui-combobox-chip a:hover { background: var(--lui-brand-5); }
+@media (pointer: coarse) {
+  .lui-combobox-chip a { display: inline-grid; place-items: center; min-width: var(--lui-hit); min-height: var(--lui-hit); }
+}
 /* Results take the Select picker's look (Radix Themes Select content): a raised panel of
    2rem rows, a check in the left gutter on the picked one, the primary colour on hover and
    focus, and an empty row when nothing matches. */
@@ -398,6 +440,42 @@ pub const CSS: &str = r#"
 mod tests {
     use crate::Ui;
     use maud::Render;
+
+    #[test]
+    fn it_is_its_own_swap_root_unless_it_names_the_callers() {
+        let ui = Ui::from_request("/langs", "q=ru&sel=Zig", "");
+        let own = ui.combobox("q", "/langs").render().into_string();
+        assert!(
+            own.contains(r#"<search class="lui-combobox" id="lui-combobox-q" data-lui="swap">"#),
+            "{own}"
+        );
+        assert!(
+            own.contains(r#"<li class="lui-combobox-chip">"#) && !own.contains("lui-tag-input"),
+            "its chips carry its own class only: {own}"
+        );
+        let named = (ui.combobox("q", "/langs").id("lang").target("list"))
+            .render()
+            .into_string();
+        assert!(
+            named.contains(
+                r##"<search class="lui-combobox" id="lui-combobox-lang" data-lui-target="#list">"##
+            ),
+            "{named}"
+        );
+        assert!(!named.contains(r#"data-lui="swap""#), "one root, not two");
+        for id in ["lang-input", "lang-options", "lang-results"] {
+            assert!(named.contains(&format!(r#"id="{id}""#)), "no {id}: {named}");
+        }
+    }
+
+    #[test]
+    fn its_css_stands_alone_in_a_subset() {
+        let css = crate::stylesheet_for(&[crate::Component::Combobox]);
+        assert!(
+            css.contains(".lui-combobox-chip"),
+            "the chips are styled without TagInput"
+        );
+    }
 
     #[test]
     fn keep_carries_a_parameter_through_the_form_and_every_link() {

@@ -286,6 +286,8 @@ pub(crate) struct Field<'a> {
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Extra<'a> {
     pub(crate) hide_label: bool,
+    /// What a bare checkbox posts instead of `true` (a table row's key).
+    pub(crate) posts: Option<&'a str>,
     pub(crate) list: Option<&'a str>,
     pub(crate) autocomplete: Option<&'a str>,
     pub(crate) autofocus: bool,
@@ -564,6 +566,14 @@ impl<'a> Input<'a> {
         Input(Field::new(name, label, FieldKind::Search))
             .hide_label()
             .value(value)
+    }
+
+    /// A checkbox with no visible label, posting `value` when ticked: `label` is its
+    /// `aria-label`. What a table's row and select-all boxes are.
+    pub(crate) fn check_box(name: &'a str, label: &'a str, value: &'a str) -> Self {
+        let mut input = Input(Field::new(name, label, FieldKind::Checkbox)).hide_label();
+        input.0.extra.posts = Some(value);
+        input
     }
 
     /// The same field speaking `ui`'s language and knowing its browser.
@@ -1005,6 +1015,26 @@ impl Field<'_> {
         let switch = matches!(self.kind, FieldKind::Switch);
         let invalid = self.error.map(|_| "true");
         let off = self.disabled || self.readonly;
+        // `.hide_label()`: the control alone, the label as its `aria-label`, no wrapper: a
+        // cell of a table, a toolbar. Help and error still follow it, and only then does it
+        // need an id of its own (a table has one box per row under one name).
+        if self.extra.hide_label {
+            let noted = help.is_some() || self.error.is_some();
+            let own_id = self.id.or(noted.then_some(id));
+            let class = match (switch, self.extra.class) {
+                (true, Some(c)) => Some(format!("lui-switch {c}")),
+                (true, None) => Some("lui-switch".to_string()),
+                (false, c) => c.map(str::to_string),
+            };
+            return html! {
+                input id=[own_id] type="checkbox" class=[class] name=[(!self.readonly).then_some(self.name)]
+                    value=(self.extra.posts.unwrap_or("true")) form=[self.extra.form] aria-label=(self.label)
+                    checked[checked] required[self.required] disabled[off] aria-disabled=[self.disabled.then_some("true")]
+                    role=[switch.then_some("switch")] aria-invalid=[invalid] aria-describedby=[described];
+                @if self.readonly && checked { (keep(self.name, self.extra.posts.unwrap_or("true"))) }
+                @if noted { (after(id, help, None, self.error)) }
+            };
+        }
         html! {
             div class={ "lui-field lui-field-check" @if switch { " lui-field-switch" } } {
                 label for=(id) {
@@ -1236,7 +1266,7 @@ impl Field<'_> {
 /// [`RadioGroup::option`].
 ///
 /// **Setters.** Values and items: `.option(..)`, `.description(..)`, `.value(..)`, `.help(..)`,
-/// `.error(..)`; switches: `.required()`, `.cards()`, `.disabled()`.
+/// `.error(..)`, `.id(..)`; switches: `.required()`, `.cards()`, `.disabled()`.
 #[derive(Clone, Debug)]
 pub struct RadioGroup<'a> {
     name: &'a str,
@@ -1248,6 +1278,7 @@ pub struct RadioGroup<'a> {
     optional: bool,
     help: Option<&'a str>,
     error: Option<&'a str>,
+    id: Option<&'a str>,
     strings: &'static Strings,
 }
 
@@ -1292,6 +1323,9 @@ impl RadioGroup<'_> {
         Prop::new("help", PropKind::Value, "help: &'a str").doc("Help text under the choices."),
         Prop::new("error", PropKind::Value, "message: &'a str")
             .doc("A server message under the choices."),
+        Prop::new("id", PropKind::Value, "id: &'a str")
+            .attr("id")
+            .doc("What the choices' ids are built from, `f-<name>` by default."),
     ];
 }
 
@@ -1308,6 +1342,7 @@ impl Ui {
             optional: false,
             help: None,
             error: None,
+            id: None,
             strings: self.strings,
         }
     }
@@ -1326,8 +1361,16 @@ impl<'a> RadioGroup<'a> {
             optional: f.optional,
             help: f.help,
             error: f.error,
+            id: f.id,
             strings: f.strings,
         }
+    }
+
+    /// What the choices' ids are built from (`<id>-0`, `<id>-1`, and `<id>-help`,
+    /// `<id>-error`), `f-<name>` by default: for two groups with one name on a page.
+    pub fn id(mut self, id: &'a str) -> Self {
+        self.id = Some(id);
+        self
     }
 
     /// One choice posting `value`, labelled `label`.
@@ -1396,7 +1439,9 @@ impl<'a> RadioGroup<'a> {
 
 impl Render for RadioGroup<'_> {
     fn render(&self) -> Markup {
-        let id = crate::field_id(self.name);
+        let id = self
+            .id
+            .map_or_else(|| crate::field_id(self.name), str::to_string);
         let described = described_by(&[
             self.help.map(|_| format!("{id}-help")),
             self.error.map(|_| format!("{id}-error")),
@@ -1627,6 +1672,13 @@ input.lui-switch:disabled { background: var(--lui-gray-4); }
 /* Touch: a whole row (label and control) is at least 44px tall. */
 @media (pointer: coarse) {
   .lui-field-check label, .lui-radio-group-option { min-height: var(--lui-hit); }
+  /* A checkbox with no label around it (`.hide_label()`, a table's row box) keeps its
+     1rem square and takes touches in a 44px area centred on it. */
+  input[type=checkbox][aria-label]:not(.lui-switch) { position: relative; }
+  input[type=checkbox][aria-label]:not(.lui-switch)::after {
+    content: ""; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%;
+    width: var(--lui-hit); height: var(--lui-hit);
+  }
   .lui-input-group { min-height: var(--lui-hit); }
   .lui-input-steppers { flex-direction: row; }
   .lui-input-steppers > .lui-button { width: var(--lui-hit); }
@@ -1640,6 +1692,53 @@ pub(crate) use tests::assert_described_ids_exist;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_radio_group_takes_an_id() {
+        let ui = Ui::default();
+        let m = (ui.radio_group("plan", "Plan").option("free", "Free"))
+            .id("plan-b")
+            .help("Change it later.")
+            .render()
+            .into_string();
+        assert!(
+            m.contains(r#"<label for="plan-b-0""#) && m.contains(r#"id="plan-b-help""#),
+            "{m}"
+        );
+        assert!(!m.contains("f-plan"), "{m}");
+        assert_described_ids_exist(&m);
+    }
+
+    #[test]
+    fn a_checkbox_without_its_label_is_the_control_alone() {
+        let ui = Ui::default();
+        let m = (ui.checkbox("agree", "I agree").hide_label().checked(true))
+            .render()
+            .into_string();
+        assert_eq!(
+            m,
+            r#"<input type="checkbox" name="agree" value="true" aria-label="I agree" checked>"#
+        );
+        // A table's row box: its own value, class and form, and no id to repeat per row.
+        let row = (Input::check_box("row", "Select a.txt", "a.txt").class("lui-table-check"))
+            .form("bulk")
+            .render()
+            .into_string();
+        assert_eq!(
+            row,
+            r#"<input type="checkbox" class="lui-table-check" name="row" value="a.txt" form="bulk" aria-label="Select a.txt">"#
+        );
+        // Help and error still follow it, and are named by it.
+        let noted = (ui.switch("beta", "Beta").hide_label().error("Not allowed."))
+            .render()
+            .into_string();
+        assert!(
+            noted.contains(r#"class="lui-switch""#) && noted.contains("Not allowed."),
+            "{noted}"
+        );
+        assert!(!noted.contains("<label"), "{noted}");
+        assert_described_ids_exist(&noted);
+    }
 
     /// Every id an `aria-describedby` names is the id of an element in `html`.
     pub(crate) fn assert_described_ids_exist(html: &str) {

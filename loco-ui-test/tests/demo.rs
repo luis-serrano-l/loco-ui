@@ -166,23 +166,27 @@ async fn dialog_variants_follow_caps() {
 
 #[tokio::test]
 async fn tabs_strip_and_vertical() {
-    let modern = Page::render(demo::router(), "/tabs?tab.demo=1", MODERN).await;
-    let first = modern.bbox("#lui-tabs-demo .lui-tabs-trigger").unwrap();
-    let second = modern
-        .bbox("#lui-tabs-demo .lui-tabs-trigger:nth-child(2)")
+    // The strip is measured on /settings: its tabs have no `.select_below()`, so the titles
+    // show at every width. Blitz has no container queries and draws the narrow base, where
+    // the /tabs demo shows its select instead (asserted below).
+    let strip = Page::render(demo::router(), "/settings", MODERN).await;
+    let first = strip.bbox("#lui-tabs-settings .lui-tabs-trigger").unwrap();
+    let second = strip
+        .bbox("#lui-tabs-settings .lui-tabs-trigger:nth-child(2)")
         .unwrap();
     assert!(
         (first.y - second.y).abs() < 1.0,
         "tab titles share a row: {first:?} {second:?}"
     );
     assert!(second.x > first.x + first.width - 1.0);
-    let panel = modern
-        .bbox("#lui-tabs-demo .lui-tabs-panel[data-state='active']")
+    let panel = strip
+        .bbox("#lui-tabs-settings .lui-tabs-panel[data-state='active']")
         .unwrap();
     assert!(
         panel.y >= first.y + first.height - 2.0,
         "open panel sits below the strip: {panel:?} vs {first:?}"
     );
+    let modern = Page::render(demo::router(), "/tabs?tab.demo=1", MODERN).await;
     assert!(
         modern.exists("#lui-tabs-demo .lui-tabs-panel:nth-of-type(2)[hidden]")
             && !modern.is_visible("#lui-tabs-demo .lui-tabs-panel:nth-of-type(2)"),
@@ -199,11 +203,11 @@ async fn tabs_strip_and_vertical() {
         "lazy tab has no body until opened"
     );
     assert!(modern.exists("#lui-tabs-demo .lui-tabs-trigger[data-state='active'] .lui-tabs-mark[style*='view-transition-name: lui-tabs-demo']"), "only the chip carries the name");
-    let mark = modern
-        .bbox("#lui-tabs-demo .lui-tabs-trigger[data-state='active'] .lui-tabs-mark")
+    let mark = strip
+        .bbox("#lui-tabs-settings .lui-tabs-trigger[data-state='active'] .lui-tabs-mark")
         .unwrap();
-    let open_title = modern
-        .bbox("#lui-tabs-demo .lui-tabs-trigger[data-state='active']")
+    let open_title = strip
+        .bbox("#lui-tabs-settings .lui-tabs-trigger[data-state='active']")
         .unwrap();
     // The mark is shadcn's active-tab chip: it fills the open title inside the pill's padding.
     assert!(
@@ -212,12 +216,18 @@ async fn tabs_strip_and_vertical() {
             && (mark.x - open_title.x).abs() < 1.0,
         "chip fills the open title inside the pill: {mark:?} {open_title:?}"
     );
-    let list = modern.bbox("#lui-tabs-demo .lui-tabs-list").unwrap();
+    let list = strip.bbox("#lui-tabs-settings .lui-tabs-list").unwrap();
     assert!(
         (first.x - list.x - 3.0).abs() < 1.0,
         "the pill pads its titles by 3px: {first:?} {list:?}"
     );
-    assert!(modern.exists("#lui-tabs-demo form.lui-tabs-select select[name='tab.demo'] option[value='1'][selected]") && !modern.is_visible(".lui-tabs-select"), "select is there but hidden on a wide screen");
+    // The narrow base: the select stands in for the titles. The browser check proves the
+    // titles come back from 30rem.
+    assert!(modern.exists("#lui-tabs-demo form.lui-tabs-select select[name='tab.demo'] option[value='1'][selected]") && modern.is_visible("#lui-tabs-demo .lui-tabs-select"), "the select shows in the narrow base");
+    assert!(
+        !modern.is_visible("#lui-tabs-demo .lui-tabs-list"),
+        "and the titles give way to it"
+    );
     let lazy = Page::render(demo::router(), "/tabs?tab.demo=2", MODERN).await;
     assert!(
         lazy.is_visible("#lui-tabs-demo .lui-tabs-panel[data-state='active'] p"),
@@ -234,17 +244,19 @@ async fn tabs_strip_and_vertical() {
         side_second.y > side_first.y + side_first.height - 1.0,
         "vertical titles stack"
     );
+    // The narrow base stacks the panel under the titles; the browser check proves it sits
+    // beside them from 30rem.
     assert!(
-        side_panel.x >= side_first.x + side_first.width - 1.0
-            && (side_panel.y - side_first.y).abs() < 2.0,
-        "vertical panel sits beside the titles: {side_panel:?} {side_first:?}"
+        side_panel.y >= side_second.y + side_second.height - 1.0
+            && (side_panel.x - side_first.x).abs() < 2.0,
+        "vertical panel sits under the titles in the narrow base: {side_panel:?} {side_first:?}"
     );
 
     // Without any capability the markup is the same strip.
-    let old = Page::render(demo::router(), "/tabs?tab.demo=1", OLD).await;
-    let first = old.bbox("#lui-tabs-demo .lui-tabs-trigger").unwrap();
+    let old = Page::render(demo::router(), "/settings", OLD).await;
+    let first = old.bbox("#lui-tabs-settings .lui-tabs-trigger").unwrap();
     let second = old
-        .bbox("#lui-tabs-demo .lui-tabs-trigger:nth-child(2)")
+        .bbox("#lui-tabs-settings .lui-tabs-trigger:nth-child(2)")
         .unwrap();
     assert!(
         (first.y - second.y).abs() < 1.0,

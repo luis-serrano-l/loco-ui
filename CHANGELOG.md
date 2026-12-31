@@ -8,6 +8,46 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 ### Since 0.2.0
 
+#### M58
+
+Five changes to stable builders, each with what to do about it.
+
+- **Breaking**: tabs and table write the narrow layout as the base and widen it with
+  `@container (width >= 30rem)` and `(width >= 48rem)`. Nothing moves in a browser with
+  container queries (Chrome 105, Firefox 110, Safari 16). An older browser, and Blitz, now
+  get the narrow layout: `.priority(2)` and `.priority(3)` columns are listed under the
+  first cell, `.select_below()` tabs show their select, vertical tabs stack. To keep the
+  wide layout there, drop `.priority(..)` and `.select_below()`.
+- Fixed: vertical tabs put the panel under the titles below 30rem. The rule that did this
+  was written on the tabs' own container, which a container query cannot style, so it never
+  applied.
+- Fixed: while a table row is being edited no column hides, so an edit box in a
+  `.priority(2)` or `.priority(3)` column is in reach in a narrow table; the table scrolls
+  sideways inside its frame instead. The `lui-table-p2`, `lui-table-p3` and
+  `lui-table-more` classes are absent from that response.
+- **Breaking**: a combobox is its own swap root: `<search class="lui-combobox"
+  id="lui-combobox-<name>" data-lui="swap">`, so it filters as you type with nothing around
+  it. Remove a `data-lui="swap"` wrapper written only for it. Where the search must also
+  update something outside the combobox (a list it filters), name that root:
+  `.target("notes-list")`, as `examples/loco-app` does; the combobox then carries
+  `data-lui-target` and is not a root itself.
+- **Breaking**: a combobox chip is `class="lui-combobox-chip"` alone, styled by the
+  combobox's CSS; it no longer carries `lui-tag-input-chip`. `.subset(&[Component::Combobox])`
+  no longer needs `Component::TagInput`. A stylesheet that restyled the chips through
+  `.lui-tag-input-chip` selects `.lui-combobox-chip` instead.
+- **Breaking**: a `.get()` form fills its fields from the query of the request, so a filter
+  form shows what it filtered by without `.values(..)`. A field's own `.value(..)` and
+  `.values(..)` still win, and password and file fields are never read from a URL. To keep
+  a field empty when the query has a parameter of its name, give the field another name.
+- Fixed: a tab title longer than the tabs is cut at their edge instead of overflowing; a
+  checkbox with no label around it (a table's row box) takes touches in a 44px area on a
+  coarse pointer.
+- New: `.id(..)` on `Select`, `Combobox` and `RadioGroup`, for two with one name on a page.
+  The ids without it are unchanged.
+- New: `ui.checkbox(..).hide_label()` and `ui.switch(..).hide_label()` render the control
+  alone, the label as its `aria-label`. The table's row and select-all boxes are built this
+  way; their markup is unchanged.
+
 #### M57
 
 - The README leads with twenty stable builders, each reviewed and measured at 320 and

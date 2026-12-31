@@ -36,6 +36,9 @@
 //! - `view-transition-name` on the body so re-sorted rows fade rather than jump.
 //! - `aria-busy` on a loading body, drawn as skeleton bars, for a table filled by a later
 //!   stream chunk.
+//! - A container query (Chrome 105, Firefox 110, Safari 16) on the table's own width: the
+//!   narrow table is the base, `.priority(2)` columns show from 30rem and `.priority(3)`
+//!   from 48rem.
 //!
 //! **Accessibility:** a `<table>` with `scope="col"` headers, an optional hidden
 //! `<caption>`, `aria-sort` on the first sort key, labelled filter and page-size controls,
@@ -47,7 +50,9 @@
 //! "Columns" chooser and `?cols.<id>=` choose and order them), collapse a group, or keep row
 //! selection across sorts.
 //!
-//! **Fallback:** none needed. Without `Caps::ViewTransitions` the transition name is
+//! **Fallback:** without container queries the table keeps its narrow form at every width:
+//! `.priority(2)` and `.priority(3)` columns listed under the first cell. Nothing else
+//! needs one. Without `Caps::ViewTransitions` the transition name is
 //! omitted; sorting, filtering, choosing columns and the bulk form are plain navigations and
 //! posts either way.
 //!
@@ -1123,12 +1128,22 @@ impl Ui {
     }
 }
 
-/// The class that hides a column of priority 2 or 3 by the table's width.
-fn prio(c: &Column) -> Option<&'static str> {
+/// The class that hides a column of priority 2 or 3 by the table's width. None while a row
+/// is being edited: its edit boxes must all be in reach, so no column hides and the table
+/// scrolls sideways inside its frame instead.
+fn prio(cx: &Ctx, c: &Column) -> Option<&'static str> {
     match c.priority {
+        _ if cx.editing() => None,
         2 => Some("lui-table-p2"),
         3 => Some("lui-table-p3"),
         _ => None,
+    }
+}
+
+impl Ctx<'_, '_> {
+    /// A row of this table is being edited.
+    fn editing(&self) -> bool {
+        self.v.edit.is_some_and(|e| e.key.is_some())
     }
 }
 
@@ -1207,6 +1222,7 @@ impl<'a> Table<'a> {
     /// How much the column added last matters on a small screen: 1 (the default) is always
     /// shown, 2 hides when the table is under 30rem wide, 3 under 48rem (container queries).
     /// A hidden column's values still show, label and value, under the row's first cell.
+    /// While a row is being edited no column hides, so each edit box is in reach.
     pub fn priority(self, priority: u8) -> Self {
         self.last("priority", |c| c.priority = priority.clamp(1, 3))
     }
@@ -1509,13 +1525,13 @@ pub const CSS: &str = r#"
    bordered rounded frame that scrolls sideways inside itself, the first column (with the
    checkbox, if any) sticky and soft shadows at an edge only while there is more that way;
    a --lui-gray-2 header, --lui-gray-2 row hover, --lui-brand-3 selected rows. The table is its own
-   container: .priority(2) columns hide under 30rem and .priority(3) under 48rem, their
-   values then listed under the row's first cell. */
+   container: .priority(2) columns show from 30rem and .priority(3) from 48rem; below
+   that their values are listed under the row's first cell. */
 .lui-table { container: lui-table / inline-size; }
 .lui-table-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lui-space); margin-bottom: var(--lui-space-4); }
-.lui-table-filter { flex: 1; min-width: min(14rem, 100%); }
+.lui-table-filter { flex: 1 1 100%; min-width: min(14rem, 100%); }
 .lui-table-filter form { display: flex; flex-wrap: wrap; gap: var(--lui-space); align-items: center; }
-.lui-table-filter-input { flex: 1; min-width: 8rem; max-width: 24rem; }
+.lui-table-filter-input { flex: 1; min-width: 8rem; }
 .lui-table-clear { color: var(--lui-muted); font-size: var(--lui-text-2); }
 .lui-table-clear:hover { color: var(--lui-fg); }
 .lui-table-cols { position: relative; font-size: var(--lui-text-2); }
@@ -1569,22 +1585,29 @@ pub const CSS: &str = r#"
 .lui-table-edit-input { width: 100%; box-sizing: border-box; min-height: 2rem; padding-block: 0.25rem; }
 .lui-table-empty { color: var(--lui-muted); text-align: center; padding: var(--lui-space-6); height: 6rem; }
 .lui-table tbody tr:hover > .lui-table-empty { background: none; }
-/* Priorities: the cells hide, and the matching lines under the first cell appear. */
-.lui-table-more { display: none; margin: var(--lui-space-1) 0 0; font-size: var(--lui-text-2); color: var(--lui-muted); }
-.lui-table-more > div { display: none; gap: 0.375rem; }
+/* Priorities. The narrow table is the base: .priority(2) and .priority(3) cells are hidden
+   and their values are lines under the row's first cell. From 30rem the .priority(2) cells
+   come back and their lines go; from 48rem the .priority(3) cells do, and the list with
+   them. A browser without container queries keeps the narrow table. */
+.lui-table .lui-table-p2, .lui-table .lui-table-p3 { display: none; }
+.lui-table-more { display: grid; margin: var(--lui-space-1) 0 0; font-size: var(--lui-text-2); color: var(--lui-muted); }
+.lui-table-more > div { display: flex; gap: 0.375rem; }
 .lui-table-more dt::after { content: ":"; }
 .lui-table-more dd { margin: 0; color: var(--lui-fg); }
-@container lui-table (width < 48rem) {
-  .lui-table .lui-table-p3 { display: none; }
-  .lui-table-more { display: grid; }
-  .lui-table-more > .lui-table-more-p3 { display: flex; }
+@container lui-table (width >= 30rem) {
+  .lui-table :is(th, td).lui-table-p2 { display: table-cell; }
+  .lui-table col.lui-table-p2 { display: table-column; }
+  .lui-table-more > .lui-table-more-p2 { display: none; }
+  .lui-table-filter { flex-basis: 0%; }
+  .lui-table-filter-input { max-width: 24rem; }
 }
-@container lui-table (width < 30rem) {
-  .lui-table .lui-table-p2 { display: none; }
-  .lui-table-more > .lui-table-more-p2 { display: flex; }
-  .lui-table-filter { flex-basis: 100%; }
-  .lui-table-filter-input { max-width: none; }
+@container lui-table (width >= 48rem) {
+  .lui-table :is(th, td).lui-table-p3 { display: table-cell; }
+  .lui-table col.lui-table-p3 { display: table-column; }
+  .lui-table-more { display: none; }
 }
+/* While a row is being edited the server leaves these classes out: every edit box stays in
+   reach and the table scrolls sideways inside its frame instead. */
 .lui-table-detail summary { cursor: pointer; list-style: none; font-weight: 400; }
 .lui-table-detail summary::-webkit-details-marker { display: none; }
 .lui-table-detail summary::before { content: "\25B8"; color: var(--lui-muted); margin-inline-end: 0.4em; }
@@ -1646,6 +1669,31 @@ pub const CSS: &str = r#"
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn no_column_hides_while_a_row_is_edited() {
+        let table = |ui: &Ui| {
+            (ui.table("t", "/t").column("name", "Name"))
+                .column("kind", "Kind")
+                .editable()
+                .priority(2)
+                .edit("/t/edit")
+                .rows([Row::from(("a.rs", "rust")).key("a.rs")])
+                .render()
+                .into_string()
+        };
+        let resting = table(&Ui::from_request("/t", "", ""));
+        assert!(
+            resting.contains("lui-table-p2") && resting.contains("lui-table-more"),
+            "{resting}"
+        );
+        let editing = table(&Ui::from_request("/t", "edit.t=a.rs", ""));
+        assert!(editing.contains("lui-table-edit-input"), "{editing}");
+        assert!(
+            !editing.contains("lui-table-p2") && !editing.contains("lui-table-more"),
+            "a narrow table would hide the edit box with its column: {editing}"
+        );
+    }
 
     #[test]
     fn links_flip_direction_and_keep_the_filter() {

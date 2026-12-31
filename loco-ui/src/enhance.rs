@@ -352,7 +352,7 @@ document.addEventListener("input", function (e) {
       if (sw) sw.style.setProperty("--lui-color-value", t.value);
       if (code) code.textContent = t.value;
     }
-  } else if (t.type === "search" && t.form && t.closest(roots)) {
+  } else if (t.type === "search" && t.form && t.closest(roots + ",[data-lui-target]")) {
     clearTimeout(typing);
     // Submit through an adjacent button (a select filter's formmethod=get).
     var b = t.nextElementSibling;

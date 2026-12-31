@@ -46,7 +46,7 @@ async fn tabs_page(ui: Ui) -> Page {
         }
         h2 { "Vertical" }
         Tabs("side") vertical {
-            tab "General" { p { "Titles stack on the left; the open panel sits beside them." } }
+            tab "General" { p { "Titles stack on the left; the open panel sits beside them, or under them when the tabs are narrow." } }
             tab "Members" badge=12 { p { "Twelve members." } }
             tab "Danger zone" { p { "Nothing here is destructive." } }
         }

@@ -366,8 +366,9 @@ pub const SPECS: &[ComponentSpec] = &[
         features: &[
             f("hidden", ALWAYS),
             f("view-transition-name", b("111", "144", "18")),
+            f("container query", b("105", "110", "16")),
         ],
-        fallback: "no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button",
+        fallback: "no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button; without container queries the tabs keep their narrow layout",
         needs_js: NeedsJs::No,
     },
     ComponentSpec {
@@ -423,8 +424,9 @@ pub const SPECS: &[ComponentSpec] = &[
             f("position: sticky", b("56", "32", "13")),
             f("view-transition-name", b("111", "144", "18")),
             f("aria-busy", b("1", "1", "1")),
+            f("container query", b("105", "110", "16")),
         ],
-        fallback: "none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes",
+        fallback: "without container queries the table keeps its narrow form, low-priority columns listed under the first cell; otherwise none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes",
         needs_js: NeedsJs::No,
     },
     ComponentSpec {

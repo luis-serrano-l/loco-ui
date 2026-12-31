@@ -15,7 +15,7 @@
 | `tab` | item | `title: &'a str, body: Markup` |  |  | A tab titled `title` with its panel. |
 | `lazy` | item | `title: &'a str, body: impl Fn() -> Markup + 'a` |  |  | A tab whose panel is rendered only when it is the open one. |
 | `badge` | modifier | `text: impl Display` |  |  | A count after the title of the tab added last. |
-| `vertical` | switch |  | `off` |  | Titles in a column on the left, the open panel beside them. |
+| `vertical` | switch |  | `off` |  | Titles in a column, the open panel beside them from 30rem of the tabs' own width and under them below that. |
 | `select_below` | switch |  | `off` |  | Under 30rem of its own width the titles give way to a `<select>`. |
 | `underline` | switch |  | `off` |  | Titles on a hairline, the open one marked by a 2px bar (Radix TabNav). |
 | `size` | choice: 1, 2, 3 | `size: impl Into<Size>` | `2` |  | The titles' text and padding: smaller at 1, larger at 3. |
@@ -47,8 +47,9 @@
 |---|---|---|---|
 | `hidden` | 1 | 1 | 1 |
 | `view-transition-name` | 111 | 144 | 18 |
+| `container query` | 105 | 110 | 16 |
 
-- Fallback: no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button
+- Fallback: no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button; without container queries the tabs keep their narrow layout
 - Needs script: no
 - Responsive by: container
 - Look after: Radix Themes Tabs and TabNav
@@ -71,6 +72,9 @@ morphs to the next one on switch.
   the new tab, across documents through the layout's `@view-transition` rule and in place
   with the enhancement script. `view-transition-class: lui-tabs-mark` (Chrome 125,
   Firefox 144, Safari 18.2) gives the slide the `--lui-ease-spring` curve.
+- A container query (Chrome 105, Firefox 110, Safari 16) on the tabs' own width: the
+  narrow layout is the base, and from 30rem `.select_below()` tabs show their titles and
+  `.vertical()` tabs sit beside their panel.
 
 **Accessibility:** each tab is a link, the open one `aria-current="true"` (one tab stop
 each, Enter follows it); the narrow select is named "Tab"; not the ARIA tablist pattern,
@@ -81,7 +85,9 @@ serious or critical violation).
 **What it does not do without script:** arrow keys between tabs (the WAI-ARIA tabs
 pattern); each tab is a link reached by Tab.
 
-**Fallback:** none needed: links, a flex row and a grid work everywhere. Without
+**Fallback:** links, a flex row and a grid work everywhere. Without container queries
+the tabs keep their narrow layout at every width: the select in place of the titles
+under `.select_below()`, and vertical titles above their panel. Without
 `Caps::ViewTransitions` the chip carries no transition name and simply appears on the new
 tab.
 

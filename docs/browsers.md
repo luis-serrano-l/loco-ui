@@ -49,11 +49,11 @@ and always gets the fallback in the last column.
 | Date picker | 125 | 147 | 26 | without popover the calendar is laid out in the form; .native() is the browser's own control |
 | Dialog | 135 | 144 | 26.2 | link to #id opens it through a :target rule, chosen server-side; the confirm footer is a plain form either way |
 | Popover menu | 125 | 147 | 26 | no anchor: UA-centred popover; no popover: &lt;details> dropdown (submenus nested); actions are plain post forms either way |
-| Tabs | 111 | 144 | 18 | no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button |
+| Tabs | 111 | 144 | 18 | no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button; without container queries the tabs keep their narrow layout |
 | Accordion | 1 | 1 | 1 | none needed: every toggle, expand and collapse is a link |
 | Combobox | 118 | 118 | 17 | none needed: chips, results and the create row are links and forms |
 | Load-more list | 111 | 144 | 18 | plain navigation to ?page=n#more |
-| Table | 118 | 144 | 18 | none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes |
+| Table | 118 | 144 | 18 | without container queries the table keeps its narrow form, low-priority columns listed under the first cell; otherwise none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes |
 | Paged table | 10 | 29 | 7 | none needed: every control is a link or a form |
 | Wizard | 8 | 16 | 6 | none needed: one form per step, PRG between them |
 | Validated form | 123 | not yet | not yet | server re-renders with messages; no early styling; textareas keep their rows; the counter shows the submitted length |

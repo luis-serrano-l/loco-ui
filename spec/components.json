@@ -211,7 +211,8 @@
             { "name": "value", "kind": "value", "args": "value: &'a str", "default": "", "attr": "value", "doc": "The value of the choice that is selected." },
             { "name": "required", "kind": "switch", "args": "", "default": "off", "attr": "required", "doc": "One choice must be picked before the form submits." },
             { "name": "help", "kind": "value", "args": "help: &'a str", "default": "", "attr": "", "doc": "Help text under the choices." },
-            { "name": "error", "kind": "value", "args": "message: &'a str", "default": "", "attr": "", "doc": "A server message under the choices." }
+            { "name": "error", "kind": "value", "args": "message: &'a str", "default": "", "attr": "", "doc": "A server message under the choices." },
+            { "name": "id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "id", "doc": "What the choices' ids are built from, `f-<name>` by default." }
           ],
           "keys": [
             { "keys": "Tab / Shift+Tab", "does": "Moves focus into the group, onto the picked choice or the first one.", "script": false },
@@ -666,9 +667,10 @@
       "responsive": "container",
       "features": [
         { "name": "hidden", "baseline": { "chrome": "1", "firefox": "1", "safari": "1" } },
-        { "name": "view-transition-name", "baseline": { "chrome": "111", "firefox": "144", "safari": "18" } }
+        { "name": "view-transition-name", "baseline": { "chrome": "111", "firefox": "144", "safari": "18" } },
+        { "name": "container query", "baseline": { "chrome": "105", "firefox": "110", "safari": "16" } }
       ],
-      "fallback": "no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button",
+      "fallback": "no view transitions: the chip appears on the new tab; the narrow-screen select has a Go button; without container queries the tabs keep their narrow layout",
       "needs_js": "no",
       "builders": [
         {
@@ -680,7 +682,7 @@
             { "name": "tab", "kind": "item", "args": "title: &'a str, body: Markup", "default": "", "attr": "", "doc": "A tab titled `title` with its panel." },
             { "name": "lazy", "kind": "item", "args": "title: &'a str, body: impl Fn() -> Markup + 'a", "default": "", "attr": "", "doc": "A tab whose panel is rendered only when it is the open one." },
             { "name": "badge", "kind": "modifier", "applies_to": ["tab", "lazy"], "args": "text: impl Display", "default": "", "attr": "", "doc": "A count after the title of the tab added last." },
-            { "name": "vertical", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Titles in a column on the left, the open panel beside them." },
+            { "name": "vertical", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Titles in a column, the open panel beside them from 30rem of the tabs' own width and under them below that." },
             { "name": "select_below", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Under 30rem of its own width the titles give way to a `<select>`." },
             { "name": "underline", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Titles on a hairline, the open one marked by a 2px bar (Radix TabNav)." },
             { "name": "size", "kind": "choice", "choices": ["1", "2", "3"], "args": "size: impl Into<Size>", "default": "2", "attr": "", "doc": "The titles' text and padding: smaller at 1, larger at 3." }
@@ -753,7 +755,9 @@
             { "name": "placeholder", "kind": "value", "args": "placeholder: &'a str", "default": "Type to search…", "attr": "", "doc": "Placeholder of the input." },
             { "name": "keep", "kind": "item", "args": "name: &'a str", "default": "", "attr": "", "doc": "A query parameter of this page (`view`) carried, with the request's value, by the search form, every result and every chip's remove link." },
             { "name": "disabled", "kind": "switch", "args": "", "default": "off", "attr": "disabled", "doc": "The box and its button disabled, the chips without remove links, no results." },
-            { "name": "readonly", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "The box `readonly`, the chips without remove links, no results." }
+            { "name": "readonly", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "The box `readonly`, the chips without remove links, no results." },
+            { "name": "id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "id", "doc": "What its ids are built from instead of `name`, for two comboboxes with one name on a page." },
+            { "name": "target", "kind": "value", "args": "id: &'a str", "default": "", "attr": "", "doc": "The id of a swap root of the caller's that the script updates instead of the combobox alone (`data-lui-target`)." }
           ],
           "keys": [
             { "keys": "Tab / Shift+Tab", "does": "Moves between the search field, the Search button, the result links and the remove links.", "script": false },
@@ -808,9 +812,10 @@
         { "name": "tabular-nums", "baseline": { "chrome": "52", "firefox": "34", "safari": "9.1" } },
         { "name": "position: sticky", "baseline": { "chrome": "56", "firefox": "32", "safari": "13" } },
         { "name": "view-transition-name", "baseline": { "chrome": "111", "firefox": "144", "safari": "18" } },
-        { "name": "aria-busy", "baseline": { "chrome": "1", "firefox": "1", "safari": "1" } }
+        { "name": "aria-busy", "baseline": { "chrome": "1", "firefox": "1", "safari": "1" } },
+        { "name": "container query", "baseline": { "chrome": "105", "firefox": "110", "safari": "16" } }
       ],
-      "fallback": "none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes",
+      "fallback": "without container queries the table keeps its narrow form, low-priority columns listed under the first cell; otherwise none needed: sorting, filtering, column choice and the bulk form are plain navigations and posts; select-all posts `all=1` with the query instead of ticking boxes",
       "needs_js": "no",
       "builders": [
         {
@@ -1174,6 +1179,7 @@
             { "name": "disabled", "kind": "switch", "args": "", "default": "off", "attr": "disabled", "doc": "`disabled` and `aria-disabled`: shown greyed and not posted." },
             { "name": "readonly", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Shown and posted, not changeable: a disabled select and a hidden input per picked value." },
             { "name": "multiple", "kind": "switch", "args": "", "default": "off", "attr": "multiple", "doc": "Several options may be picked (a list box; no rich trigger)." },
+            { "name": "id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "id", "doc": "The control's id, `f-<name>` by default." },
             { "name": "hide_label", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Only the select, the label kept as its `aria-label`." },
             { "name": "size", "kind": "choice", "choices": ["1", "2", "3"], "args": "size: impl Into<Size>", "default": "2", "attr": "", "doc": "The trigger's height and text: Radix's sizes 1 to 3." },
             { "name": "variant", "kind": "choice", "choices": ["solid", "soft", "surface", "outline", "ghost"], "args": "variant: Variant", "default": "surface", "attr": "", "doc": "The trigger's look: surface (a border), soft (a tint) or ghost (neither)." }

@@ -4015,12 +4015,25 @@ Planned on 2026-12-31, from what M57 wrote down and kept. "auto" boxes need no d
 are worked top to bottom; "Yours" wait on the owner. Each box is one local commit; nothing is
 pushed, published or posted without the owner's yes.
 
-- [ ] auto · Close the convention gaps left in the twenty stable builders (FINDINGS, M57):
+- [x] auto · Close the convention gaps left in the twenty stable builders (FINDINGS, M57):
   `.id()` on select, combobox and the radio group; a `.get()` form fills itself from
   `ui.params`; combobox emits its own swap root and its own chip CSS; tabs and table write
   the narrow layout as the base; a bare checkbox in `Input`, so table stops hand-writing
   one. Each is a breaking change in a stable builder and gets a migration note in the
   changelog, as `docs/stability.md` asks.
+  Done: new setters `Select::id`, `RadioGroup::id`, `Combobox::id` and `Combobox::target`;
+  the ids without them did not move. A `.get()` form reads the request's query for a field
+  with no value of its own (`.values(..)` wins; password and file fields are skipped). The
+  combobox root is `id="lui-combobox-<name>" data-lui="swap"` and its chips are
+  `lui-combobox-chip` alone, with their own CSS; `.target(id)` hands the update to a root
+  of the caller's, which `examples/loco-app` needed for its notes list. Tabs and table CSS
+  are narrow first. `ui.checkbox(..).hide_label()` is the bare control and the table's two
+  checkboxes are built from it, markup unchanged. Found on the way and fixed: vertical
+  tabs never stacked (the rule styled its own container), and a narrow table hid the edit
+  box of a low-priority column. Kept: the table's CSV and JSON links are still plain
+  links, and `docs/examples/` shots were not retaken. Four **Breaking** notes in the
+  changelog. Checked with the unit tests, Blitz and the Firefox browser check at 400, 1000
+  and 1400px; Chrome and WebKit run only in CI.
 - [ ] auto · `cargo-semver-checks` in CI on the three published crates, so "stable" is
   enforced by a tool and not by a document. State the MSRV and the Loco and Axum versions
   supported, and test the oldest of each in CI.
