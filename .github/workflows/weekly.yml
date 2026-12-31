@@ -28,12 +28,18 @@ jobs:
             run: cargo test --workspace --exclude loco-ui-test
           - check: installer
             run: cargo test -p loco-ui --features cli --test install -- --include-ignored
-          - check: browser
+          - check: firefox
             run: |
               cargo build -p demo
               npm install --prefix scripts --no-audit --no-fund
               firefox --version
               node scripts/browser-check.mjs
+          - check: chrome
+            run: |
+              cargo build -p demo
+              npm install --prefix scripts --no-audit --no-fund
+              google-chrome --version
+              BROWSER=chrome node scripts/browser-check.mjs
           - check: advisories
             run: cargo deny --manifest-path loco-ui/Cargo.toml --all-features --exclude-dev check
     steps:

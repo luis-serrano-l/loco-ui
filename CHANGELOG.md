@@ -12,6 +12,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 - New: `docs/stability.md` says what a breaking change is here, including a change of
   look, and what a beta builder may still change.
+- New: `docs/browsers.md`, generated: per component, the first Chrome, Firefox and Safari
+  version with its full behaviour, and what is tested.
+- CI: the browser check runs in Chrome as well as Firefox (`BROWSER=chrome`); WebKitGTK
+  runs it and reports.
 - CI: a weekly run on the newest Rust, dependencies and Firefox (tests, installer, browser
   check, advisories) that opens an issue when one fails.
 - CI: the `lui!` error messages are checked on one pinned compiler (1.101), so a new Rust

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Drives headless Firefox through geckodriver (plain WebDriver over HTTP) to prove the
+// Drives a headless browser through its WebDriver server (plain WebDriver over HTTP;
+// Firefox and geckodriver unless BROWSER says chrome or webkit) to prove the
 // enhancement script does its job: actions happen in place, with no navigation. Then runs
 // axe-core over every PATHS route, both capability variants, light and dark; any violation of
 // moderate, serious or critical impact fails; last, fails when any route scrolls sideways at 320 px.
@@ -40,6 +41,8 @@ async function ready(url) {
   for (let i = 0; i < 50; i++) { try { await fetch(url); return; } catch { await sleep(100); } }
   throw new Error("not reachable: " + url);
 }
+// A check one engine cannot pass is skipped there by name, with the reason, never dropped.
+const skip = (msg, why) => console.log(`skip ${msg} (${BROWSER}: ${why})`);
 // ALL=1 goes on past a failed assertion and lists them all at the end: one run then shows
 // everything another engine does differently.
 const failed = [];
@@ -58,8 +61,9 @@ const go = (path) => wd("POST", S + "/url", { url: DEMO + path });
 const js = (script, ...args) => wd("POST", S + "/execute/sync", { script, args });
 const find = (css) => wd("POST", S + "/element", { using: "css selector", value: css }).then((e) => Object.values(e)[0]);
 // A swap can land between find and click; a stale reference just means "find it again".
-// Firefox 162 runs a view transition between documents, and for its 120ms a click on a part
-// that has a `view-transition-name` (a table row) answers "could not be scrolled into view".
+// In Firefox 162, for up to half a second after a navigation, a point inside a table that
+// scrolls in a query container hits the <table>, not the cell or button drawn there, and a
+// click answers "could not be scrolled into view". It clears by itself (FINDINGS, M57).
 const click = async (css, tries = 10) => wd("POST", S + `/element/${await find(css)}/click`, {})
   .catch(async (e) => {
     if (/stale/.test(e.message)) return click(css, tries);
@@ -507,7 +511,11 @@ try {
   await sleep(1000);
   await click(".lui-index a[href='/dialog']");
   await until(async () => (await js("return location.pathname")) === "/dialog", "dialog opened");
-  assert(await js("return performance.getEntriesByType('navigation')[0].transferSize") === 0, "index: the prefetched page came from the cache");
+  // Chrome keeps a prefetched page only as long as its cache headers allow, and these pages
+  // have none (a page that depends on server state must not be reused), so there the click
+  // fetches again (FINDINGS, M57).
+  if (BROWSER === "chrome") skip("index: the prefetched page came from the cache", "Chrome does not reuse a prefetch that has no freshness lifetime");
+  else assert(await js("return performance.getEntriesByType('navigation')[0].transferSize") === 0, "index: the prefetched page came from the cache");
   assert(await js("return document.documentElement.dataset.theme") === "dark", "index: the cached copy follows the theme cookie");
   await click(".lui-theme button[value=auto]");
   await until(async () => (await js("return document.documentElement.dataset.theme")) === "auto", "theme back");

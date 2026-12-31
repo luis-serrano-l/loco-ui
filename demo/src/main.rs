@@ -57,6 +57,11 @@ fn write_spec() {
         &readme[end..]
     );
     std::fs::write(&readme_path, updated).unwrap();
+    std::fs::write(
+        root.join("docs/browsers.md"),
+        loco_ui::spec::browsers_markdown(),
+    )
+    .unwrap();
     // The per-component files are all generated: clear the folder so a removed one goes.
     let components = root.join("docs/components");
     match std::fs::remove_dir_all(&components) {
@@ -71,7 +76,7 @@ fn write_spec() {
         std::fs::write(root.join("docs").join(path), text).unwrap();
     }
     println!(
-        "wrote spec/components.json, README.md feature matrix and {} files under docs/ (llms.txt, llms-full.txt, components/*.md)",
+        "wrote spec/components.json, README.md feature matrix, docs/browsers.md and {} files under docs/ (llms.txt, llms-full.txt, components/*.md)",
         files.len()
     );
 }

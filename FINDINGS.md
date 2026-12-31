@@ -1265,3 +1265,29 @@ gaps found, and what came of them:
   move or on literals. The exceptions are in the M56 note of the ROADMAP.
 - **Blitz has no `@container`**, so its shots show only the narrow base; the before and
   after comparison was done in Firefox.
+
+### M57 · Other engines and newer releases, 2026-12-30
+
+- **Firefox 162: a table cell cannot be hit just after a navigation.** On the second and
+  later loads of a page, for up to half a second, `document.elementFromPoint` at a button
+  inside `.lui-table-scroll` returns the `<table>`, and WebDriver's click fails with "could
+  not be scrolled into view". It needs both the root's `container: lui-table / inline-size`
+  and the wrapper's `overflow-x: auto`; removing either makes the hit correct at once, and
+  Firefox 161 is correct from the start. After 500 ms it is correct with both. A person
+  would have to click within that half second to notice. The browser check retries the
+  click for a second. Not reduced to a small page and not reported upstream yet.
+- **Chrome reuses a `<link rel="prefetch">` only within the page's cache lifetime.** The
+  index prefetches every component page. Firefox serves the click from that copy whatever
+  the headers say (`transferSize` 0); Chrome fetched all 77 and then fetched `/dialog`
+  again on the click, because the pages send no `Cache-Control`. With
+  `private, max-age=60` Chrome served it from the cache (`deliveryType: "cache"`). The
+  pages stay without a lifetime: one that shows server state must not come back stale after
+  a post and redirect. So in Chrome the index's prefetch saves nothing, and the check skips
+  that one assertion there by name.
+- **Chrome passes everything else**: the other 128 assertions of the browser check, among
+  them axe-core on every route, without a change to a component.
+- **rustc rewords its notes each release.** 1.100 and 1.101 each changed how many source
+  lines an error shows around the span, which failed two of the eight pinned `lui!` errors
+  with the macro unchanged. The pinned text now belongs to one release.
+- **WebKit is not measured.** WebKitGTK's driver is not installed on the development
+  machine; the CI job that runs it is new and reports only.

@@ -3853,16 +3853,34 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
   what is never promised (whitespace, layer internals, script internals, pixels), and one
   minor release of `#[deprecated]` before a removal. These are promises in the owner's
   name: read them before the next release and strike what you will not keep.
-- [ ] auto · The browser check in Chromium and WebKit as well as Firefox.
+- [x] auto · The browser check in Chromium and WebKit as well as Firefox.
   `scripts/browser-check.mjs` speaks WebDriver, so it takes the driver and browser from the
   environment (`chromedriver`, `safaridriver` or WebKitGTK's `WebKitWebDriver`); CI runs it
   as a matrix. A check that only one engine can pass is skipped there by name with the
   reason, and the gap goes in FINDINGS. `pages` needs Firefox and Chromium; WebKit reports
   until it is steady.
-- [ ] auto · A browser support table in `docs/browsers.md`, generated from the `Cap` list and
+  Done: `BROWSER=firefox|chrome|webkit` picks the engine (`DRIVER_BIN` and `BROWSER_BIN`
+  name a driver or browser off PATH); `ALL=1` goes on past a failure and lists them all;
+  `skip(name, why)` prints a check an engine cannot pass. Chrome 159 passes 128 of the 129
+  assertions unchanged, axe on every route among them; the one skipped there is the index
+  prefetch (FINDINGS, M57). CI's `browser` job is a Firefox and Chrome matrix and `pages`
+  waits for both; the weekly run has both. WebKit is not done: there is no WebKitGTK driver
+  on the development machine, so `browser-webkit` is a new job that only reports, and its
+  MiniBrowser path is a guess until the first run.
+- [ ] auto · WebKit, after the first push: read the `browser-webkit` report, fix the job if
+  the driver or browser path is wrong, then fix or skip by name each difference and move
+  it into `pages`' needs.
+- [x] auto · A browser support table in `docs/browsers.md`, generated from the `Cap` list and
   each component's "Platform features" header: per component, the first Chrome, Firefox and
   Safari version with the full behaviour, and what an older one gets (the fallback). A test
   keeps it in step with the headers, like the README matrix.
+  Done: `spec::browsers_markdown()` writes `docs/browsers.md` (at `/docs/browsers`, linked
+  from the README) on `spec write`, and `browsers_page_is_generated_from_this_spec` keeps
+  it in step. Per component: the newest baseline among its features for each engine, "not
+  yet" where the engine lacks one (13 rows), and the fallback. Above the table, what is
+  promised and what is tested, and that the Safari column is read from compatibility data,
+  not measured. It is generated from `SPECS`, not from the `//!` headers: the README
+  matrix test already ties the two together.
 - [x] auto · A scheduled CI job (weekly): `cargo update`, then the installer test against the
   newest Loco, the workspace tests on the newest stable Rust, and the browser check on the
   runners' current browsers. It opens an issue when it fails. This is the job FINDINGS M55

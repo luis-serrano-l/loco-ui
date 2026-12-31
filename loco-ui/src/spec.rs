@@ -1433,6 +1433,75 @@ pub fn markdown_table() -> String {
     out
 }
 
+/// The newest of `versions`, as written; `None` when one of them is not a version (a feature
+/// the engine does not have yet).
+fn newest(versions: impl Iterator<Item = &'static str>) -> Option<&'static str> {
+    let mut best: Option<(f32, &'static str)> = None;
+    for v in versions {
+        let n: f32 = v.parse().ok()?;
+        if best.is_none_or(|(b, _)| n > b) {
+            best = Some((n, v));
+        }
+    }
+    best.map(|(_, v)| v)
+}
+
+/// `docs/browsers.md`: per component, the first version of each engine that has every
+/// platform feature it uses, and what a browser without them gets.
+pub fn browsers_markdown() -> String {
+    let mut out = String::from(BROWSERS_INTRO);
+    out.push_str("| Component | Chrome | Firefox | Safari | A browser without them gets |\n|---|---|---|---|---|\n");
+    for c in SPECS {
+        let from = |pick: fn(&Baseline) -> &'static str| {
+            newest(c.features.iter().map(|ft| pick(&ft.baseline))).unwrap_or("not yet")
+        };
+        out.push_str(&format!(
+            "| {} | {} | {} | {} | {} |\n",
+            c.name,
+            from(|b| b.chrome),
+            from(|b| b.firefox),
+            from(|b| b.safari),
+            c.fallback.replace('<', "&lt;")
+        ));
+    }
+    out
+}
+
+/// The words above the table in `docs/browsers.md`.
+const BROWSERS_INTRO: &str = "# Browser support
+
+Generated from `loco_ui::spec::SPECS` by `cargo run -p demo -- spec write`; a test fails when
+this file and the spec disagree. The README matrix has the same data feature by feature.
+
+## What is promised
+
+Every page works in any browser that renders HTML and submits forms: with script off, and in
+a browser that has none of the features below. What a newer browser adds is behaviour on top
+(a popover instead of a disclosure, an update in place instead of a reload), never the only
+way to do something.
+
+The server picks one variant per request from what the browser reported
+([capabilities](caps.md)). The first view of a new visitor, and any browser that reports
+nothing, gets the fallback.
+
+## What is tested
+
+- Firefox and Chrome, current stable, on every push: the enhancement script's behaviour,
+  then axe-core on every route in light and dark, with and without the reported features.
+- Both again each week on whatever version the CI image then has.
+- Blitz, which has no script engine: every route renders and its layout assertions hold.
+- WebKitGTK runs the same check and reports; it does not yet hold a release back, and
+  Safari itself is not run. Treat the Safari column as read from the compatibility data,
+  not measured.
+
+## Per component
+
+The version in each column is the first with every platform feature the component uses, so
+from there it behaves as its demo page shows. \"not yet\" means the engine lacks one of them
+and always gets the fallback in the last column.
+
+";
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1621,6 +1690,16 @@ mod tests {
     fn json_file_is_generated_from_this_spec() {
         let on_disk = include_str!("../../spec/components.json");
         assert_eq!(on_disk, to_json(), "run `cargo run -p demo -- spec write`");
+    }
+
+    #[test]
+    fn browsers_page_is_generated_from_this_spec() {
+        let on_disk = include_str!("../../docs/browsers.md");
+        assert_eq!(
+            on_disk,
+            browsers_markdown(),
+            "run `cargo run -p demo -- spec write`"
+        );
     }
 
     #[test]

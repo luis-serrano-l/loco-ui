@@ -25,7 +25,7 @@ use tower_http::compression::{
 };
 
 /// Every demo path the no-script test and the screenshot test visit.
-pub const PATHS: [&str; 105] = [
+pub const PATHS: [&str; 106] = [
     "/",
     "/caps",
     "/button?loading=1",
@@ -115,6 +115,7 @@ pub const PATHS: [&str; 105] = [
     "/docs/caps",
     "/docs/security",
     "/docs/stability",
+    "/docs/browsers",
     "/docs/loco",
     "/docs/ergonomics",
     "/docs/latency",
