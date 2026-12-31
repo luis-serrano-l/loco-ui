@@ -6,8 +6,8 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Code` | `ui.code(text: &str)` | beta |
-| `CodeBlock` | `ui.code_block(text: &str)` | beta |
+| `Code` | `ui.code(text: &str)` | stable |
+| `CodeBlock` | `ui.code_block(text: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Code`
 

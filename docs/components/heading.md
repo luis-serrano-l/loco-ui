@@ -6,13 +6,13 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Heading` | `ui.heading(text: &str)` | beta |
+| `Heading` | `ui.heading(text: &str)` | stable |
 
 ## Props of `Heading`
 
 | Prop | Kind | Arguments | Default | HTML | What it does |
 |---|---|---|---|---|---|
-| `size` | value | `size: u8` | `6` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
+| `size` | number | `size: u8` | `6` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
 | `as_h` | number | `level: u8` | `1` |  | The element, `<h1>` to `<h6>`: the level in the page's outline. |
 | `weight` | choice: light, regular, medium, bold | `weight: Weight` | `bold` |  | How heavy the letters are. |
 | `trim` | switch |  | `off` |  | Trim the space above the capitals and below the baseline. |

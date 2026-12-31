@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Inset` | `ui.inset()` | beta |
+| `Inset` | `ui.inset()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Inset`
 

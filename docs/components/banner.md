@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Banner` | `ui.banner(text: &str)` | beta |
+| `Banner` | `ui.banner(text: &str)` | stable |
 
 ## Props of `Banner`
 
@@ -59,8 +59,10 @@ the cookie through `Ui::dismissed` and renders nothing. The `axum` feature serve
 route in `crate::enhance::router` (Loco's initializer mounts it too); another server
 answers it with `dismiss_cookie`.
 
-**Accessibility:** a complementary landmark named by its text; the close button is named
-"Dismiss: &lt;text&gt;". Checked by axe-core in headless Firefox on every demo route, both
+**Accessibility:** a complementary landmark named by its text, so two banners on a
+page are two landmarks with two names; the close button is named "Dismiss: &lt;text&gt;". The id it is dismissed under
+comes from `.id(..)` or the text, with anything but ASCII letters, digits and `-` written
+as its code point, so a banner in any language can be closed. Checked by axe-core in headless Firefox on every demo route, both
 capability variants, light and dark (no moderate, serious or critical violation).
 
 **What it does not do without script:** close in place: closing is a round trip (with the

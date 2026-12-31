@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `OnboardingPage` | `ui.onboarding_page(title: &str)` | beta |
+| `OnboardingPage` | `ui.onboarding_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `OnboardingPage`
 

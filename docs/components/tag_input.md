@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `TagInput` | `ui.tag_input(name: &str, label: &str)` | beta |
+| `TagInput` | `ui.tag_input(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `TagInput`
 

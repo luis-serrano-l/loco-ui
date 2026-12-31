@@ -1,9 +1,11 @@
 //! # Record page
 //!
 //! One record: its title, its fields as a description list in a card, and the actions on it
-//! (edit, delete) beside the title. The show page a scaffold writes, ready-made.
+//! (edit, delete) beside the title. The show page a scaffold writes, ready-made. After the
+//! shadcn/ui record view: a title row with its actions, the fields in a bordered card.
 //!
-//! **Platform features:** a [`crate::description_list`] (its container query and subgrid);
+//! **Platform features:** a [`crate::description_list`] (its container query, Chrome 105,
+//! Firefox 110, Safari 16, and subgrid, Chrome 117, Firefox 71, Safari 16);
 //! delete opens a [`crate::dialog`] ("Delete Invoice 42?") whose confirm button is a form that
 //! posts (Post/Redirect/Get).
 //!
@@ -38,7 +40,8 @@ use crate::props::{Key, Prop, PropKind};
 
 /// A record's show page, made by [`Ui::record_page`].
 ///
-/// **Setters.** Values and items: `.field(..)`, `.edit(..)`, `.delete(..)`, `.back(..)`.
+/// **Setters.** Values and items: `.field(..)`, `.edit(..)`, `.delete(..)`, `.back(..)`,
+/// `.id(..)`.
 #[derive(Clone, Debug)]
 pub struct RecordPage<'a> {
     ui: &'a Ui,
@@ -47,6 +50,7 @@ pub struct RecordPage<'a> {
     edit: Option<&'a str>,
     delete: Option<&'a str>,
     back: Option<&'a str>,
+    id: Option<&'a str>,
 }
 
 impl RecordPage<'_> {
@@ -80,6 +84,10 @@ impl RecordPage<'_> {
         Prop::new("back", PropKind::Value, "href: &'a str")
             .attr("href")
             .doc("A Back link to the list."),
+        Prop::new("id", PropKind::Value, "id: &'a str")
+            .default("lui-record-delete")
+            .attr("id")
+            .doc("The delete dialog's `id`."),
     ];
 }
 
@@ -93,6 +101,7 @@ impl Ui {
             edit: None,
             delete: None,
             back: None,
+            id: None,
         }
     }
 }
@@ -121,6 +130,13 @@ impl<'a> RecordPage<'a> {
         self.back = Some(href);
         self
     }
+
+    /// The delete dialog's `id`, `lui-record-delete` by default: for a page that shows two
+    /// records.
+    pub fn id(mut self, id: &'a str) -> Self {
+        self.id = Some(id);
+        self
+    }
 }
 
 impl Render for RecordPage<'_> {
@@ -132,13 +148,13 @@ impl Render for RecordPage<'_> {
         html! {
             div class="lui-record" {
                 div class="lui-record-head" {
-                    h1 { (self.title) }
+                    h1 class="lui-record-title" { (self.title) }
                     div class="lui-record-actions" {
                         @if let Some(b) = self.back { (ui.link_button(ui.text(Text::Back), b).ghost()) }
                         @if let Some(e) = self.edit { (ui.link_button(ui.text(Text::Edit), e)) }
                         @if let Some(d) = self.delete {
                             @let title = ui.fill(Text::DeleteConfirm, &[&self.title]);
-                            (ui.dialog(ui.text(Text::Delete)).id("lui-record-delete").title(&title).size(1).danger()
+                            (ui.dialog(ui.text(Text::Delete)).id(self.id.unwrap_or("lui-record-delete")).title(&title).size(1).danger()
                                 .confirm(ui.text(Text::Delete), d)
                                 .body(html! { p { (ui.text(Text::CannotUndo)) } }))
                         }
@@ -154,8 +170,8 @@ impl Render for RecordPage<'_> {
 pub const CSS: &str = r#"
 .lui-record { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lui-space-4); }
 .lui-record-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--lui-space-4); }
-.lui-record-head h1 { margin: 0; }
-.lui-record-actions { display: flex; gap: var(--lui-space); }
+.lui-record-title { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.lui-record-actions { display: flex; flex-wrap: wrap; gap: var(--lui-space); }
 .lui-record-actions form { margin: 0; }
 /* The fields are a description list in a card. */
 .lui-record-fields { padding: var(--lui-space-4); background: var(--lui-card); border: 1px solid var(--lui-line); border-radius: var(--lui-radius-lg); }
@@ -177,7 +193,7 @@ mod tests {
             .into_string();
         assert!(
             m.starts_with(
-                r#"<div class="lui-record"><div class="lui-record-head"><h1>Invoice 42</h1>"#
+                r#"<div class="lui-record"><div class="lui-record-head"><h1 class="lui-record-title">Invoice 42</h1>"#
             ),
             "{m}"
         );

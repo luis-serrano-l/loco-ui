@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Popover` | `ui.popover(trigger: &str, body: Markup)` | beta |
+| `Popover` | `ui.popover(trigger: &str, body: Markup)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Popover`
 

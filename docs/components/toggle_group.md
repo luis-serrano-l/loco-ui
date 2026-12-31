@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ToggleGroup` | `ui.toggle_group(name: &str, label: &str)` | beta |
+| `ToggleGroup` | `ui.toggle_group(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `ToggleGroup`
 

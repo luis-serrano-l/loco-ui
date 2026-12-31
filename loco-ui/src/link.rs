@@ -14,8 +14,9 @@
 //! in a new tab)" to a screen reader and draws its arrow `aria-hidden`. Checked by axe-core
 //! in headless Firefox on every demo route, both capability variants, light and dark (no moderate,
 //! serious or critical violation).
-//! A link in running text keeps the text's height under a coarse pointer: WCAG 2.5.8
-//! exempts inline targets, and a 44px link would break the line spacing.
+//! Under a coarse pointer a link that stands alone is 44px tall to the finger (inline
+//! padding, so the line keeps its height); one inside a `<p>` keeps the text's height: WCAG
+//! 2.5.8 exempts inline targets, and 44px there would overlap the lines beside it.
 //!
 //! **What it does not do without script:** nothing is missing.
 //!
@@ -161,6 +162,10 @@ pub const CSS: &str = r#"
 .lui-link-muted { color: var(--lui-muted); }
 .lui-link-muted:hover { color: var(--lui-fg); }
 .lui-link > .lui-icon { width: 0.875em; height: 0.875em; margin-inline-start: 0.2em; vertical-align: -0.05em; }
+/* A 44px hit area on touch for a link that stands alone (a footer, a table cell): padding
+   on an inline box grows the target, not the line. In a paragraph it keeps the text's
+   height, which WCAG 2.5.8 exempts. */
+@media (pointer: coarse) { .lui-link:not(p .lui-link) { padding-block: 0.75rem; } }
 "#;
 
 #[cfg(test)]

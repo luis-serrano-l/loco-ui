@@ -54,7 +54,7 @@ use crate::button::Button;
 use crate::icon::Glyph;
 use crate::props::{Key, Prop, PropKind};
 use crate::variant::{Size, Tone, Variant};
-use crate::{Icon, Ui, slug};
+use crate::{Icon, Ui};
 
 /// A callout, made by [`Ui::alert`].
 ///
@@ -253,10 +253,7 @@ impl Render for Alert<'_> {
             _ => None,
         };
         let size = (self.size != Size::S2).then(|| self.size.as_str());
-        let id = self.id.map_or_else(
-            || slug(self.title).trim_matches('-').to_string(),
-            str::to_string,
-        );
+        let id = crate::banner::dismiss_id(self.id.unwrap_or(self.title));
         let dismiss = self.dismiss.then_some(self.ui);
         if dismiss.is_some_and(|ui| ui.dismissed(&id)) {
             return Markup::default();

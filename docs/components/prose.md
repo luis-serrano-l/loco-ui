@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Prose` | `ui.prose()` | beta |
+| `Prose` | `ui.prose()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Prose`
 

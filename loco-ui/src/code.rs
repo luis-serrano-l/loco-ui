@@ -49,10 +49,15 @@
 
 use maud::{Markup, Render, html};
 
+use crate::Ui;
+#[cfg(feature = "unstable")]
 use crate::i18n::Text;
-use crate::props::{Key, Prop, PropKind};
+#[cfg(feature = "unstable")]
+use crate::props::Key;
+use crate::props::{Prop, PropKind};
 use crate::variant::{Tone, Variant};
-use crate::{Caps, Icon, Ui};
+#[cfg(feature = "unstable")]
+use crate::{Caps, Icon};
 
 /// Inline code, made by [`Ui::code`].
 ///
@@ -94,7 +99,9 @@ impl Ui {
         }
     }
 
-    /// A block of code reading `text`, its lines and spaces kept as written.
+    /// A block of code reading `text`, its lines and spaces kept as written. Beta: behind
+    /// the `unstable` feature.
+    #[cfg(feature = "unstable")]
     pub fn code_block<'a>(&self, text: &'a str) -> CodeBlock<'a> {
         CodeBlock {
             caps: self.caps,
@@ -140,6 +147,7 @@ impl Render for Code<'_> {
 /// A block of code, made by [`Ui::code_block`].
 ///
 /// **Setters.** Values: `.language(..)`, `.title(..)`, `.id(..)`; switches: `.copy()`.
+#[cfg(feature = "unstable")]
 #[derive(Clone, Debug)]
 pub struct CodeBlock<'a> {
     caps: Caps,
@@ -152,6 +160,7 @@ pub struct CodeBlock<'a> {
     words: [&'static str; 3],
 }
 
+#[cfg(feature = "unstable")]
 impl CodeBlock<'_> {
     /// The keys it answers to, listed by [`crate::props()`] and shown on its docs page.
     pub const KEYS: &'static [Key] = &[
@@ -181,6 +190,7 @@ impl CodeBlock<'_> {
     ];
 }
 
+#[cfg(feature = "unstable")]
 impl<'a> CodeBlock<'a> {
     /// The language, written as `class="language-…"` on the `<code>` so a highlighter finds
     /// it; the library itself colours nothing.
@@ -211,6 +221,7 @@ impl<'a> CodeBlock<'a> {
 
 /// `code-` and a short FNV-1a hash of `text`: an id that is the same on every render and
 /// differs between blocks.
+#[cfg(feature = "unstable")]
 fn text_id(text: &str) -> String {
     let mut hash: u32 = 0x811c_9dc5;
     for b in text.bytes() {
@@ -219,6 +230,7 @@ fn text_id(text: &str) -> String {
     format!("code-{hash:08x}")
 }
 
+#[cfg(feature = "unstable")]
 impl Render for CodeBlock<'_> {
     fn render(&self) -> Markup {
         let id = match (self.id, self.title) {

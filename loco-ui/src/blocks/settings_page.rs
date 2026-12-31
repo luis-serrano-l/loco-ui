@@ -4,8 +4,10 @@
 //! the right (stacked on narrow screens), with a list of the sections at the top that jumps
 //! to each.
 //!
-//! **Platform features:** fragment links to each section's `id`; a two-column grid that falls
-//! back to one column under 48rem.
+//! **Platform features:** fragment links to each section's `id` (`settings-` and the slug of
+//! its title, so two sections need two titles); a container query (Chrome 105, Firefox 110,
+//! Safari 16) puts title and form side by side from 48rem. The look follows the shadcn/ui
+//! settings layout.
 //!
 //! **Accessibility:** one `<h1>`, an `<h2>` per section, the section list a `<nav>` named by
 //! the page title; each section is a `<section>` labelled by its heading. Checked by axe-core
@@ -13,7 +15,7 @@
 //!
 //! **What it does not do without script:** nothing is missing.
 //!
-//! **Fallback:** none needed.
+//! **Fallback:** without container queries the sections stay stacked.
 //!
 //! ```rust
 //! use loco_ui::prelude::*;
@@ -104,15 +106,18 @@ impl Render for SettingsPage<'_> {
 
 /// Styles for this block; included in [`crate::stylesheet`].
 pub const CSS: &str = r#"
-.lui-settings-page { display: grid; gap: var(--lui-space-4); container: lui-settings-page / inline-size; }
-.lui-settings-page h1 { margin: 0; }
-.lui-settings-page-nav { display: flex; flex-wrap: wrap; gap: var(--lui-space-4); font-size: var(--lui-text-2); padding-bottom: var(--lui-space-4); border-bottom: 1px solid var(--lui-line); }
+/* After the shadcn/ui settings layout: a row of muted section links under the title, each
+   section a title and a line beside its form from 48rem, stacked below that. */
+.lui-settings-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lui-space-4); container: lui-settings-page / inline-size; }
+.lui-settings-page h1 { margin: 0; overflow-wrap: anywhere; }
+.lui-settings-page-nav { display: flex; flex-wrap: wrap; gap: 0 var(--lui-space-4); font-size: var(--lui-text-2); padding-bottom: var(--lui-space-4); border-bottom: 1px solid var(--lui-line); }
 .lui-settings-page-nav a { color: var(--lui-muted); text-decoration: none; }
 .lui-settings-page-nav a:hover { color: var(--lui-fg); }
-.lui-settings-page-section { display: grid; gap: var(--lui-space-4); padding-bottom: var(--lui-space-4); border-bottom: 1px solid var(--lui-line); scroll-margin-top: var(--lui-space-4); }
+@media (pointer: coarse) { .lui-settings-page-nav a { display: inline-flex; align-items: center; min-height: var(--lui-hit); } }
+.lui-settings-page-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lui-space-4); padding-bottom: var(--lui-space-4); border-bottom: 1px solid var(--lui-line); scroll-margin-top: var(--lui-space-4); }
 .lui-settings-page-section h2 { margin: 0; font-size: var(--lui-text-3); font-weight: 600; }
 .lui-settings-page-section p { margin: 0.25rem 0 0; color: var(--lui-muted); font-size: var(--lui-text-2); }
-@container lui-settings-page (width >= 48rem) { .lui-settings-page-section { grid-template-columns: 16rem 1fr; } }
+@container lui-settings-page (width >= 48rem) { .lui-settings-page-section { grid-template-columns: 16rem minmax(0, 1fr); } }
 "#;
 
 #[cfg(test)]

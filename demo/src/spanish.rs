@@ -216,7 +216,8 @@ pub static SPANISH: Strings = Strings::new("es")
     .with(Text::MakeLarger, "Ampliar {}")
     .with(Text::TrendUp, "sube")
     .with(Text::TrendDown, "baja")
-    .with(Text::TrendFlat, "sin cambios");
+    .with(Text::TrendFlat, "sin cambios")
+    .with(Text::ShowOrHide, "Mostrar u ocultar {}");
 
 /// The languages the demo offers, English first (the default).
 pub static LANGUAGES: [&Strings; 2] = [&Strings::ENGLISH, &SPANISH];

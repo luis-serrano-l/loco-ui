@@ -1356,9 +1356,9 @@ gaps found, and what came of them:
   classes, markup, layout and behaviour. So it guards the signatures and the snapshots
   guard the HTML; neither sees a layout that moved, which is what the browser check and
   the look check are for. It also cannot tell a stable builder from a beta one, so in CI
-  a beta setter is held to the stable rule
+  a beta setter was held to the stable rule
   ([cargo-semver-checks](https://github.com/obi1kenobi/cargo-semver-checks) has no
-  per-item opt-out; a cargo feature around the beta builders would be one).
+  per-item opt-out; the `unstable` feature below is one).
 - **A check on every push needs a rule for a break made on purpose.** With the version
   unchanged the tool fails any break, and the version is bumped only at a release. The
   rule in `scripts/semver.sh`: a break passes when the same commits add a "**Breaking**"
@@ -1367,3 +1367,30 @@ gaps found, and what came of them:
   own root stopped updating the list it filters in `examples/loco-app` (the notes page).
   `.target(id)` names the caller's root through `data-lui-target`, and the script's
   type-ahead now also runs for a search box under `[data-lui-target]`.
+- **A feature named `unstable` is the per-item opt-out.** cargo-semver-checks leaves out
+  features named `unstable`, `nightly`, `bench` or `no_std` (and any with a `_` or
+  `unstable-` prefix) when it builds the API to compare. With the 34 beta builders behind
+  `unstable`, the tool checks the stable API and nothing else, which closes the gap noted
+  two entries up.
+- **Testing code behind an off-by-default feature.** The crate lists itself as a
+  dev-dependency with the feature on (`loco-ui = { path = ".", features = ["unstable"] }`),
+  so `cargo test`, the doctests and the benches compile the beta builders with no flag.
+  Cargo strips a path dev-dependency with no version when it packages, so the published
+  manifest is unchanged. The price: any `--all-targets` build has the feature on, so a
+  break in the library without it shows only in `cargo clippy -p loco-ui --lib`, which
+  verify.sh and CI now run.
+- **rustdoc links to a gated item fail without the feature.** `cargo doc -p loco-ui` with
+  no features warns on two links from stable modules to `CodeBlock` and `Popover` (and, as
+  before M58, on links to the `axum` items). docs.rs and CI's `docs` job build with all
+  features, where they resolve; the links stay.
+- **What the review of the 54 beta builders found most often**, in the twenty that
+  graduated: English written into the markup instead of `Text` (sidebar); an id
+  with no `.id()` override where two on a page collide (error summary, record page); a
+  grid track of `1fr` where `minmax(0, 1fr)` was meant, so a long word widened the page
+  (settings page); targets under 44px on a coarse pointer (link, error summary, settings
+  navigation); a label given as `aria-label` on a `role="status"` element, which a screen
+  reader does not announce when the element appears (spinner).
+- **A reviewer's fix that axe refused.** The review asked for the banner's landmark to be
+  named "Announcement" instead of by its text, which a screen reader then reads twice. Two
+  banners on one page then share a role and a name, and axe-core fails `landmark-unique`
+  (moderate) on `/banner`. The name stays the banner's text.

@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Spinner` | `ui.spinner()` | beta |
+| `Spinner` | `ui.spinner()` | stable |
 
 ## Props of `Spinner`
 
@@ -43,8 +43,9 @@ Spinner: three sizes (12, 16 and 20px), in the colour of the text around it.
 one side clear; `prefers-reduced-motion` (Chrome 74, Firefox 63, Safari 10.1) slows it
 down rather than stopping it, so it still reads as busy.
 
-**Accessibility:** `role="status"` named "Loading" (or `.label(..)`), so a screen reader
-announces it once without moving the focus. The ring inside a busy button is
+**Accessibility:** `role="status"` holding the word "Loading" (or `.label(..)`) as hidden
+text, not an `aria-label`: a live region announces its content, so a spinner that
+arrives in a stream or a swap is read once without moving the focus. The ring inside a busy button is
 `aria-hidden`, since the button says `aria-busy`. Checked by axe-core in headless Firefox
 on every demo route, both capability variants, light and dark (no moderate, serious or critical
 violation).
@@ -58,12 +59,12 @@ page, and the server takes it off by sending the next page (or a stream's next c
 use loco_ui::prelude::*;
 let ui = Ui::default();
 let s = ui.spinner().render().into_string();
-assert_eq!(s, r#"<span class="lui-spinner" role="status" aria-label="Loading"></span>"#);
+assert_eq!(s, r#"<span class="lui-spinner" role="status"><span class="lui-sr">Loading</span></span>"#);
 // The same in `lui!`:
 let same = lui! { Spinner; };
 assert_eq!(same.into_string(), s);
 // Larger, saying what it waits for.
 let s = ui.spinner().size(3).label("Loading results").render().into_string();
-assert_eq!(s, r#"<span class="lui-spinner" role="status" aria-label="Loading results" data-size="3"></span>"#);
+assert_eq!(s, r#"<span class="lui-spinner" role="status" data-size="3"><span class="lui-sr">Loading results</span></span>"#);
 assert_eq!(lui! { Spinner size=3 label="Loading results"; }.into_string(), s);
 ```

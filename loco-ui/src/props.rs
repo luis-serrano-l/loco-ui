@@ -181,7 +181,9 @@ fn a(item: &str) -> String {
 pub enum Status {
     /// Its constructor and setters change only in a breaking release, with a note.
     Stable,
-    /// New: its setters may be renamed or reshaped in any release while it is tried.
+    /// New: its setters may be renamed or reshaped in any release while it is tried. A beta
+    /// builder is compiled only with the `unstable` cargo feature, so [`crate::props()`] lists
+    /// none without it.
     Beta,
 }
 
@@ -345,6 +347,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::card::Card::KEYS,
         status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "chart",
         builder: "Chart",
@@ -423,7 +426,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.error_summary(errors: &[(&str, &str)])"],
         props: crate::error_summary::ErrorSummary::PROPS,
         keys: crate::error_summary::ErrorSummary::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "flash",
@@ -485,6 +488,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::kanban::Kanban::KEYS,
         status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "sortable",
         builder: "Sortable",
@@ -493,6 +497,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::sortable::Sortable::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "marquee",
         builder: "Marquee",
@@ -678,7 +683,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.app_shell(name: &str)"],
         props: crate::blocks::app_shell::AppShell::PROPS,
         keys: crate::blocks::app_shell::AppShell::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "blocks/auth_page",
@@ -686,8 +691,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.auth_page(title: &str)"],
         props: crate::blocks::auth_page::AuthPage::PROPS,
         keys: crate::blocks::auth_page::AuthPage::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blocks/dashboard_page",
         builder: "DashboardPage",
@@ -702,7 +708,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.error_page(status: u16)"],
         props: crate::blocks::error_page::ErrorPage::PROPS,
         keys: crate::blocks::error_page::ErrorPage::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "blocks/record_page",
@@ -710,8 +716,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.record_page(title: &str)"],
         props: crate::blocks::record_page::RecordPage::PROPS,
         keys: crate::blocks::record_page::RecordPage::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blocks/pricing_page",
         builder: "PricingPage",
@@ -720,6 +727,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::blocks::pricing_page::PricingPage::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blocks/inbox_page",
         builder: "InboxPage",
@@ -728,6 +736,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::blocks::inbox_page::InboxPage::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blocks/invoice_page",
         builder: "InvoicePage",
@@ -742,8 +751,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.settings_page(title: &str)"],
         props: crate::blocks::settings_page::SettingsPage::PROPS,
         keys: crate::blocks::settings_page::SettingsPage::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "context_menu",
         builder: "ContextMenu",
@@ -758,8 +768,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.description_list()"],
         props: crate::description_list::DescriptionList::PROPS,
         keys: crate::description_list::DescriptionList::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "input_otp",
         builder: "InputOtp",
@@ -768,6 +779,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::input_otp::InputOtp::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "nav_menu",
         builder: "NavMenu",
@@ -782,8 +794,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.sidebar(label: &str)"],
         props: crate::sidebar::Sidebar::PROPS,
         keys: crate::sidebar::Sidebar::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "toggle_group",
         builder: "ToggleGroup",
@@ -798,7 +811,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.heading(text: &str)"],
         props: crate::heading::Heading::PROPS,
         keys: crate::heading::Heading::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "text",
@@ -806,7 +819,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.text(text: &str)"],
         props: crate::text::Text::PROPS,
         keys: crate::text::Text::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "link",
@@ -814,7 +827,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.link(text: &str, href: &str)"],
         props: crate::link::Link::PROPS,
         keys: crate::link::Link::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "kbd",
@@ -822,7 +835,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.kbd(keys: &str)"],
         props: crate::kbd::Kbd::PROPS,
         keys: crate::kbd::Kbd::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "code",
@@ -830,8 +843,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.code(text: &str)"],
         props: crate::code::Code::PROPS,
         keys: crate::code::Code::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "code",
         builder: "CodeBlock",
@@ -840,6 +854,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::code::CodeBlock::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blockquote",
         builder: "Blockquote",
@@ -848,6 +863,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::blockquote::Blockquote::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "prose",
         builder: "Prose",
@@ -856,6 +872,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::prose::Prose::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "container",
         builder: "Container",
@@ -864,6 +881,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::container::Container::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "section",
         builder: "Section",
@@ -872,6 +890,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::section::Section::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "inset",
         builder: "Inset",
@@ -880,6 +899,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::inset::Inset::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "aspect_ratio",
         builder: "AspectRatio",
@@ -888,6 +908,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::aspect_ratio::AspectRatio::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "scroll_area",
         builder: "ScrollArea",
@@ -896,6 +917,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::scroll_area::ScrollArea::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "center",
         builder: "Center",
@@ -904,6 +926,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::center::Center::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "spacer",
         builder: "Spacer",
@@ -918,8 +941,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.spinner()"],
         props: crate::spinner::Spinner::PROPS,
         keys: crate::spinner::Spinner::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "indicator",
         builder: "Indicator",
@@ -934,8 +958,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.banner(text: &str)"],
         props: crate::banner::Banner::PROPS,
         keys: crate::banner::Banner::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "popover_card",
         builder: "Popover",
@@ -944,6 +969,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::popover_card::Popover::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "carousel",
         builder: "Carousel",
@@ -966,8 +992,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.steps()"],
         props: crate::steps::Steps::PROPS,
         keys: crate::steps::Steps::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "timeline",
         builder: "Timeline",
@@ -976,6 +1003,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::timeline::Timeline::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "tree",
         builder: "Tree",
@@ -984,6 +1012,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::tree::Tree::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "collapsible",
         builder: "Collapsible",
@@ -992,6 +1021,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::collapsible::Collapsible::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "hover_card",
         builder: "HoverCard",
@@ -1006,7 +1036,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.checkbox_group(name: &str, legend: &str)"],
         props: crate::checkbox_group::CheckboxGroup::PROPS,
         keys: crate::checkbox_group::CheckboxGroup::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "number",
@@ -1014,7 +1044,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.number(name: &str, label: &str)"],
         props: crate::number::Number::PROPS,
         keys: crate::number::Number::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
     Component {
         module: "search",
@@ -1022,8 +1052,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.search(name: &str, label: &str)"],
         props: crate::search::Search::PROPS,
         keys: crate::search::Search::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "rating",
         builder: "Rating",
@@ -1032,6 +1063,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::rating::Rating::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "tag_input",
         builder: "TagInput",
@@ -1040,6 +1072,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::tag_input::TagInput::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "resizable",
         builder: "Resizable",
@@ -1054,8 +1087,9 @@ pub(crate) const COMPONENTS: &[Component] = &[
         calls: &["ui.list_page(title: &str)"],
         props: crate::blocks::list_page::ListPage::PROPS,
         keys: crate::blocks::list_page::ListPage::KEYS,
-        status: Status::Beta,
+        status: Status::Stable,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blocks/onboarding_page",
         builder: "OnboardingPage",
@@ -1064,6 +1098,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::blocks::onboarding_page::OnboardingPage::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blocks/billing_page",
         builder: "BillingPage",
@@ -1072,6 +1107,7 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::blocks::billing_page::BillingPage::KEYS,
         status: Status::Beta,
     },
+    #[cfg(feature = "unstable")]
     Component {
         module: "blocks/schedule_page",
         builder: "SchedulePage",

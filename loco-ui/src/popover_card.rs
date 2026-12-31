@@ -45,9 +45,12 @@
 //! assert!(m.starts_with(r#"<details class="lui-popover-card lui-popover-card-details""#));
 //! ```
 
+#[cfg(feature = "unstable")]
 use maud::{Markup, Render, html};
 
+#[cfg(feature = "unstable")]
 use crate::props::{Key, Prop, PropKind};
+#[cfg(feature = "unstable")]
 use crate::{Cap, Ui, slug};
 
 /// Which side of its trigger a popover, tooltip or drawer opens on. Start and end follow the
@@ -106,6 +109,7 @@ pub(crate) const fn area(side: Side, align: Align) -> &'static str {
 /// A button that opens a panel of markup, made by [`Ui::popover`].
 ///
 /// **Setters.** Values and items: `.side(..)`, `.align(..)`, `.id(..)`; switches: `.arrow()`.
+#[cfg(feature = "unstable")]
 #[derive(Clone, Debug)]
 pub struct Popover<'a> {
     ui: &'a Ui,
@@ -117,6 +121,7 @@ pub struct Popover<'a> {
     id: Option<&'a str>,
 }
 
+#[cfg(feature = "unstable")]
 impl Popover<'_> {
     /// The keys it answers to, listed by [`crate::props()`] and shown on its docs page.
     pub const KEYS: &'static [crate::props::Key] = &[
@@ -154,6 +159,7 @@ impl Popover<'_> {
     ];
 }
 
+#[cfg(feature = "unstable")]
 impl Ui {
     /// A button labelled `trigger` that opens `body` in a panel under it.
     pub fn popover<'a>(&'a self, trigger: &'a str, body: Markup) -> Popover<'a> {
@@ -169,6 +175,7 @@ impl Ui {
     }
 }
 
+#[cfg(feature = "unstable")]
 impl<'a> Popover<'a> {
     /// The side of the button it opens on (below by default); `position-try-fallbacks`
     /// flips it when there is no room.
@@ -196,6 +203,7 @@ impl<'a> Popover<'a> {
     }
 }
 
+#[cfg(feature = "unstable")]
 impl Render for Popover<'_> {
     fn render(&self) -> Markup {
         let ui = self.ui;

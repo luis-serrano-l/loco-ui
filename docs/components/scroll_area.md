@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ScrollArea` | `ui.scroll_area(label: &str)` | beta |
+| `ScrollArea` | `ui.scroll_area(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `ScrollArea`
 

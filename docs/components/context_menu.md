@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ContextMenu` | `ui.context_menu(label: &str)` | beta |
+| `ContextMenu` | `ui.context_menu(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `ContextMenu`
 

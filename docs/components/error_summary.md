@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ErrorSummary` | `ui.error_summary(errors: &[(&str, &str)])` | beta |
+| `ErrorSummary` | `ui.error_summary(errors: &[(&str, &str)])` | stable |
 
 ## Props of `ErrorSummary`
 
@@ -14,6 +14,7 @@
 |---|---|---|---|---|---|
 | `title` | value | `text: &'a str` | `There is a problem` |  | The heading. |
 | `field` | item | `name: &'a str, label: &'a str` |  |  | The label of the field `name`, written before its message as a form's summary does. |
+| `id` | value | `id: &'a str` | `none` | `id` | The summary's `id`, and `<id>-title` for its heading. |
 
 ## Keyboard of `ErrorSummary`
 
@@ -39,7 +40,7 @@
 - Fallback: where autofocus only works on form controls the summary is still first in the form and read out as an alert
 - Needs script: partly: moving the focus into the field a link points to needs script
 - Responsive by: content
-- Look after: Radix Themes Callout
+- Look after: shadcn Alert (destructive)
 
 ## Documentation
 

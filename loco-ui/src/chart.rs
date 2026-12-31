@@ -366,11 +366,12 @@ impl Render for Chart<'_> {
     }
 }
 
-/// Text for inside an SVG element written by hand.
+/// Text for an SVG element or a double-quoted attribute written by hand.
 fn escape(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 /// Styles for this component; included in [`crate::stylesheet`]. shadcn's charts: the primary
@@ -422,6 +423,21 @@ mod tests {
         assert_eq!(axis(0.0, 0.0), (0.0, 1.0, 1.0));
         assert_eq!(number(12.50), "12.5");
         assert_eq!(number(3.0), "3");
+    }
+
+    /// `escape` writes text into attributes by hand, so a quote must not end one.
+    #[test]
+    fn a_quote_in_a_label_stays_inside_its_attribute() {
+        assert_eq!(
+            escape(r#"a "b" <c> & d"#),
+            "a &quot;b&quot; &lt;c&gt; &amp; d"
+        );
+        let m = Ui::default()
+            .chart(r#"The "big" one"#)
+            .point(r#"Q"1"#, 5.0)
+            .render()
+            .into_string();
+        assert!(!m.contains(r#""big""#) && !m.contains(r#"Q"1"#), "{m}");
     }
 
     #[test]

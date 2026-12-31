@@ -184,7 +184,7 @@ impl<'a> CheckboxGroup<'a> {
         self
     }
 
-    /// Each choice a card (title and description, the box hidden, the card ringed when
+    /// Each choice a card (title and description, the box in its corner, the card ringed when
     /// ticked), 1, 2 or 3 across by the container's width.
     pub fn cards(mut self) -> Self {
         self.cards = true;

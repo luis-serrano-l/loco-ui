@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ListPage` | `ui.list_page(title: &str)` | beta |
+| `ListPage` | `ui.list_page(title: &str)` | stable |
 
 ## Props of `ListPage`
 

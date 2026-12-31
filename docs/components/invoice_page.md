@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `InvoicePage` | `ui.invoice_page(title: &str)` | beta |
+| `InvoicePage` | `ui.invoice_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `InvoicePage`
 

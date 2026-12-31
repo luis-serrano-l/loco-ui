@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `BillingPage` | `ui.billing_page(title: &str)` | beta |
+| `BillingPage` | `ui.billing_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `BillingPage`
 

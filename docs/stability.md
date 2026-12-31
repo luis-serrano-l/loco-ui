@@ -57,8 +57,8 @@ minor release of loco-ui, and the old one is dropped in the same release.
 - **Versions**, by the `msrv` and `oldest` jobs above.
 
 The tool reads function signatures and types. It cannot see a class that was renamed or a
-layout that moved, and it does not know stable from beta: a beta builder's setter is held
-to the same rule in CI, which is stricter than this page asks.
+layout that moved. It checks the default features, so the beta builders, which are behind
+the `unstable` feature, are outside it.
 
 ## A change of look is a change
 
@@ -90,6 +90,24 @@ Every builder is one or the other; `spec/components.json`, the README matrix and
   including a patch, while it is tried. Its class names and its fallback behaviour without
   script follow the stable rules already. A beta builder becomes stable in a minor release,
   and the changelog says so.
+
+Since M58 the beta builders sit behind a cargo feature, off by default, so an app uses one
+only by asking:
+
+```toml
+loco-ui = { version = "0.2", features = ["axum", "unstable"] }
+```
+
+Without it the builder, its `Component` variant, its CSS and its entry in `loco_ui::props()`
+are not compiled; the stylesheet is smaller by what they styled. With it everything is as
+before. `cargo-semver-checks` skips a feature of that name, so the tool now holds exactly the
+stable API to the rule. The 34 behind it: the layout wrappers `container`, `section`,
+`inset`, `center`, `spacer`, `aspect_ratio`, `scroll_area`; the text pieces `code_block`,
+`blockquote`, `prose`, `indicator`; `popover`, `hover_card`, `context_menu`, `collapsible`,
+`nav_menu`, `toggle_group`; `carousel`, `marquee`, `timeline`, `tree`, `resizable`, `chart`,
+`sortable`; the inputs `rating`, `tag_input`, `input_otp`; and the blocks `dashboard_page`,
+`pricing_page`, `inbox_page`, `invoice_page`, `onboarding_page`, `billing_page`,
+`schedule_page`.
 
 ## What is never promised
 

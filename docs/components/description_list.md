@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `DescriptionList` | `ui.description_list()` | beta |
+| `DescriptionList` | `ui.description_list()` | stable |
 
 ## Props of `DescriptionList`
 

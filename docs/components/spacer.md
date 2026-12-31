@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Spacer` | `ui.spacer()` | beta |
+| `Spacer` | `ui.spacer()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Spacer`
 

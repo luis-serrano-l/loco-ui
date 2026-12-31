@@ -61,8 +61,7 @@ use crate::sidebar::Sidebar;
 /// A sidebar and content, made by [`Ui::app_shell`].
 ///
 /// **Setters.** Values and items: `.group(..)`, `.link(..)`, `.icon(..)`, `.badge(..)`,
-/// `.user(..)`, `.body(..)`, `.banner(..)`.
-/// `.user(..)`, `.body(..)`; switches: `.current_prefix()`.
+/// `.user(..)`, `.body(..)`, `.banner(..)`; switches: `.current_prefix()`.
 #[derive(Clone, Debug)]
 pub struct AppShell<'a> {
     ui: &'a Ui,

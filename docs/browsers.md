@@ -80,7 +80,7 @@ and always gets the fallback in the last column.
 | Empty state | 1 | 1 | 1 | none needed |
 | Stat | 115 | not yet | 26 | none needed; a reveal tile is shown in place without animation-timeline |
 | Chart | 49 | 31 | 9.1 | none needed |
-| Sidebar | 1 | 1 | 1 | none needed |
+| Sidebar | 131 | 143 | 18.4 | the plain column, with no fold button, without ::details-content |
 | Navigation menu | 114 | 125 | 17 | a &lt;details> dropdown without popover; a centred panel without anchor positioning |
 | Description list | 117 | 110 | 16 | without container queries the terms stay above their details; without subgrid the term column is a fixed 10rem |
 | Toggle group | 86 | 85 | 15.4 | none needed |

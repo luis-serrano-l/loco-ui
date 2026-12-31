@@ -1014,7 +1014,7 @@
     {
       "name": "Error summary",
       "module": "error_summary",
-      "look": "Radix Themes Callout",
+      "look": "shadcn Alert (destructive)",
       "responsive": "content",
       "features": [
         { "name": "role=\"alert\"", "baseline": { "chrome": "1", "firefox": "1", "safari": "1" } },
@@ -1028,11 +1028,12 @@
         {
           "builder": "ErrorSummary",
           "lui": "ErrorSummary",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.error_summary(errors: &[(&str, &str)])"],
           "props": [
             { "name": "title", "kind": "value", "args": "text: &'a str", "default": "There is a problem", "attr": "", "doc": "The heading." },
-            { "name": "field", "kind": "item", "args": "name: &'a str, label: &'a str", "default": "", "attr": "", "doc": "The label of the field `name`, written before its message as a form's summary does." }
+            { "name": "field", "kind": "item", "args": "name: &'a str, label: &'a str", "default": "", "attr": "", "doc": "The label of the field `name`, written before its message as a form's summary does." },
+            { "name": "id", "kind": "value", "args": "id: &'a str", "default": "none", "attr": "id", "doc": "The summary's `id`, and `<id>-title` for its heading." }
           ],
           "keys": [
             { "keys": "Enter", "does": "Scrolls to the field a message names, so the next Tab lands in it.", "script": false }
@@ -1751,16 +1752,17 @@
       "look": "shadcn Sidebar",
       "responsive": "content",
       "features": [
-        { "name": "aria-current=\"page\"", "baseline": { "chrome": "1", "firefox": "1", "safari": "1" } }
+        { "name": "aria-current=\"page\"", "baseline": { "chrome": "1", "firefox": "1", "safari": "1" } },
+        { "name": "::details-content", "baseline": { "chrome": "131", "firefox": "143", "safari": "18.4" } }
       ],
-      "fallback": "none needed",
+      "fallback": "the plain column, with no fold button, without ::details-content",
       "needs_js": "partial",
       "needs_js_note": "collapsing to an icon rail kept between pages needs script",
       "builders": [
         {
           "builder": "Sidebar",
           "lui": "Sidebar",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.sidebar(label: &str)"],
           "props": [
             { "name": "group", "kind": "item", "args": "heading: &'a str", "default": "", "attr": "", "doc": "Start a group of links under a small heading." },
@@ -1827,7 +1829,7 @@
         {
           "builder": "DescriptionList",
           "lui": "DescriptionList",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.description_list()"],
           "props": [
             { "name": "item", "kind": "item", "args": "term: &'a str, detail: impl Render", "default": "", "attr": "", "doc": "A term and its detail (text, or markup such as a badge)." },
@@ -2078,10 +2080,10 @@
         {
           "builder": "Heading",
           "lui": "Heading",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.heading(text: &str)"],
           "props": [
-            { "name": "size", "kind": "value", "args": "size: u8", "default": "6", "attr": "", "doc": "Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px." },
+            { "name": "size", "kind": "number", "args": "size: u8", "default": "6", "attr": "", "doc": "Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px." },
             { "name": "as_h", "kind": "number", "args": "level: u8", "default": "1", "attr": "", "doc": "The element, `<h1>` to `<h6>`: the level in the page's outline." },
             { "name": "weight", "kind": "choice", "choices": ["light", "regular", "medium", "bold"], "args": "weight: Weight", "default": "bold", "attr": "", "doc": "How heavy the letters are." },
             { "name": "trim", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Trim the space above the capitals and below the baseline." }
@@ -2104,12 +2106,12 @@
         {
           "builder": "Text",
           "lui": "Text",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.text(text: &str)"],
           "props": [
-            { "name": "size", "kind": "value", "args": "size: u8", "default": "inherit", "attr": "", "doc": "Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px." },
+            { "name": "size", "kind": "number", "args": "size: u8", "default": "inherit", "attr": "", "doc": "Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px." },
             { "name": "weight", "kind": "choice", "choices": ["light", "regular", "medium", "bold"], "args": "weight: Weight", "default": "inherit", "attr": "", "doc": "How heavy the letters are." },
-            { "name": "tone", "kind": "choice", "choices": ["neutral", "brand", "ok", "warn", "danger", "info"], "args": "tone: Tone", "default": "inherit", "attr": "", "doc": "The colour: step 11 of the tone's scale." },
+            { "name": "tone", "kind": "choice", "choices": ["neutral", "brand", "ok", "warn", "danger", "info"], "args": "tone: Tone", "default": "inherit", "attr": "", "doc": "The colour: the tone's text colour; it wins over `.muted()`." },
             { "name": "as_p", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "A `<p>`: a paragraph of its own." },
             { "name": "as_div", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "A `<div>`: a block that is not a paragraph (a caption, a cell's second line)." },
             { "name": "muted", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "The muted gray of hints and secondary lines." },
@@ -2135,7 +2137,7 @@
         {
           "builder": "Link",
           "lui": "Link",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.link(text: &str, href: &str)"],
           "props": [
             { "name": "underline", "kind": "choice", "choices": ["always", "hover", "none"], "args": "underline: Underline", "default": "always", "attr": "", "doc": "When the underline shows: always, on hover, or never." },
@@ -2163,7 +2165,7 @@
         {
           "builder": "Kbd",
           "lui": "Kbd",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.kbd(keys: &str)"],
           "props": [
             { "name": "size", "kind": "choice", "choices": ["1", "2", "3"], "args": "size: impl Into<Size>", "default": "2", "attr": "", "doc": "Size 1 at 0.7em of the text around it, 2 at 0.75rem (the default), 3 at 0.875rem." }
@@ -2190,7 +2192,7 @@
         {
           "builder": "Code",
           "lui": "Code",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.code(text: &str)"],
           "props": [
             { "name": "tone", "kind": "choice", "choices": ["neutral", "brand", "ok", "warn", "danger", "info"], "args": "tone: Tone", "default": "neutral", "attr": "", "doc": "The colour of the tint and the text." },
@@ -2462,7 +2464,7 @@
         {
           "builder": "Spinner",
           "lui": "Spinner",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.spinner()"],
           "props": [
             { "name": "size", "kind": "choice", "choices": ["1", "2", "3"], "args": "size: impl Into<Size>", "default": "2", "attr": "", "doc": "12px (size 1), 16px (2, the default) or 20px (3) across." },
@@ -2516,7 +2518,7 @@
         {
           "builder": "Banner",
           "lui": "Banner",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.banner(text: &str)"],
           "props": [
             { "name": "tone", "kind": "choice", "choices": ["neutral", "brand", "ok", "warn", "danger", "info"], "args": "tone: Tone", "default": "neutral", "attr": "", "doc": "The bar's colour: neutral is the dark bar, the others a tint." },
@@ -2643,7 +2645,7 @@
         {
           "builder": "Steps",
           "lui": "Steps",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.steps()"],
           "props": [
             { "name": "step", "kind": "item", "args": "title: &'a str", "default": "", "attr": "", "doc": "A step titled `title`." },
@@ -2802,7 +2804,7 @@
         {
           "builder": "CheckboxGroup",
           "lui": "CheckboxGroup",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.checkbox_group(name: &str, legend: &str)"],
           "props": [
             { "name": "option", "kind": "item", "args": "value: &'a str, label: &'a str", "default": "", "attr": "", "doc": "One choice posting `value` under `<name>[]` when ticked, labelled `label`." },
@@ -2838,7 +2840,7 @@
         {
           "builder": "Number",
           "lui": "Number",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.number(name: &str, label: &str)"],
           "props": [
             { "name": "min", "kind": "number", "args": "min: impl Into<f64>", "default": "", "attr": "min", "doc": "Lowest value." },
@@ -2884,12 +2886,12 @@
         {
           "builder": "Search",
           "lui": "Search",
-          "status": "beta",
+          "status": "stable",
           "calls": ["ui.search(name: &str, label: &str)"],
           "props": [
             { "name": "action", "kind": "value", "args": "action: &'a str", "default": "", "attr": "action", "doc": "Where the search goes; this page by default." },
             { "name": "placeholder", "kind": "value", "args": "placeholder: &'a str", "default": "", "attr": "placeholder", "doc": "Placeholder text." },
-            { "name": "results_id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "aria-controls", "doc": "The id of the results it updates, for `aria-controls`." },
+            { "name": "aria_controls", "kind": "value", "args": "id: &'a str", "default": "", "attr": "aria-controls", "doc": "The id of the results it updates, for `aria-controls`." },
             { "name": "keep", "kind": "item", "args": "name: &'a str", "default": "", "attr": "", "doc": "A query parameter of this page carried by the search and by Clear." },
             { "name": "id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "id", "doc": "The field's id, `f-<name>` by default." }
           ],

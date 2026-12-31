@@ -59,7 +59,7 @@ impl Heading<'_> {
     /// Every setter with its kind, arguments, default and the HTML attribute it sets; listed by
     /// [`crate::props()`] and kept in step with the setters by a test.
     pub const PROPS: &'static [Prop] = &[
-        Prop::new("size", PropKind::Value, "size: u8")
+        Prop::new("size", PropKind::Number, "size: u8")
             .default("6")
             .doc("Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px."),
         Prop::new("as_h", PropKind::Number, "level: u8")

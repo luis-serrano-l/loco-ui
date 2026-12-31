@@ -3152,7 +3152,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ErrorSummary` | `ui.error_summary(errors: &[(&str, &str)])` | beta |
+| `ErrorSummary` | `ui.error_summary(errors: &[(&str, &str)])` | stable |
 
 ## Props of `ErrorSummary`
 
@@ -3160,6 +3160,7 @@ assert_eq!(same.into_string(), html);
 |---|---|---|---|---|---|
 | `title` | value | `text: &'a str` | `There is a problem` |  | The heading. |
 | `field` | item | `name: &'a str, label: &'a str` |  |  | The label of the field `name`, written before its message as a form's summary does. |
+| `id` | value | `id: &'a str` | `none` | `id` | The summary's `id`, and `<id>-title` for its heading. |
 
 ## Keyboard of `ErrorSummary`
 
@@ -3185,7 +3186,7 @@ assert_eq!(same.into_string(), html);
 - Fallback: where autofocus only works on form controls the summary is still first in the form and read out as an alert
 - Needs script: partly: moving the focus into the field a link points to needs script
 - Responsive by: content
-- Look after: Radix Themes Callout
+- Look after: shadcn Alert (destructive)
 
 ## Documentation
 
@@ -4240,7 +4241,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Sortable` | `ui.sortable(label: &str, action: &str)` | beta |
+| `Sortable` | `ui.sortable(label: &str, action: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Sortable`
 
@@ -5241,7 +5242,7 @@ assert_eq!(lui! { Stat("Revenue", "$48,210") sample=30.0 sample=34.0 sample=31.0
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Chart` | `ui.chart(title: &str)` | beta |
+| `Chart` | `ui.chart(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Chart`
 
@@ -5354,7 +5355,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Sidebar` | `ui.sidebar(label: &str)` | beta |
+| `Sidebar` | `ui.sidebar(label: &str)` | stable |
 
 ## Props of `Sidebar`
 
@@ -5392,8 +5393,9 @@ assert_eq!(same.into_string(), html);
 | Feature | Chrome | Firefox | Safari |
 |---|---|---|---|
 | `aria-current="page"` | 1 | 1 | 1 |
+| `::details-content` | 131 | 143 | 18.4 |
 
-- Fallback: none needed
+- Fallback: the plain column, with no fold button, without ::details-content
 - Needs script: partly: collapsing to an icon rail kept between pages needs script
 - Responsive by: content
 - Look after: shadcn Sidebar
@@ -5406,7 +5408,8 @@ icon and a count, the link to the current path highlighted. Put it in a
 on narrow screens, or anywhere a column fits.
 
 **Platform features:** a `<nav>` of lists; `aria-current="page"` on the link to the current
-path, compared on the server.
+path, compared on the server. `.collapsible()` is a `<details>` whose closed content stays
+in view as the rail, through `::details-content` (Chrome 131, Firefox 143, Safari 18.4).
 
 **Accessibility:** a `<nav>` named by its label; each group is a list labelled by its
 heading; the current page's link has `aria-current="page"`; icons are decorative, counts are
@@ -5420,7 +5423,9 @@ rail whose labels show as tooltips.
 **What it does not do without script:** keep the rail folded between pages (each page
 renders it open); wrap it in a drawer for the narrow-screen case.
 
-**Fallback:** none needed.
+**Fallback:** without `::details-content`, `.collapsible()` renders the plain column with
+no fold button. The button is named "Show or hide &lt;label&gt;", not like the `<nav>`
+beside it.
 
 ```rust
 use loco_ui::prelude::*;
@@ -5464,7 +5469,7 @@ assert!(m.contains(r#"<a href="/projects" aria-current="page">"#) && !m.contains
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `NavMenu` | `ui.nav_menu(label: &str)` | beta |
+| `NavMenu` | `ui.nav_menu(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `NavMenu`
 
@@ -5563,7 +5568,7 @@ assert!(m.contains(r#"href="/blog" aria-current="page""#));
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `DescriptionList` | `ui.description_list()` | beta |
+| `DescriptionList` | `ui.description_list()` | stable |
 
 ## Props of `DescriptionList`
 
@@ -5634,7 +5639,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ToggleGroup` | `ui.toggle_group(name: &str, label: &str)` | beta |
+| `ToggleGroup` | `ui.toggle_group(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `ToggleGroup`
 
@@ -5742,7 +5747,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ContextMenu` | `ui.context_menu(label: &str)` | beta |
+| `ContextMenu` | `ui.context_menu(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `ContextMenu`
 
@@ -5838,7 +5843,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `InputOtp` | `ui.input_otp(name: &str, label: &str)` | beta |
+| `InputOtp` | `ui.input_otp(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `InputOtp`
 
@@ -6182,7 +6187,7 @@ assert_eq!(lui! { Palette("/search") { link "Open settings" "/settings" icon=(Ic
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Marquee` | `ui.marquee(label: &str)` | beta |
+| `Marquee` | `ui.marquee(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Marquee`
 
@@ -6281,13 +6286,13 @@ assert_eq!(same.into_string(), quotes);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Heading` | `ui.heading(text: &str)` | beta |
+| `Heading` | `ui.heading(text: &str)` | stable |
 
 ## Props of `Heading`
 
 | Prop | Kind | Arguments | Default | HTML | What it does |
 |---|---|---|---|---|---|
-| `size` | value | `size: u8` | `6` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
+| `size` | number | `size: u8` | `6` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
 | `as_h` | number | `level: u8` | `1` |  | The element, `<h1>` to `<h6>`: the level in the page's outline. |
 | `weight` | choice: light, regular, medium, bold | `weight: Weight` | `bold` |  | How heavy the letters are. |
 | `trim` | switch |  | `off` |  | Trim the space above the capitals and below the baseline. |
@@ -6355,15 +6360,15 @@ assert_eq!(lui! { Heading("Members") size=3 as_h=2 weight="medium" trim; }.into_
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Text` | `ui.text(text: &str)` | beta |
+| `Text` | `ui.text(text: &str)` | stable |
 
 ## Props of `Text`
 
 | Prop | Kind | Arguments | Default | HTML | What it does |
 |---|---|---|---|---|---|
-| `size` | value | `size: u8` | `inherit` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
+| `size` | number | `size: u8` | `inherit` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
 | `weight` | choice: light, regular, medium, bold | `weight: Weight` | `inherit` |  | How heavy the letters are. |
-| `tone` | choice: neutral, brand, ok, warn, danger, info | `tone: Tone` | `inherit` |  | The colour: step 11 of the tone's scale. |
+| `tone` | choice: neutral, brand, ok, warn, danger, info | `tone: Tone` | `inherit` |  | The colour: the tone's text colour; it wins over `.muted()`. |
 | `as_p` | switch |  | `off` |  | A `<p>`: a paragraph of its own. |
 | `as_div` | switch |  | `off` |  | A `<div>`: a block that is not a paragraph (a caption, a cell's second line). |
 | `muted` | switch |  | `off` |  | The muted gray of hints and secondary lines. |
@@ -6398,7 +6403,7 @@ and a `<p>` or `<div>` on request, `.truncate()` for one line.
 
 `ui.text(..)` is also how a component reads its own words: given a
 `Text` key it returns the word in the visitor's language, given a
-`&str` it returns this builder (`TextArg`).
+`&str` or a `&String` it returns this builder (`TextArg`).
 
 **Platform features:** `<span>`, `<p>` and `<div>` (baseline 1995); `.truncate()` is
 `text-overflow: ellipsis` (Chrome 1, Firefox 7, Safari 1.3) on one line.
@@ -6438,7 +6443,7 @@ assert_eq!(lui! { Text("Payment failed") tone="danger" weight="medium" truncate;
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Link` | `ui.link(text: &str, href: &str)` | beta |
+| `Link` | `ui.link(text: &str, href: &str)` | stable |
 
 ## Props of `Link`
 
@@ -6490,8 +6495,9 @@ default so it never relies on colour alone in a paragraph; an external link says
 in a new tab)" to a screen reader and draws its arrow `aria-hidden`. Checked by axe-core
 in headless Firefox on every demo route, both capability variants, light and dark (no moderate,
 serious or critical violation).
-A link in running text keeps the text's height under a coarse pointer: WCAG 2.5.8
-exempts inline targets, and a 44px link would break the line spacing.
+Under a coarse pointer a link that stands alone is 44px tall to the finger (inline
+padding, so the line keeps its height); one inside a `<p>` keeps the text's height: WCAG
+2.5.8 exempts inline targets, and 44px there would overlap the lines beside it.
 
 **What it does not do without script:** nothing is missing.
 
@@ -6522,7 +6528,7 @@ assert_eq!(same.into_string(), a);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Kbd` | `ui.kbd(keys: &str)` | beta |
+| `Kbd` | `ui.kbd(keys: &str)` | stable |
 
 ## Props of `Kbd`
 
@@ -6590,8 +6596,8 @@ assert_eq!(lui! { Kbd("Esc") size=3; }.into_string(), k);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Code` | `ui.code(text: &str)` | beta |
-| `CodeBlock` | `ui.code_block(text: &str)` | beta |
+| `Code` | `ui.code(text: &str)` | stable |
+| `CodeBlock` | `ui.code_block(text: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Code`
 
@@ -6699,7 +6705,7 @@ assert_eq!(same.into_string(), block);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Blockquote` | `ui.blockquote()` | beta |
+| `Blockquote` | `ui.blockquote()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Blockquote`
 
@@ -6773,7 +6779,7 @@ assert_eq!(same.into_string(), q);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Prose` | `ui.prose()` | beta |
+| `Prose` | `ui.prose()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Prose`
 
@@ -6842,7 +6848,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Container` | `ui.container()` | beta |
+| `Container` | `ui.container()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Container`
 
@@ -6908,7 +6914,7 @@ assert_eq!(lui! { Container size=1 { p { "Narrow" } } }.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Section` | `ui.section()` | beta |
+| `Section` | `ui.section()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Section`
 
@@ -6976,7 +6982,7 @@ assert_eq!(lui! { Section size=4 label="Pricing" { h2 { "Pricing" } } }.into_str
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Inset` | `ui.inset()` | beta |
+| `Inset` | `ui.inset()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Inset`
 
@@ -7051,7 +7057,7 @@ assert_eq!(lui! { Inset top { img src="/cover.jpg" alt=""; } }.into_string(), m)
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `AspectRatio` | `ui.aspect_ratio()` | beta |
+| `AspectRatio` | `ui.aspect_ratio()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `AspectRatio`
 
@@ -7121,7 +7127,7 @@ assert_eq!(lui! { AspectRatio ratio=(16, 9) { img src="/a.jpg" alt="A lake"; } }
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ScrollArea` | `ui.scroll_area(label: &str)` | beta |
+| `ScrollArea` | `ui.scroll_area(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `ScrollArea`
 
@@ -7207,7 +7213,7 @@ assert_eq!(lui! { ScrollArea("Log") height="12rem" { p { "…" } } }.into_string
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Center` | `ui.center()` | beta |
+| `Center` | `ui.center()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Center`
 
@@ -7274,7 +7280,7 @@ assert_eq!(lui! { Center min_height="12rem" text_center { p { "Nothing here yet"
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Spacer` | `ui.spacer()` | beta |
+| `Spacer` | `ui.spacer()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Spacer`
 
@@ -7339,7 +7345,7 @@ assert_eq!(lui! { Spacer min="2rem"; }.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Spinner` | `ui.spinner()` | beta |
+| `Spinner` | `ui.spinner()` | stable |
 
 ## Props of `Spinner`
 
@@ -7376,8 +7382,9 @@ Spinner: three sizes (12, 16 and 20px), in the colour of the text around it.
 one side clear; `prefers-reduced-motion` (Chrome 74, Firefox 63, Safari 10.1) slows it
 down rather than stopping it, so it still reads as busy.
 
-**Accessibility:** `role="status"` named "Loading" (or `.label(..)`), so a screen reader
-announces it once without moving the focus. The ring inside a busy button is
+**Accessibility:** `role="status"` holding the word "Loading" (or `.label(..)`) as hidden
+text, not an `aria-label`: a live region announces its content, so a spinner that
+arrives in a stream or a swap is read once without moving the focus. The ring inside a busy button is
 `aria-hidden`, since the button says `aria-busy`. Checked by axe-core in headless Firefox
 on every demo route, both capability variants, light and dark (no moderate, serious or critical
 violation).
@@ -7391,13 +7398,13 @@ page, and the server takes it off by sending the next page (or a stream's next c
 use loco_ui::prelude::*;
 let ui = Ui::default();
 let s = ui.spinner().render().into_string();
-assert_eq!(s, r#"<span class="lui-spinner" role="status" aria-label="Loading"></span>"#);
+assert_eq!(s, r#"<span class="lui-spinner" role="status"><span class="lui-sr">Loading</span></span>"#);
 // The same in `lui!`:
 let same = lui! { Spinner; };
 assert_eq!(same.into_string(), s);
 // Larger, saying what it waits for.
 let s = ui.spinner().size(3).label("Loading results").render().into_string();
-assert_eq!(s, r#"<span class="lui-spinner" role="status" aria-label="Loading results" data-size="3"></span>"#);
+assert_eq!(s, r#"<span class="lui-spinner" role="status" data-size="3"><span class="lui-sr">Loading results</span></span>"#);
 assert_eq!(lui! { Spinner size=3 label="Loading results"; }.into_string(), s);
 ```
 
@@ -7409,7 +7416,7 @@ assert_eq!(lui! { Spinner size=3 label="Loading results"; }.into_string(), s);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Indicator` | `ui.indicator(count: u64)` | beta |
+| `Indicator` | `ui.indicator(count: u64)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Indicator`
 
@@ -7490,7 +7497,7 @@ assert_eq!(lui! { Indicator(120) max=99 { "Mail" } }.into_string(), many);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Banner` | `ui.banner(text: &str)` | beta |
+| `Banner` | `ui.banner(text: &str)` | stable |
 
 ## Props of `Banner`
 
@@ -7543,8 +7550,10 @@ the cookie through `Ui::dismissed` and renders nothing. The `axum` feature serve
 route in `crate::enhance::router` (Loco's initializer mounts it too); another server
 answers it with `dismiss_cookie`.
 
-**Accessibility:** a complementary landmark named by its text; the close button is named
-"Dismiss: &lt;text&gt;". Checked by axe-core in headless Firefox on every demo route, both
+**Accessibility:** a complementary landmark named by its text, so two banners on a
+page are two landmarks with two names; the close button is named "Dismiss: &lt;text&gt;". The id it is dismissed under
+comes from `.id(..)` or the text, with anything but ASCII letters, digits and `-` written
+as its code point, so a banner in any language can be closed. Checked by axe-core in headless Firefox on every demo route, both
 capability variants, light and dark (no moderate, serious or critical violation).
 
 **What it does not do without script:** close in place: closing is a round trip (with the
@@ -7576,7 +7585,7 @@ assert_eq!(ui.banner("Version 2 is out.").dismiss().render().into_string(), "");
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Popover` | `ui.popover(trigger: &str, body: Markup)` | beta |
+| `Popover` | `ui.popover(trigger: &str, body: Markup)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Popover`
 
@@ -7673,7 +7682,7 @@ assert!(m.starts_with(r#"<details class="lui-popover-card lui-popover-card-detai
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Carousel` | `ui.carousel(label: &str)` | beta |
+| `Carousel` | `ui.carousel(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Carousel`
 
@@ -7864,7 +7873,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Steps` | `ui.steps()` | beta |
+| `Steps` | `ui.steps()` | stable |
 
 ## Props of `Steps`
 
@@ -7957,7 +7966,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Timeline` | `ui.timeline()` | beta |
+| `Timeline` | `ui.timeline()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Timeline`
 
@@ -8041,7 +8050,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Tree` | `ui.tree(label: &str)` | beta |
+| `Tree` | `ui.tree(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Tree`
 
@@ -8148,7 +8157,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Collapsible` | `ui.collapsible(trigger: &str, body: Markup)` | beta |
+| `Collapsible` | `ui.collapsible(trigger: &str, body: Markup)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Collapsible`
 
@@ -8226,7 +8235,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `HoverCard` | `ui.hover_card(trigger: &str, body: Markup)` | beta |
+| `HoverCard` | `ui.hover_card(trigger: &str, body: Markup)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `HoverCard`
 
@@ -8320,7 +8329,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `CheckboxGroup` | `ui.checkbox_group(name: &str, legend: &str)` | beta |
+| `CheckboxGroup` | `ui.checkbox_group(name: &str, legend: &str)` | stable |
 
 ## Props of `CheckboxGroup`
 
@@ -8428,7 +8437,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Number` | `ui.number(name: &str, label: &str)` | beta |
+| `Number` | `ui.number(name: &str, label: &str)` | stable |
 
 ## Props of `Number`
 
@@ -8540,7 +8549,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Search` | `ui.search(name: &str, label: &str)` | beta |
+| `Search` | `ui.search(name: &str, label: &str)` | stable |
 
 ## Props of `Search`
 
@@ -8548,7 +8557,7 @@ assert_eq!(same.into_string(), html);
 |---|---|---|---|---|---|
 | `action` | value | `action: &'a str` |  | `action` | Where the search goes; this page by default. |
 | `placeholder` | value | `placeholder: &'a str` |  | `placeholder` | Placeholder text. |
-| `results_id` | value | `id: &'a str` |  | `aria-controls` | The id of the results it updates, for `aria-controls`. |
+| `aria_controls` | value | `id: &'a str` |  | `aria-controls` | The id of the results it updates, for `aria-controls`. |
 | `keep` | item | `name: &'a str` |  |  | A query parameter of this page carried by the search and by Clear. |
 | `id` | value | `id: &'a str` |  | `id` | The field's id, `f-<name>` by default. |
 
@@ -8614,11 +8623,11 @@ assert!(m.contains(r#"href="/notes""#), "Clear drops the query");
 // The same in `lui!`:
 assert_eq!(lui! { Search("q", "Search notes"); }.into_string(), m);
 // Keep another parameter, name the results it updates, post elsewhere.
-let m = ui.search("q", "Search notes").keep("view").results_id("notes").action("/find");
+let m = ui.search("q", "Search notes").keep("view").aria_controls("notes").action("/find");
 let html = m.render().into_string();
 assert!(html.contains(r#"<input type="hidden" name="view" value="list">"#));
 assert!(html.contains(r#"aria-controls="notes""#) && html.contains(r#"href="/find?view=list""#));
-let same = lui! { Search("q", "Search notes") keep="view" results_id="notes" action="/find"; };
+let same = lui! { Search("q", "Search notes") keep="view" aria_controls="notes" action="/find"; };
 assert_eq!(same.into_string(), html);
 ```
 
@@ -8630,7 +8639,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Rating` | `ui.rating(name: &str, label: &str)` | beta |
+| `Rating` | `ui.rating(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Rating`
 
@@ -8726,7 +8735,7 @@ assert_eq!(lui! { Rating("score", "Score") max=10 value=7 readonly; }.into_strin
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `TagInput` | `ui.tag_input(name: &str, label: &str)` | beta |
+| `TagInput` | `ui.tag_input(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `TagInput`
 
@@ -8825,7 +8834,7 @@ assert_eq!(same.into_string(), html);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Resizable` | `ui.resizable(label: &str)` | beta |
+| `Resizable` | `ui.resizable(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Resizable`
 
@@ -8927,7 +8936,7 @@ assert_eq!(lui! { Resizable("Files") value=30 min=15 max=60 step=5; }.into_strin
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `AppShell` | `ui.app_shell(name: &str)` | beta |
+| `AppShell` | `ui.app_shell(name: &str)` | stable |
 
 ## Props of `AppShell`
 
@@ -9014,7 +9023,7 @@ assert!(m.contains(r#"<a href="/p/apollo" aria-current="page">"#));
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `AuthPage` | `ui.auth_page(title: &str)` | beta |
+| `AuthPage` | `ui.auth_page(title: &str)` | stable |
 
 ## Props of `AuthPage`
 
@@ -9040,7 +9049,9 @@ A sign-in, sign-up or reset page: a narrow card in the middle of the page with a
 line under it, the form, and the links to the other account pages below. `cargo lui auth`
 writes plain views; this is the same page ready-made.
 
-**Platform features:** none of its own: a card and a form that posts.
+**Platform features:** none of its own: a card and a form that posts. The look follows the
+shadcn/ui login block. The card is its own `lui-auth-card`, not `ui.card`: its title is
+the page's `<h1>`, where a card's is an `<h3>`.
 
 **Accessibility:** the title is the page's `<h1>`; the form brings its labels, error
 summary and focus handling. Checked by axe-core with the demo routes.
@@ -9070,7 +9081,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `DashboardPage` | `ui.dashboard_page(title: &str)` | beta |
+| `DashboardPage` | `ui.dashboard_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `DashboardPage`
 
@@ -9127,7 +9138,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ErrorPage` | `ui.error_page(status: u16)` | beta |
+| `ErrorPage` | `ui.error_page(status: u16)` | stable |
 
 ## Props of `ErrorPage`
 
@@ -9159,7 +9170,8 @@ It has its own words for 401 (sign in), 403 (no access), 404 (not here), 422 (th
 could not be accepted) and 503 (down for a moment); any other status says something went
 wrong.
 
-**Platform features:** none of its own; the HTTP status is set on the response.
+**Platform features:** none of its own; the HTTP status is set on the response. The look
+follows the shadcn/ui 404 block: a large muted status, a title, a line and one button.
 
 **Accessibility:** the title is the page's `<h1>`; the status number is decorative and
 hidden from assistive tech (the title says it). Checked by axe-core with the demo routes.
@@ -9192,7 +9204,7 @@ for (status, title) in [(401, "Sign in to continue"), (403, "You cannot open thi
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `RecordPage` | `ui.record_page(title: &str)` | beta |
+| `RecordPage` | `ui.record_page(title: &str)` | stable |
 
 ## Props of `RecordPage`
 
@@ -9202,6 +9214,7 @@ for (status, title) in [(401, "Sign in to continue"), (403, "You cannot open thi
 | `edit` | value | `href: &'a str` |  | `href` | An Edit link. |
 | `delete` | value | `action: &'a str` |  | `action` | A Delete button that asks first, in a dialog, then posts to `action`. |
 | `back` | value | `href: &'a str` |  | `href` | A Back link to the list. |
+| `id` | value | `id: &'a str` | `lui-record-delete` | `id` | The delete dialog's `id`. |
 
 ## Keyboard of `RecordPage`
 
@@ -9217,15 +9230,18 @@ for (status, title) in [(401, "Sign in to continue"), (403, "You cannot open thi
 |---|---|
 | `.lui-record` | `--lui-space-4` |
 | `.lui-record-head` | `--lui-space-4` |
+| `.lui-record-title` |  |
 | `.lui-record-actions` | `--lui-space` |
 | `.lui-record-fields` | `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg` |
 
 ## Documentation
 
 One record: its title, its fields as a description list in a card, and the actions on it
-(edit, delete) beside the title. The show page a scaffold writes, ready-made.
+(edit, delete) beside the title. The show page a scaffold writes, ready-made. After the
+shadcn/ui record view: a title row with its actions, the fields in a bordered card.
 
-**Platform features:** a `crate::description_list` (its container query and subgrid);
+**Platform features:** a `crate::description_list` (its container query, Chrome 105,
+Firefox 110, Safari 16, and subgrid, Chrome 117, Firefox 71, Safari 16);
 delete opens a `crate::dialog` ("Delete Invoice 42?") whose confirm button is a form that
 posts (Post/Redirect/Get).
 
@@ -9260,7 +9276,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `PricingPage` | `ui.pricing_page(title: &str)` | beta |
+| `PricingPage` | `ui.pricing_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `PricingPage`
 
@@ -9345,7 +9361,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `InboxPage` | `ui.inbox_page(title: &str, href: &str)` | beta |
+| `InboxPage` | `ui.inbox_page(title: &str, href: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `InboxPage`
 
@@ -9430,7 +9446,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `InvoicePage` | `ui.invoice_page(title: &str)` | beta |
+| `InvoicePage` | `ui.invoice_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `InvoicePage`
 
@@ -9522,7 +9538,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `SettingsPage` | `ui.settings_page(title: &str)` | beta |
+| `SettingsPage` | `ui.settings_page(title: &str)` | stable |
 
 ## Props of `SettingsPage`
 
@@ -9541,7 +9557,7 @@ assert_eq!(same.into_string(), m);
 | Class | Tokens it reads |
 |---|---|
 | `.lui-settings-page` | `--lui-space-4` |
-| `.lui-settings-page-nav` | `--lui-space-4`, `--lui-text-2`, `--lui-line`, `--lui-muted`, `--lui-fg` |
+| `.lui-settings-page-nav` | `--lui-space-4`, `--lui-text-2`, `--lui-line`, `--lui-muted`, `--lui-fg`, `--lui-hit` |
 | `.lui-settings-page-section` | `--lui-space-4`, `--lui-line`, `--lui-text-3`, `--lui-muted`, `--lui-text-2` |
 
 ## Documentation
@@ -9550,8 +9566,10 @@ A page of settings in sections: each has a title and a line on the left and its 
 the right (stacked on narrow screens), with a list of the sections at the top that jumps
 to each.
 
-**Platform features:** fragment links to each section's `id`; a two-column grid that falls
-back to one column under 48rem.
+**Platform features:** fragment links to each section's `id` (`settings-` and the slug of
+its title, so two sections need two titles); a container query (Chrome 105, Firefox 110,
+Safari 16) puts title and form side by side from 48rem. The look follows the shadcn/ui
+settings layout.
 
 **Accessibility:** one `<h1>`, an `<h2>` per section, the section list a `<nav>` named by
 the page title; each section is a `<section>` labelled by its heading. Checked by axe-core
@@ -9559,7 +9577,7 @@ with the demo routes.
 
 **What it does not do without script:** nothing is missing.
 
-**Fallback:** none needed.
+**Fallback:** without container queries the sections stay stacked.
 
 ```rust
 use loco_ui::prelude::*;
@@ -9585,7 +9603,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ListPage` | `ui.list_page(title: &str)` | beta |
+| `ListPage` | `ui.list_page(title: &str)` | stable |
 
 ## Props of `ListPage`
 
@@ -9675,7 +9693,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `OnboardingPage` | `ui.onboarding_page(title: &str)` | beta |
+| `OnboardingPage` | `ui.onboarding_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `OnboardingPage`
 
@@ -9752,7 +9770,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `BillingPage` | `ui.billing_page(title: &str)` | beta |
+| `BillingPage` | `ui.billing_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `BillingPage`
 
@@ -9847,7 +9865,7 @@ assert_eq!(same.into_string(), m);
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `SchedulePage` | `ui.schedule_page(title: &str)` | beta |
+| `SchedulePage` | `ui.schedule_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `SchedulePage`
 

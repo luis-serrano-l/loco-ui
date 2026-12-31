@@ -131,8 +131,8 @@ maud = "0.27" # `lui!` and `html!` expand to `maud::` paths, so your crate names
 ## What is in it
 
 Primitives (button, input, card, badge, icon, layouts), components built from them (dialog,
-tabs, table, form, menu, combobox), widgets (calendar, kanban, chart, uploads) and whole-page
-blocks (app shell, auth, settings, record, dashboard, error pages). Each has a page in the
+tabs, table, form, menu, combobox), widgets (calendar, kanban, uploads) and whole-page
+blocks (app shell, auth, settings, list, record, error pages). Each has a page in the
 [demo](https://luis-serrano-l.github.io/loco-ui/) with its code, props and keyboard keys.
 The components' own words are translatable (`i18n::Strings`; the demo has Spanish), and
 [`docs/components.md`](docs/components.md) writes a component of your own in about 30 lines.
@@ -148,9 +148,16 @@ against the conventions and measured in a browser at 320 and 1280px before it wa
 | Overlays and navigation | `dialog`, `menu`, `tabs` |
 | Feedback | `flash`, `toasts` |
 
-The other 80 are there to reach for when a page needs one: 26 more are stable and 54 are
-beta. A stable builder changes only in a breaking release, with a
-migration note in the changelog; a beta one is new and a setter may still be renamed.
+46 more are stable, 66 in all, and those are what the crate gives you by default. A stable
+builder changes only in a breaking release, with a migration note in the changelog. The
+other 34 are beta: new, a setter may still be renamed, and they are compiled only when you
+ask for them:
+
+```toml
+loco-ui = { version = "0.2", features = ["axum", "unstable"] }
+```
+
+
 What counts as breaking, including a change of look, is in
 [`docs/stability.md`](docs/stability.md), with the versions supported: Rust 1.88 (1.94 with
 Loco), Axum 0.8, Maud 0.27, Loco 1.3 or newer; CI builds the oldest of each and runs
@@ -194,7 +201,7 @@ browser-compat-data; `no` means unshipped, so that browser gets the fallback.
 | Paged table | shadcn data table, Origin UI | container | `?page.<id>=n`, `<select>`, `<input type="number">`, `<output>` | 1 / 1 / 1; 1 / 1 / 1; 6 / 29 / 5.1; 10 / 4 / 7 | none needed: every control is a link or a form | No |
 | Wizard | Origin UI Stepper | container | `<form method="post">`, `aria-current="step"`, `<fieldset>`, `formnovalidate`, `<progress>` | 1 / 1 / 1; 1 / 1 / 1; 1 / 1 / 1; 4 / 4 / 5; 8 / 16 / 6 | none needed: one form per step, PRG between them | No |
 | Validated form | shadcn Forms, Radix Themes | container | `required`, `pattern`, `:user-invalid`, `<fieldset>`, `<output>`, `type=date`, `accept`, `field-sizing` | 4 / 4 / 5; 4 / 4 / 5; 119 / 88 / 16.5; 1 / 1 / 1; 10 / 4 / 7; 20 / 57 / 14.1; 1 / 1 / 1; 123 / no / no | server re-renders with messages; no early styling; textareas keep their rows; the counter shows the submitted length | No |
-| Error summary | Radix Themes Callout | content | `role="alert"`, `aria-labelledby`, `autofocus` | 1 / 1 / 1; 1 / 1 / 1; 79 / 110 / 15.4 | where autofocus only works on form controls the summary is still first in the form and read out as an alert | Partly: moving the focus into the field a link points to needs script |
+| Error summary | shadcn Alert (destructive) | content | `role="alert"`, `aria-labelledby`, `autofocus` | 1 / 1 / 1; 1 / 1 / 1; 79 / 110 / 15.4 | where autofocus only works on form controls the summary is still first in the form and read out as an alert | Partly: moving the focus into the field a link points to needs script |
 | Counter | - | - | `<form method="post">`, `<button name value>`, `<input type="number">`, `cookie` | 1 / 1 / 1; 1 / 1 / 1; 6 / 29 / 5.1; 1 / 1 / 1 | none needed | No |
 | Theme toggle | Radix Themes SegmentedControl | content | `prefers-color-scheme`, `color-scheme`, `cookie` | 76 / 67 / 12.1; 81 / 96 / 13; 1 / 1 / 1 | OS preference | No |
 | Flash | Radix Themes Callout | content | `cookie`, `role="status"`, `role="alert"`, `@keyframes`, `prefers-reduced-motion` | 1 / 1 / 1; 1 / 1 / 1; 1 / 1 / 1; 43 / 16 / 9; 74 / 63 / 10.1 | without CSS animations the message stays | No |
@@ -217,7 +224,7 @@ browser-compat-data; `no` means unshipped, so that browser gets the fallback.
 | Empty state | shadcn Empty | content | `<form method="post">` | 1 / 1 / 1 | none needed | No |
 | Stat | Tremor KPI cards | content | `repeat(auto-fit`, `animation-timeline: view()` | 57 / 52 / 10.1; 115 / no / 26 | none needed; a reveal tile is shown in place without animation-timeline | No |
 | Chart | Tremor AreaChart, BarChart, LineChart | container | `<svg>`, `role="img"`, `<title>`, `CSS custom properties in SVG` | 7 / 4 / 5.1; 1 / 1 / 1; 1 / 1 / 1; 49 / 31 / 9.1 | none needed | Partly: zoom, pan and a crosshair that follows the pointer need script |
-| Sidebar | shadcn Sidebar | content | `aria-current="page"` | 1 / 1 / 1 | none needed | Partly: collapsing to an icon rail kept between pages needs script |
+| Sidebar | shadcn Sidebar | content | `aria-current="page"`, `::details-content` | 1 / 1 / 1; 131 / 143 / 18.4 | the plain column, with no fold button, without ::details-content | Partly: collapsing to an icon rail kept between pages needs script |
 | Navigation menu | shadcn Navigation Menu | container | `popover`, `aria-current="page"` | 114 / 125 / 17; 1 / 1 / 1 | a <details> dropdown without popover; a centred panel without anchor positioning | Partly: opening a panel on hover needs script |
 | Description list | Radix Themes DataList | container | `<dl>`, `@container`, `subgrid` | 1 / 1 / 1; 105 / 110 / 16; 117 / 71 / 16 | without container queries the terms stay above their details; without subgrid the term column is a fixed 10rem | No |
 | Toggle group | Radix Themes SegmentedControl | content | `<fieldset>`, `:checked`, `:focus-visible` | 1 / 1 / 1; 1 / 1 / 1; 86 / 85 / 15.4 | none needed | Partly: applying a choice the moment it is pressed needs script (or the form's submit) |

@@ -4,7 +4,9 @@
 //! line under it, the form, and the links to the other account pages below. `cargo lui auth`
 //! writes plain views; this is the same page ready-made.
 //!
-//! **Platform features:** none of its own: a card and a form that posts.
+//! **Platform features:** none of its own: a card and a form that posts. The look follows the
+//! shadcn/ui login block. The card is its own `lui-auth-card`, not `ui.card`: its title is
+//! the page's `<h1>`, where a card's is an `<h3>`.
 //!
 //! **Accessibility:** the title is the page's `<h1>`; the form brings its labels, error
 //! summary and focus handling. Checked by axe-core with the demo routes.
@@ -111,7 +113,7 @@ pub const CSS: &str = r#"
   padding: var(--lui-space-4); background: var(--lui-card); border: 1px solid var(--lui-line);
   border-radius: var(--lui-radius-lg); box-shadow: var(--lui-shadow-xs);
 }
-.lui-auth-title { margin: 0; font-size: var(--lui-text-6); line-height: 2rem; font-weight: 600; }
+.lui-auth-title { margin: 0; font-size: var(--lui-text-6); line-height: 2rem; font-weight: 600; overflow-wrap: anywhere; }
 .lui-auth-description { margin: -0.5rem 0 0; color: var(--lui-muted); font-size: var(--lui-text-2); }
 .lui-auth-card .lui-form { max-width: none; }
 .lui-auth-footer { font-size: var(--lui-text-2); color: var(--lui-muted); text-align: center; }

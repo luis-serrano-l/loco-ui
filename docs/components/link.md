@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Link` | `ui.link(text: &str, href: &str)` | beta |
+| `Link` | `ui.link(text: &str, href: &str)` | stable |
 
 ## Props of `Link`
 
@@ -58,8 +58,9 @@ default so it never relies on colour alone in a paragraph; an external link says
 in a new tab)" to a screen reader and draws its arrow `aria-hidden`. Checked by axe-core
 in headless Firefox on every demo route, both capability variants, light and dark (no moderate,
 serious or critical violation).
-A link in running text keeps the text's height under a coarse pointer: WCAG 2.5.8
-exempts inline targets, and a 44px link would break the line spacing.
+Under a coarse pointer a link that stands alone is 44px tall to the finger (inline
+padding, so the line keeps its height); one inside a `<p>` keeps the text's height: WCAG
+2.5.8 exempts inline targets, and 44px there would overlap the lines beside it.
 
 **What it does not do without script:** nothing is missing.
 

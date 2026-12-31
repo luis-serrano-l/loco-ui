@@ -6,15 +6,15 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Text` | `ui.text(text: &str)` | beta |
+| `Text` | `ui.text(text: &str)` | stable |
 
 ## Props of `Text`
 
 | Prop | Kind | Arguments | Default | HTML | What it does |
 |---|---|---|---|---|---|
-| `size` | value | `size: u8` | `inherit` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
+| `size` | number | `size: u8` | `inherit` |  | Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px. |
 | `weight` | choice: light, regular, medium, bold | `weight: Weight` | `inherit` |  | How heavy the letters are. |
-| `tone` | choice: neutral, brand, ok, warn, danger, info | `tone: Tone` | `inherit` |  | The colour: step 11 of the tone's scale. |
+| `tone` | choice: neutral, brand, ok, warn, danger, info | `tone: Tone` | `inherit` |  | The colour: the tone's text colour; it wins over `.muted()`. |
 | `as_p` | switch |  | `off` |  | A `<p>`: a paragraph of its own. |
 | `as_div` | switch |  | `off` |  | A `<div>`: a block that is not a paragraph (a caption, a cell's second line). |
 | `muted` | switch |  | `off` |  | The muted gray of hints and secondary lines. |
@@ -49,7 +49,7 @@ and a `<p>` or `<div>` on request, `.truncate()` for one line.
 
 `ui.text(..)` is also how a component reads its own words: given a
 `Text` key it returns the word in the visitor's language, given a
-`&str` it returns this builder (`TextArg`).
+`&str` or a `&String` it returns this builder (`TextArg`).
 
 **Platform features:** `<span>`, `<p>` and `<div>` (baseline 1995); `.truncate()` is
 `text-overflow: ellipsis` (Chrome 1, Firefox 7, Safari 1.3) on one line.

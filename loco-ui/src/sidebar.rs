@@ -6,7 +6,8 @@
 //! on narrow screens, or anywhere a column fits.
 //!
 //! **Platform features:** a `<nav>` of lists; `aria-current="page"` on the link to the current
-//! path, compared on the server.
+//! path, compared on the server. `.collapsible()` is a `<details>` whose closed content stays
+//! in view as the rail, through `::details-content` (Chrome 131, Firefox 143, Safari 18.4).
 //!
 //! **Accessibility:** a `<nav>` named by its label; each group is a list labelled by its
 //! heading; the current page's link has `aria-current="page"`; icons are decorative, counts are
@@ -20,7 +21,9 @@
 //! **What it does not do without script:** keep the rail folded between pages (each page
 //! renders it open); wrap it in a drawer for the narrow-screen case.
 //!
-//! **Fallback:** none needed.
+//! **Fallback:** without `::details-content`, `.collapsible()` renders the plain column with
+//! no fold button. The button is named "Show or hide &lt;label&gt;", not like the `<nav>`
+//! beside it.
 //!
 //! ```rust
 //! use loco_ui::prelude::*;
@@ -60,6 +63,7 @@ use std::fmt::Display;
 
 use maud::{Markup, Render, html};
 
+use crate::i18n::Text;
 use crate::icon::Glyph;
 use crate::props::{Key, Prop, PropKind};
 use crate::{Cap, Caps, Icon, Ui, slug};
@@ -88,6 +92,8 @@ pub struct Sidebar<'a> {
     caps: Caps,
     /// Inside another `<nav>` (the app shell's drawer): a `<div>`, not a second landmark.
     inner: bool,
+    /// The fold button's name, "Show or hide Mail", in the visitor's language.
+    toggle: String,
 }
 
 impl Sidebar<'_> {
@@ -137,6 +143,7 @@ impl Ui {
             prefix: false,
             caps: self.caps,
             inner: false,
+            toggle: self.fill(Text::ShowOrHide, &[&label]),
         }
     }
 }
@@ -256,7 +263,7 @@ impl Render for Sidebar<'_> {
         if self.collapsible && self.caps.has(Cap::DetailsContent) {
             return html! {
                 details class="lui-sidebar-rail" open {
-                    summary class="lui-button lui-button-ghost lui-button-small lui-button-icon lui-sidebar-toggle" aria-label=(self.label) {
+                    summary class="lui-button lui-button-ghost lui-button-small lui-button-icon lui-sidebar-toggle" aria-label=(self.toggle) {
                         (Icon::Menu)
                     }
                     (nav)

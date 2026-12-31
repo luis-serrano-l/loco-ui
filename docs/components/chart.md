@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Chart` | `ui.chart(title: &str)` | beta |
+| `Chart` | `ui.chart(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Chart`
 

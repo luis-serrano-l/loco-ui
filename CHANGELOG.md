@@ -58,6 +58,45 @@ Five changes to stable builders, each with what to do about it.
 - CI's `semver` job covers `loco-ui-macros` too, runs on every push and blocks: a break in
   the Rust API fails unless the same push adds a "**Breaking**" bullet here
   (`scripts/semver.sh`; `--release` checks the version bump against the last release).
+- **Breaking**: the 34 beta builders are behind a cargo feature, `unstable`, off by default.
+  An app that uses one adds it: `features = ["axum", "unstable"]`. Without it the builder,
+  its `Component` variant, its CSS and its `props()` entry are not compiled. They are
+  `container`, `section`, `inset`, `center`, `spacer`, `aspect_ratio`, `scroll_area`,
+  `code_block`, `blockquote`, `prose`, `indicator`, `popover`, `hover_card`, `context_menu`,
+  `collapsible`, `nav_menu`, `toggle_group`, `carousel`, `marquee`, `timeline`, `tree`,
+  `resizable`, `chart`, `sortable`, `rating`, `tag_input`, `input_otp` and the blocks
+  `dashboard_page`, `pricing_page`, `inbox_page`, `invoice_page`, `onboarding_page`,
+  `billing_page`, `schedule_page`. The `cli` feature turns it on, so `cargo lui add` and
+  `cargo lui info` still know them.
+- Twenty more builders are stable, 66 in all, each reviewed against the conventions first:
+  `heading`, `text`, `link`, `kbd`, `code`, `spinner`, `banner`, `steps`, `error_summary`,
+  `description_list`, `checkbox_group`, `number`, `search`, `sidebar` and the blocks
+  `app_shell`, `auth_page`, `record_page`, `settings_page`, `list_page`, `error_page`.
+  What the review changed in them follows.
+- **Breaking**: `Search::results_id` is `Search::aria_controls`, after the attribute it
+  sets. Rename the call.
+- **Breaking**: a spinner's label is hidden text inside the `role="status"` element
+  (`<span class="lui-sr">`), not an `aria-label`, so a screen reader announces it when the
+  spinner appears. A test or stylesheet that looked for `aria-label` on `.lui-spinner`
+  reads the text instead.
+- **Breaking**: the record page's title is `<h1 class="lui-record-title">`; a long title
+  wraps and the actions wrap under it. New `RecordPage::id` names the delete dialog
+  (default `lui-record-delete`), for two record pages in one document.
+- New: `ErrorSummary::id`; the title's id follows it (`<id>-title`), so two summaries on a
+  page do not share one.
+- New: `Text::ShowOrHide`, the name of the sidebar's fold button ("Show or hide {}"), which
+  was English only. A language added with `Strings::with` should set it.
+- Fixed: `Search::keep` carries every value of a repeated query key, not the first.
+- Fixed: a number field writes `0.3` for 0.1 + 0.2, not `0.30000000000000004`.
+- Fixed: a `"` in a chart label or title no longer ends the SVG attribute it is written in.
+- Fixed: a banner and an alert derive the dismiss cookie's name the same way, and any text
+  gives a name a cookie accepts.
+- Fixed: a step that is done and has an error shows the error.
+- Fixed: `.subset(..)` always includes the text and heading styles the other components
+  lean on, and the settings page's columns cannot be pushed wider than the page.
+- Fixed: 44px targets on a coarse pointer for a link outside a paragraph, the error
+  summary's links and the settings page's navigation; long text wraps in an error summary,
+  a description list's terms and the auth card's title.
 
 #### M57
 

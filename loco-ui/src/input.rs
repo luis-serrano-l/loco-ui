@@ -582,6 +582,7 @@ impl<'a> Input<'a> {
     }
 
     /// `aria-describedby` for elements a component renders outside the field.
+    #[cfg_attr(not(feature = "unstable"), allow(dead_code))] // only beta builders call it yet
     pub(crate) fn described(mut self, ids: Option<&'a str>) -> Self {
         self.0.extra.described = ids;
         self

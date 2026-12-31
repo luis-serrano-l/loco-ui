@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Tree` | `ui.tree(label: &str)` | beta |
+| `Tree` | `ui.tree(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Tree`
 

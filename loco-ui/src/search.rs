@@ -34,11 +34,11 @@
 //! // The same in `lui!`:
 //! assert_eq!(lui! { Search("q", "Search notes"); }.into_string(), m);
 //! // Keep another parameter, name the results it updates, post elsewhere.
-//! let m = ui.search("q", "Search notes").keep("view").results_id("notes").action("/find");
+//! let m = ui.search("q", "Search notes").keep("view").aria_controls("notes").action("/find");
 //! let html = m.render().into_string();
 //! assert!(html.contains(r#"<input type="hidden" name="view" value="list">"#));
 //! assert!(html.contains(r#"aria-controls="notes""#) && html.contains(r#"href="/find?view=list""#));
-//! let same = lui! { Search("q", "Search notes") keep="view" results_id="notes" action="/find"; };
+//! let same = lui! { Search("q", "Search notes") keep="view" aria_controls="notes" action="/find"; };
 //! assert_eq!(same.into_string(), html);
 //! ```
 
@@ -52,7 +52,7 @@ use crate::{Ui, button::Button};
 
 /// A search form, made by [`Ui::search`]. It answers on this page unless told otherwise.
 ///
-/// **Setters.** Values and items: `.action(..)`, `.placeholder(..)`, `.results_id(..)`,
+/// **Setters.** Values and items: `.action(..)`, `.placeholder(..)`, `.aria_controls(..)`,
 /// `.keep(..)`, `.id(..)`.
 #[derive(Clone, Debug)]
 pub struct Search<'a> {
@@ -85,7 +85,7 @@ impl Search<'_> {
         Prop::new("placeholder", PropKind::Value, "placeholder: &'a str")
             .attr("placeholder")
             .doc("Placeholder text."),
-        Prop::new("results_id", PropKind::Value, "id: &'a str")
+        Prop::new("aria_controls", PropKind::Value, "id: &'a str")
             .attr("aria-controls")
             .doc("The id of the results it updates, for `aria-controls`."),
         Prop::new("keep", PropKind::Item, "name: &'a str")
@@ -126,7 +126,7 @@ impl<'a> Search<'a> {
     }
 
     /// The id of the results it updates: the field's `aria-controls`.
-    pub fn results_id(mut self, id: &'a str) -> Self {
+    pub fn aria_controls(mut self, id: &'a str) -> Self {
         self.results = Some(id);
         self
     }
@@ -150,8 +150,9 @@ impl Render for Search<'_> {
         let ui = self.ui;
         let action = self.action.unwrap_or_else(|| ui.state.path());
         let query = ui.param(self.name).unwrap_or("");
+        // Every value of a kept key: a repeated one (`tags[]`) keeps them all.
         let kept: Vec<(&str, &str)> = (self.keep.iter())
-            .filter_map(|&k| Some((k, ui.param(k).filter(|v| !v.is_empty())?)))
+            .flat_map(|&k| ui.params(k).filter(|v| !v.is_empty()).map(move |v| (k, v)))
             .collect();
         let field = Input::search_box(self.name, self.label, query)
             .of(ui)
@@ -259,7 +260,7 @@ mod tests {
             .search("q", "Find")
             .action("/find")
             .placeholder("Type")
-            .results_id("hits")
+            .aria_controls("hits")
             .id("box")
             .render()
             .into_string();

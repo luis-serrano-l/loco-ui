@@ -15,7 +15,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
-use loco_ui::props::{Component, PropKind};
+use loco_ui::props::{Component, PropKind, Status};
 use loco_ui::spec::{ComponentSpec, NeedsJs, SPECS};
 use std::sync::LazyLock;
 
@@ -182,7 +182,10 @@ fn markdown(doc: &Doc) -> String {
                 out.push_str(&format!(
                     "| `{}` | `{call}` | {} |\n",
                     b.lui(),
-                    b.status.as_str()
+                    match b.status {
+                        Status::Stable => "stable",
+                        Status::Beta => "beta: needs `features = [\"unstable\"]`",
+                    }
                 ));
             }
         }

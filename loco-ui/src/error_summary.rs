@@ -53,10 +53,11 @@ use crate::{Icon, Ui};
 /// A list of the fields in error, made by [`Ui::error_summary`] (and by a
 /// [`Form`](crate::form::Form) with messages).
 ///
-/// **Setters.** Values and items: `.title(..)`, `.field(..)`.
+/// **Setters.** Values and items: `.title(..)`, `.field(..)`, `.id(..)`.
 #[derive(Clone, Debug)]
 pub struct ErrorSummary<'a> {
     title: &'a str,
+    id: Option<&'a str>,
     /// `(the field's id, its label, the message)`; no id for a message about no field.
     items: Vec<(Option<String>, Option<&'a str>, &'a str)>,
 }
@@ -77,6 +78,10 @@ impl ErrorSummary<'_> {
         Prop::new("field", PropKind::Item, "name: &'a str, label: &'a str").doc(
             "The label of the field `name`, written before its message as a form's summary does.",
         ),
+        Prop::new("id", PropKind::Value, "id: &'a str")
+            .default("none")
+            .attr("id")
+            .doc("The summary's `id`, and `<id>-title` for its heading."),
     ];
 }
 
@@ -94,6 +99,7 @@ impl Ui {
             .collect();
         ErrorSummary {
             title: self.text(Text::Problem),
+            id: None,
             items,
         }
     }
@@ -120,9 +126,20 @@ impl<'a> ErrorSummary<'a> {
         self
     }
 
+    /// The summary's `id`, and `<id>-title` for its heading: for a page with two summaries,
+    /// whose headings would otherwise share `lui-error-summary-title`.
+    pub fn id(mut self, id: &'a str) -> Self {
+        self.id = Some(id);
+        self
+    }
+
     /// A form's summary: every message with the id and label of its field.
     pub(crate) fn from_fields(items: Vec<(Option<String>, Option<&'a str>, &'a str)>) -> Self {
-        ErrorSummary { title: "", items }
+        ErrorSummary {
+            title: "",
+            id: None,
+            items,
+        }
     }
 }
 
@@ -132,15 +149,16 @@ impl Render for ErrorSummary<'_> {
             return html! {};
         }
         let first = self.items.iter().find_map(|(id, _, _)| id.as_deref());
+        let title = format!("{}-title", self.id.unwrap_or("lui-error-summary"));
         html! {
-            div class="lui-error-summary lui-callout lui-callout-danger" role="alert" aria-labelledby="lui-error-summary-title" {
+            div class="lui-error-summary lui-callout lui-callout-danger" id=[self.id] role="alert" aria-labelledby=(title) {
                 (Icon::TriangleAlert)
                 @if let Some(first) = first {
-                    h2 class="lui-error-summary-title" id="lui-error-summary-title" {
+                    h2 class="lui-error-summary-title" id=(title) {
                         a href={ "#" (first) } autofocus { (self.title) }
                     }
                 } @else {
-                    h2 class="lui-error-summary-title" id="lui-error-summary-title" tabindex="-1" autofocus { (self.title) }
+                    h2 class="lui-error-summary-title" id=(title) tabindex="-1" autofocus { (self.title) }
                 }
                 ul class="lui-error-summary-list" {
                     @for (id, label, message) in &self.items {
@@ -166,6 +184,12 @@ pub const CSS: &str = r#"
 .lui-error-summary-title a { text-decoration: none; }
 .lui-error-summary-title a:focus-visible, .lui-error-summary-title:focus-visible { outline: 2px solid var(--lui-ring); outline-offset: 2px; border-radius: 2px; }
 .lui-error-summary-list { margin: 0; padding-inline-start: 1.125rem; display: grid; gap: var(--lui-space-1); }
+.lui-error-summary-list li { min-width: 0; overflow-wrap: anywhere; }
+/* 44px to the finger: each link is a block of its own height, so two never overlap. */
+@media (pointer: coarse) {
+  .lui-error-summary-list { gap: 0; }
+  .lui-error-summary-list a { display: inline-block; padding-block: 0.75rem; }
+}
 "#;
 
 #[cfg(test)]

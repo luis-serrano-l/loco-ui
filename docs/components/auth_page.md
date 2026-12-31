@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `AuthPage` | `ui.auth_page(title: &str)` | beta |
+| `AuthPage` | `ui.auth_page(title: &str)` | stable |
 
 ## Props of `AuthPage`
 
@@ -32,7 +32,9 @@ A sign-in, sign-up or reset page: a narrow card in the middle of the page with a
 line under it, the form, and the links to the other account pages below. `cargo lui auth`
 writes plain views; this is the same page ready-made.
 
-**Platform features:** none of its own: a card and a form that posts.
+**Platform features:** none of its own: a card and a form that posts. The look follows the
+shadcn/ui login block. The card is its own `lui-auth-card`, not `ui.card`: its title is
+the page's `<h1>`, where a card's is an `<h3>`.
 
 **Accessibility:** the title is the page's `<h1>`; the form brings its labels, error
 summary and focus handling. Checked by axe-core with the demo routes.

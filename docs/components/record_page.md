@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `RecordPage` | `ui.record_page(title: &str)` | beta |
+| `RecordPage` | `ui.record_page(title: &str)` | stable |
 
 ## Props of `RecordPage`
 
@@ -16,6 +16,7 @@
 | `edit` | value | `href: &'a str` |  | `href` | An Edit link. |
 | `delete` | value | `action: &'a str` |  | `action` | A Delete button that asks first, in a dialog, then posts to `action`. |
 | `back` | value | `href: &'a str` |  | `href` | A Back link to the list. |
+| `id` | value | `id: &'a str` | `lui-record-delete` | `id` | The delete dialog's `id`. |
 
 ## Keyboard of `RecordPage`
 
@@ -31,15 +32,18 @@
 |---|---|
 | `.lui-record` | `--lui-space-4` |
 | `.lui-record-head` | `--lui-space-4` |
+| `.lui-record-title` |  |
 | `.lui-record-actions` | `--lui-space` |
 | `.lui-record-fields` | `--lui-space-4`, `--lui-card`, `--lui-line`, `--lui-radius-lg` |
 
 ## Documentation
 
 One record: its title, its fields as a description list in a card, and the actions on it
-(edit, delete) beside the title. The show page a scaffold writes, ready-made.
+(edit, delete) beside the title. The show page a scaffold writes, ready-made. After the
+shadcn/ui record view: a title row with its actions, the fields in a bordered card.
 
-**Platform features:** a `crate::description_list` (its container query and subgrid);
+**Platform features:** a `crate::description_list` (its container query, Chrome 105,
+Firefox 110, Safari 16, and subgrid, Chrome 117, Firefox 71, Safari 16);
 delete opens a `crate::dialog` ("Delete Invoice 42?") whose confirm button is a form that
 posts (Post/Redirect/Get).
 

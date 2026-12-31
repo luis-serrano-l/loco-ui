@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Rating` | `ui.rating(name: &str, label: &str)` | beta |
+| `Rating` | `ui.rating(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Rating`
 

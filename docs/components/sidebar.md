@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Sidebar` | `ui.sidebar(label: &str)` | beta |
+| `Sidebar` | `ui.sidebar(label: &str)` | stable |
 
 ## Props of `Sidebar`
 
@@ -44,8 +44,9 @@
 | Feature | Chrome | Firefox | Safari |
 |---|---|---|---|
 | `aria-current="page"` | 1 | 1 | 1 |
+| `::details-content` | 131 | 143 | 18.4 |
 
-- Fallback: none needed
+- Fallback: the plain column, with no fold button, without ::details-content
 - Needs script: partly: collapsing to an icon rail kept between pages needs script
 - Responsive by: content
 - Look after: shadcn Sidebar
@@ -58,7 +59,8 @@ icon and a count, the link to the current path highlighted. Put it in a
 on narrow screens, or anywhere a column fits.
 
 **Platform features:** a `<nav>` of lists; `aria-current="page"` on the link to the current
-path, compared on the server.
+path, compared on the server. `.collapsible()` is a `<details>` whose closed content stays
+in view as the rail, through `::details-content` (Chrome 131, Firefox 143, Safari 18.4).
 
 **Accessibility:** a `<nav>` named by its label; each group is a list labelled by its
 heading; the current page's link has `aria-current="page"`; icons are decorative, counts are
@@ -72,7 +74,9 @@ rail whose labels show as tooltips.
 **What it does not do without script:** keep the rail folded between pages (each page
 renders it open); wrap it in a drawer for the narrow-screen case.
 
-**Fallback:** none needed.
+**Fallback:** without `::details-content`, `.collapsible()` renders the plain column with
+no fold button. The button is named "Show or hide &lt;label&gt;", not like the `<nav>`
+beside it.
 
 ```rust
 use loco_ui::prelude::*;

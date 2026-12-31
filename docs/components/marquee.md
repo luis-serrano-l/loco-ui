@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Marquee` | `ui.marquee(label: &str)` | beta |
+| `Marquee` | `ui.marquee(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Marquee`
 

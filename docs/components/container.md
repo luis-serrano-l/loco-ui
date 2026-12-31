@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Container` | `ui.container()` | beta |
+| `Container` | `ui.container()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Container`
 

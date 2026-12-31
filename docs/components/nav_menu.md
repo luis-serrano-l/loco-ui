@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `NavMenu` | `ui.nav_menu(label: &str)` | beta |
+| `NavMenu` | `ui.nav_menu(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `NavMenu`
 

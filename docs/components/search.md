@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Search` | `ui.search(name: &str, label: &str)` | beta |
+| `Search` | `ui.search(name: &str, label: &str)` | stable |
 
 ## Props of `Search`
 
@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|
 | `action` | value | `action: &'a str` |  | `action` | Where the search goes; this page by default. |
 | `placeholder` | value | `placeholder: &'a str` |  | `placeholder` | Placeholder text. |
-| `results_id` | value | `id: &'a str` |  | `aria-controls` | The id of the results it updates, for `aria-controls`. |
+| `aria_controls` | value | `id: &'a str` |  | `aria-controls` | The id of the results it updates, for `aria-controls`. |
 | `keep` | item | `name: &'a str` |  |  | A query parameter of this page carried by the search and by Clear. |
 | `id` | value | `id: &'a str` |  | `id` | The field's id, `f-<name>` by default. |
 
@@ -80,10 +80,10 @@ assert!(m.contains(r#"href="/notes""#), "Clear drops the query");
 // The same in `lui!`:
 assert_eq!(lui! { Search("q", "Search notes"); }.into_string(), m);
 // Keep another parameter, name the results it updates, post elsewhere.
-let m = ui.search("q", "Search notes").keep("view").results_id("notes").action("/find");
+let m = ui.search("q", "Search notes").keep("view").aria_controls("notes").action("/find");
 let html = m.render().into_string();
 assert!(html.contains(r#"<input type="hidden" name="view" value="list">"#));
 assert!(html.contains(r#"aria-controls="notes""#) && html.contains(r#"href="/find?view=list""#));
-let same = lui! { Search("q", "Search notes") keep="view" results_id="notes" action="/find"; };
+let same = lui! { Search("q", "Search notes") keep="view" aria_controls="notes" action="/find"; };
 assert_eq!(same.into_string(), html);
 ```

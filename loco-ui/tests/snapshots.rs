@@ -828,7 +828,7 @@ const EXAMPLES: &[Example] = &[
     on("Search", ("/notes", "q=rust&view=list", ""), |ui| {
         ui.search("q", "Search notes")
             .keep("view")
-            .results_id("notes")
+            .aria_controls("notes")
             .placeholder("Search notes")
             .render()
     }),

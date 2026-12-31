@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Carousel` | `ui.carousel(label: &str)` | beta |
+| `Carousel` | `ui.carousel(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Carousel`
 

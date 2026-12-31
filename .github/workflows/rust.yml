@@ -39,8 +39,13 @@ jobs:
     - name: Clippy
       run: cargo clippy --workspace --all-targets
     # The library must build clean with no features, with only `http` and with `loco`.
+    # `--all-targets` turns `unstable` on (the tests need the beta builders), so the first
+    # three lines build the library alone, with the beta builders compiled out.
     - name: Clippy (feature levels)
       run: |
+        cargo clippy -p loco-ui --lib
+        cargo clippy -p loco-ui --lib --features axum
+        cargo clippy -p loco-ui --lib --features loco
         cargo clippy -p loco-ui-caps --all-targets
         cargo clippy -p loco-ui --all-targets
         cargo clippy -p loco-ui --features http --all-targets

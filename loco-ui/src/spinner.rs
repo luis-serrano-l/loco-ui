@@ -8,8 +8,9 @@
 //! one side clear; `prefers-reduced-motion` (Chrome 74, Firefox 63, Safari 10.1) slows it
 //! down rather than stopping it, so it still reads as busy.
 //!
-//! **Accessibility:** `role="status"` named "Loading" (or `.label(..)`), so a screen reader
-//! announces it once without moving the focus. The ring inside a busy button is
+//! **Accessibility:** `role="status"` holding the word "Loading" (or `.label(..)`) as hidden
+//! text, not an `aria-label`: a live region announces its content, so a spinner that
+//! arrives in a stream or a swap is read once without moving the focus. The ring inside a busy button is
 //! `aria-hidden`, since the button says `aria-busy`. Checked by axe-core in headless Firefox
 //! on every demo route, both capability variants, light and dark (no moderate, serious or critical
 //! violation).
@@ -23,13 +24,13 @@
 //! use loco_ui::prelude::*;
 //! let ui = Ui::default();
 //! let s = ui.spinner().render().into_string();
-//! assert_eq!(s, r#"<span class="lui-spinner" role="status" aria-label="Loading"></span>"#);
+//! assert_eq!(s, r#"<span class="lui-spinner" role="status"><span class="lui-sr">Loading</span></span>"#);
 //! // The same in `lui!`:
 //! let same = lui! { Spinner; };
 //! assert_eq!(same.into_string(), s);
 //! // Larger, saying what it waits for.
 //! let s = ui.spinner().size(3).label("Loading results").render().into_string();
-//! assert_eq!(s, r#"<span class="lui-spinner" role="status" aria-label="Loading results" data-size="3"></span>"#);
+//! assert_eq!(s, r#"<span class="lui-spinner" role="status" data-size="3"><span class="lui-sr">Loading results</span></span>"#);
 //! assert_eq!(lui! { Spinner size=3 label="Loading results"; }.into_string(), s);
 //! ```
 
@@ -102,7 +103,11 @@ impl<'a> Spinner<'a> {
 impl Render for Spinner<'_> {
     fn render(&self) -> Markup {
         let size = (self.size != Size::S2).then(|| self.size.as_str());
-        html! { span class="lui-spinner" role="status" aria-label=[self.label] data-size=[size] {} }
+        html! {
+            span class="lui-spinner" role="status" data-size=[size] {
+                @if let Some(label) = self.label { span class="lui-sr" { (label) } }
+            }
+        }
     }
 }
 
@@ -132,7 +137,7 @@ mod tests {
         assert_eq!(
             m,
             format!(
-                r#"<span class="lui-spinner" role="status" aria-label="{}"></span>"#,
+                r#"<span class="lui-spinner" role="status"><span class="lui-sr">{}</span></span>"#,
                 ui.text(Text::Loading)
             ),
             "{m}"
@@ -149,7 +154,8 @@ mod tests {
             .render()
             .into_string();
         assert!(
-            m.contains(r#"aria-label="Searching""#) && m.contains(r#"data-size="1""#),
+            m.contains(r#"<span class="lui-sr">Searching</span>"#)
+                && m.contains(r#"data-size="1""#),
             "{m}"
         );
         assert!(

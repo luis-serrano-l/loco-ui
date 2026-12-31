@@ -4059,6 +4059,31 @@ pushed, published or posted without the owner's yes.
   graduate it (reviewer plus browser measurement, as M57 did), move it behind a cargo
   feature, or delete it. auto: the list with a recommendation per builder, the graduations
   and the feature. Yours: which are deleted; nothing is deleted before you answer.
+  Done so far (the box stays open for the deletions): each of the 54 went through
+  `component-reviewer`. Twenty graduated after their findings were fixed: `heading`, `text`,
+  `link`, `kbd`, `code`, `spinner`, `banner`, `steps`, `error_summary`, `description_list`,
+  `checkbox_group`, `number`, `search`, `sidebar`, `app_shell`, `auth_page`, `record_page`,
+  `settings_page`, `list_page`, `error_page`; 66 of 100 are stable. New setters:
+  `ErrorSummary::id`, `RecordPage::id`; renamed: `Search::results_id` to `::aria_controls`.
+  The other 34 are behind a new cargo feature, `unstable`, off by default: module,
+  `Component` variant, CSS and `props()` entry are compiled only with it. The crate
+  depends on itself with the feature as a dev-dependency, so its tests, doctests,
+  snapshots and benches cover them as before; the demo, the `cli` feature and
+  `examples/loco-app` (chart, dashboard block, toggle group) turn it on; `examples/admin`
+  and the scaffold templates use stable builders only and do not. `code` and
+  `popover_card` hold a stable and a beta builder each, so there the gate is on the items
+  (`CodeBlock`, `Popover`). `spec::SPECS` is data and stays whole, so the generated docs
+  list all 100 and mark the beta ones "needs `features = ["unstable"]`". verify.sh and CI
+  run clippy on the library alone, where the feature is off. Kept different: the name is
+  `unstable` and not `extra`, because `cargo-semver-checks` skips a feature of that name,
+  which makes the tool check exactly the stable API. Of the 34, eleven are recommended
+  for deletion and wait in BLOCKED.md: `center`, `spacer`, `hover_card`, `marquee`,
+  `context_menu` and the six showcase blocks (pricing, inbox, invoice, onboarding,
+  billing, schedule). Measured in Firefox by the browser check: no page of the twenty
+  scrolls sideways at 320px in either capability variant, and axe passes in light and dark.
+  One reviewer fix was undone by it: a banner named "Announcement" instead of by its text
+  fails axe's `landmark-unique` with two banners on a page. Not done here: the same in
+  Chrome, which needs `chromedriver`; CI's Chrome job runs it on the next push.
 - [ ] auto, then Yours · A live demo with a real server. The Pages export disables every
   form, so a visitor never sees a round trip. auto: a deployable build of the demo and of
   `examples/loco-app` (Dockerfile, health check, reset of seeded data). Yours: the deploy.

@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `ErrorPage` | `ui.error_page(status: u16)` | beta |
+| `ErrorPage` | `ui.error_page(status: u16)` | stable |
 
 ## Props of `ErrorPage`
 
@@ -38,7 +38,8 @@ It has its own words for 401 (sign in), 403 (no access), 404 (not here), 422 (th
 could not be accepted) and 503 (down for a moment); any other status says something went
 wrong.
 
-**Platform features:** none of its own; the HTTP status is set on the response.
+**Platform features:** none of its own; the HTTP status is set on the response. The look
+follows the shadcn/ui 404 block: a large muted status, a title, a line and one button.
 
 **Accessibility:** the title is the page's `<h1>`; the status number is decorative and
 hidden from assistive tech (the title says it). Checked by axe-core with the demo routes.

@@ -183,11 +183,13 @@ impl<'a> MenuItem<'a> {
     }
 
     /// A heading over the items after it.
+    #[cfg_attr(not(feature = "unstable"), allow(dead_code))] // only the context menu adds one yet
     pub(crate) const fn group(text: &'a str) -> Self {
         Self::new(Kind::Heading, text)
     }
 
     /// A rule between groups.
+    #[cfg_attr(not(feature = "unstable"), allow(dead_code))] // only the context menu adds one yet
     pub(crate) const fn separator() -> Self {
         Self::new(Kind::Separator, "")
     }

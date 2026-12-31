@@ -479,7 +479,7 @@ pub const SPECS: &[ComponentSpec] = &[
     ComponentSpec {
         name: "Error summary",
         module: "error_summary",
-        look: "Radix Themes Callout",
+        look: "shadcn Alert (destructive)",
         responsive: Responsive::Content,
         features: &[
             f("role=\"alert\"", ALWAYS),
@@ -774,8 +774,8 @@ pub const SPECS: &[ComponentSpec] = &[
         module: "sidebar",
         look: "shadcn Sidebar",
         responsive: Responsive::Content,
-        features: &[f("aria-current=\"page\"", ALWAYS)],
-        fallback: "none needed",
+        features: &[f("aria-current=\"page\"", ALWAYS), DETAILS_CONTENT],
+        fallback: "the plain column, with no fold button, without ::details-content",
         needs_js: NeedsJs::Partial("collapsing to an icon rail kept between pages needs script"),
     },
     ComponentSpec {

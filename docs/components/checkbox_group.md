@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `CheckboxGroup` | `ui.checkbox_group(name: &str, legend: &str)` | beta |
+| `CheckboxGroup` | `ui.checkbox_group(name: &str, legend: &str)` | stable |
 
 ## Props of `CheckboxGroup`
 

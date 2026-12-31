@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `PricingPage` | `ui.pricing_page(title: &str)` | beta |
+| `PricingPage` | `ui.pricing_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `PricingPage`
 

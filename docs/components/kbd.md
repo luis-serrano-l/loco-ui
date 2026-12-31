@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Kbd` | `ui.kbd(keys: &str)` | beta |
+| `Kbd` | `ui.kbd(keys: &str)` | stable |
 
 ## Props of `Kbd`
 

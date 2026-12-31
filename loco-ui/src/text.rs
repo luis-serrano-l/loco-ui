@@ -7,7 +7,7 @@
 //!
 //! `ui.text(..)` is also how a component reads its own words: given a
 //! [`Text`](crate::i18n::Text) key it returns the word in the visitor's language, given a
-//! `&str` it returns this builder ([`TextArg`]).
+//! `&str` or a `&String` it returns this builder ([`TextArg`]).
 //!
 //! **Platform features:** `<span>`, `<p>` and `<div>` (baseline 1995); `.truncate()` is
 //! `text-overflow: ellipsis` (Chrome 1, Firefox 7, Safari 1.3) on one line.
@@ -79,6 +79,13 @@ impl TextArg<'_> for i18n::Text {
     }
 }
 
+impl<'a> TextArg<'a> for &'a String {
+    type Output = Text<'a>;
+    fn make(self, ui: &Ui) -> Text<'a> {
+        self.as_str().make(ui)
+    }
+}
+
 impl<'a> TextArg<'a> for &'a str {
     type Output = Text<'a>;
     fn make(self, _: &Ui) -> Text<'a> {
@@ -123,7 +130,7 @@ impl Text<'_> {
     /// Every setter with its kind, arguments, default and the HTML attribute it sets; listed by
     /// [`crate::props()`] and kept in step with the setters by a test.
     pub const PROPS: &'static [Prop] = &[
-        Prop::new("size", PropKind::Value, "size: u8")
+        Prop::new("size", PropKind::Number, "size: u8")
             .default("inherit")
             .doc("Radix's sizes 1–9: 12, 14, 16, 18, 20, 24, 28, 35 or 60px."),
         Prop::new(
@@ -135,7 +142,7 @@ impl Text<'_> {
         .doc("How heavy the letters are."),
         Prop::new("tone", PropKind::Choice { of: Tone::NAMES }, "tone: Tone")
             .default("inherit")
-            .doc("The colour: step 11 of the tone's scale."),
+            .doc("The colour: the tone's text colour; it wins over `.muted()`."),
         Prop::new("as_p", PropKind::Switch, "").doc("A `<p>`: a paragraph of its own."),
         Prop::new("as_div", PropKind::Switch, "")
             .doc("A `<div>`: a block that is not a paragraph (a caption, a cell's second line)."),
@@ -160,7 +167,8 @@ impl<'a> Text<'a> {
         self
     }
 
-    /// The colour: step 11 of the tone's scale (the gray, the brand, ok, warn or danger).
+    /// The colour: the tone's text colour (step 11 of the gray or the brand; ok, warn and
+    /// danger mixed toward the text colour). A tone wins over `.muted()`.
     pub fn tone(mut self, tone: Tone) -> Self {
         self.tone = Some(tone);
         self

@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `AspectRatio` | `ui.aspect_ratio()` | beta |
+| `AspectRatio` | `ui.aspect_ratio()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `AspectRatio`
 

@@ -3043,6 +3043,7 @@ dependencies = [
  "hyper-util",
  "insta",
  "loco-rs",
+ "loco-ui",
  "loco-ui-caps",
  "loco-ui-macros",
  "maud",

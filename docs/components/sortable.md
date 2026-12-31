@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Sortable` | `ui.sortable(label: &str, action: &str)` | beta |
+| `Sortable` | `ui.sortable(label: &str, action: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Sortable`
 

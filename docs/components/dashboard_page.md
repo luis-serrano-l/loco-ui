@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `DashboardPage` | `ui.dashboard_page(title: &str)` | beta |
+| `DashboardPage` | `ui.dashboard_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `DashboardPage`
 

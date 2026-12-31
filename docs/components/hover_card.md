@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `HoverCard` | `ui.hover_card(trigger: &str, body: Markup)` | beta |
+| `HoverCard` | `ui.hover_card(trigger: &str, body: Markup)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `HoverCard`
 

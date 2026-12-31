@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Section` | `ui.section()` | beta |
+| `Section` | `ui.section()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Section`
 

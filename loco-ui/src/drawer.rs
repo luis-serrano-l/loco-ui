@@ -340,7 +340,7 @@ pub const CSS: &str = r#"
 }
 @media (pointer: coarse) { .lui-drawer-panel li a { min-height: var(--lui-hit); } }
 .lui-drawer-panel li a:hover { background: var(--lui-accent); color: var(--lui-on-accent); }
-.lui-drawer-panel li a[aria-current] { background: var(--lui-accent); color: var(--lui-on-accent); font-weight: 500; }
+.lui-drawer-panel li a[aria-current]:not(.lui-sidebar a) { background: var(--lui-accent); color: var(--lui-on-accent); font-weight: 500; }
 .lui-drawer-content { min-width: 0; }
 /* .size(..) and .side(..): the end edge mirrors the start; top and bottom span the width. */
 .lui-drawer-panel[data-size="1"] { --lui-drawer-size: 18rem; }

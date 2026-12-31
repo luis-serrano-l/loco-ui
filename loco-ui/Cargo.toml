@@ -28,8 +28,12 @@ axum = ["http", "dep:axum", "dep:bytes", "dep:serde", "dep:serde_urlencoded", "d
 # `Valid<T>`, a form extractor that reports every bad field (`serde_path_to_error`). Loco's
 # `with-db` (what every app with a database has on) for `Table::paged_from(&PagerMeta)`.
 # The `cargo lui` binary: `toml_edit` for the app's manifest, `serde_json` for `cargo
-# metadata`. The library never uses them.
-cli = ["dep:toml_edit", "dep:serde_json"]
+# metadata`. The library never uses them. `unstable` so `cargo lui add` and `cargo lui info`
+# know the beta builders too: a copied module is the app's own, whatever its status.
+cli = ["dep:toml_edit", "dep:serde_json", "unstable"]
+# The beta builders (`Status::Beta` in `props`): their setters may change in any release, so
+# an app asks for them by name. Off by default; docs/stability.md lists them.
+unstable = []
 loco = ["axum", "dep:loco-rs", "loco-rs/with-db", "dep:async-trait", "dep:serde_path_to_error", "dep:chrono", "dep:serde_json"]
 
 [dependencies]
@@ -51,6 +55,9 @@ serde_json = { version = "1", optional = true }
 toml_edit = { version = "0.25", optional = true }
 
 [dev-dependencies]
+# The tests, doctests and benches cover the beta builders too. A path-only dev-dependency is
+# left out of the published manifest.
+loco-ui = { path = ".", features = ["unstable"] }
 serde.workspace = true
 axum.workspace = true
 tokio.workspace = true

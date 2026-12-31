@@ -257,7 +257,9 @@ impl Render for Number<'_> {
             min: self.min,
             max: self.max,
         };
-        let text = self.value.map(|v| v.to_string());
+        // Ten decimals: what float arithmetic leaves behind (`0.1 + 0.2`) is rounded away,
+        // and no price or quantity is written with more.
+        let text = self.value.map(|v| ((v * 1e10).round() / 1e10).to_string());
         if let Some(t) = &text {
             field.value = t;
         }
@@ -307,7 +309,9 @@ mod tests {
             .value(0.1 + 0.2)
             .render()
             .into_string();
-        assert!(m.contains(r#"value="0.30000000000000004""#), "{m}");
+        assert!(m.contains(r#"value="0.3""#), "{m}");
+        let m = ui.number("qty", "Q").value(2.125).render().into_string();
+        assert!(m.contains(r#"value="2.125""#), "{m}");
     }
 
     #[test]

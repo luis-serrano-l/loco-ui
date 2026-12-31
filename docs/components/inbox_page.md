@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `InboxPage` | `ui.inbox_page(title: &str, href: &str)` | beta |
+| `InboxPage` | `ui.inbox_page(title: &str, href: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `InboxPage`
 

@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Number` | `ui.number(name: &str, label: &str)` | beta |
+| `Number` | `ui.number(name: &str, label: &str)` | stable |
 
 ## Props of `Number`
 

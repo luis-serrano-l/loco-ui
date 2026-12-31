@@ -6,7 +6,9 @@ publish = false
 default-run = "loco_app-cli"
 
 [dependencies]
-loco-ui = { path = "../../loco-ui", features = ["loco"] }
+# `unstable`: the overview uses the chart and the dashboard block, the notes list a toggle
+# group, all three beta.
+loco-ui = { path = "../../loco-ui", features = ["loco", "unstable"] }
 maud = { workspace = true }
 loco-rs = { version = "1.3", default-features = false, features = ["auth", "cli", "with-db", "db-sqlite", "mailer"] }
 migration = { path = "migration" }

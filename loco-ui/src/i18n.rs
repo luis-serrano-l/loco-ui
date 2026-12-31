@@ -468,6 +468,8 @@ pub enum Text {
     TrendDown,
     /// "unchanged": stat: the flat arrow.
     TrendFlat,
+    /// "Show or hide {}": sidebar: the button that folds the navigation to a rail.
+    ShowOrHide,
 }
 
 /// How many texts there are.
@@ -475,7 +477,7 @@ const N: usize = Text::ALL.len();
 
 impl Text {
     /// Every text, in table order.
-    pub const ALL: [Text; 202] = [
+    pub const ALL: [Text; 203] = [
         Text::Next,
         Text::Previous,
         Text::Back,
@@ -678,6 +680,7 @@ impl Text {
         Text::TrendUp,
         Text::TrendDown,
         Text::TrendFlat,
+        Text::ShowOrHide,
     ];
 
     /// The month `number`, 1 to 12 (0 is January, 13 January again).
@@ -913,6 +916,7 @@ const ENGLISH: [&str; N] = [
     "up",
     "down",
     "unchanged",
+    "Show or hide {}",
 ];
 
 /// Which way a language's text runs: `<html dir>`.

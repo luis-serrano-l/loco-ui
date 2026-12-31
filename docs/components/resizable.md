@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Resizable` | `ui.resizable(label: &str)` | beta |
+| `Resizable` | `ui.resizable(label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Resizable`
 

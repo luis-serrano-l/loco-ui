@@ -462,7 +462,7 @@ fn number(ui: &Ui) -> Markup {
     }
 }
 
-/// Notes searched through a GET form in a swap root, the results named by `results_id`.
+/// Notes searched through a GET form in a swap root, the results named by `aria_controls`.
 fn search(ui: &Ui) -> Markup {
     const NOTES: [&str; 6] = [
         "Rust ownership, briefly",
@@ -480,7 +480,7 @@ fn search(ui: &Ui) -> Markup {
     lui! {
         div id="notes-search" data-lui="swap" class="lui-stack" {
             // code: /search
-            Search("find", "Search notes") results_id="notes" placeholder="Search notes";
+            Search("find", "Search notes") aria_controls="notes" placeholder="Search notes";
             // end code
             ul id="notes" aria-live="polite" { @for n in &found { li { (n) } } }
             @if found.is_empty() { p class="lui-note" { "No notes match." } }

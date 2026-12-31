@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Center` | `ui.center()` | beta |
+| `Center` | `ui.center()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Center`
 

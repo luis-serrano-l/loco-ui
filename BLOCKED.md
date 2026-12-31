@@ -9,6 +9,29 @@ release commit by the M47 to M54 batch, not pushed):
    commands under "The publish itself" below.
 2. Posting the announcement (M26) and asking Loco for a link (M29), both after the publish.
 3. Filing the Blitz and browser gaps that FINDINGS marks "the owner files it".
+4. Which beta builders are deleted (M58, box 3), asked on 2026-12-31, below.
+
+## Which beta builders are deleted? (M58, box 3), open
+
+All 54 beta builders were reviewed. Twenty are now stable and the other 34 are behind the
+`unstable` feature, so nothing here blocks a release; the question is only what leaves the
+crate. Nothing is deleted until you answer. My recommendation, eleven of the 34:
+
+- `center`, `spacer`: one CSS declaration each, which `ui.stack` and `ui.cluster` already
+  set. Delete.
+- `hover_card`: hover only, so nothing on a touch screen or from the keyboard beyond what
+  `popover` does. Delete.
+- `marquee`: decoration; the only builder whose point is motion. Delete.
+- `context_menu`: without script it is a `<details>` beside the target, which is `menu`.
+  Delete, or later a setter on `Menu` for the right-click part.
+- The six showcase blocks, `pricing_page`, `inbox_page`, `invoice_page`, `onboarding_page`,
+  `billing_page`, `schedule_page`: each is one page of one app, with its words written in.
+  Either delete them, or take them out of the crate's API and keep them as pages that
+  `cargo lui add` copies into an app, which is what I recommend.
+
+The other 23 stay behind the feature until each is used in an example and passes the
+review. Answer per line (delete, keep behind the feature, or copy-only for the blocks) and
+I close the box.
 
 ## Name, license and repository (M13, box 1), answered
 

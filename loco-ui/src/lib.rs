@@ -56,26 +56,34 @@
 
 pub mod accordion;
 pub mod alert;
+#[cfg(feature = "unstable")]
 pub mod aspect_ratio;
 pub mod avatar;
 pub mod badge;
 pub mod banner;
+#[cfg(feature = "unstable")]
 pub mod blockquote;
 pub mod blocks;
 pub mod breadcrumbs;
 pub mod button;
 pub mod calendar;
 pub mod card;
+#[cfg(feature = "unstable")]
 pub mod carousel;
+#[cfg(feature = "unstable")]
 pub mod center;
+#[cfg(feature = "unstable")]
 pub mod chart;
 pub mod checkbox_group;
 pub mod cluster;
 pub mod code;
+#[cfg(feature = "unstable")]
 pub mod collapsible;
 pub mod color;
 pub mod combobox;
+#[cfg(feature = "unstable")]
 pub mod container;
+#[cfg(feature = "unstable")]
 pub mod context_menu;
 pub mod cookie;
 pub mod counter;
@@ -90,12 +98,16 @@ pub mod flash;
 pub mod form;
 pub mod grid;
 pub mod heading;
+#[cfg(feature = "unstable")]
 pub mod hover_card;
 pub mod i18n;
 pub mod icon;
+#[cfg(feature = "unstable")]
 pub mod indicator;
 pub mod input;
+#[cfg(feature = "unstable")]
 pub mod input_otp;
+#[cfg(feature = "unstable")]
 pub mod inset;
 pub mod kanban;
 pub mod kbd;
@@ -103,8 +115,10 @@ pub mod layout;
 pub mod link;
 #[cfg(feature = "loco")]
 pub mod loco;
+#[cfg(feature = "unstable")]
 pub mod marquee;
 pub mod meter;
+#[cfg(feature = "unstable")]
 pub mod nav_menu;
 pub mod number;
 mod oklch;
@@ -117,20 +131,27 @@ pub mod popover_card;
 pub mod posted;
 pub mod progress;
 pub mod props;
+#[cfg(feature = "unstable")]
 pub mod prose;
 pub mod range;
+#[cfg(feature = "unstable")]
 pub mod rating;
+#[cfg(feature = "unstable")]
 pub mod resizable;
 #[cfg(feature = "axum")]
 pub mod saved;
+#[cfg(feature = "unstable")]
 pub mod scroll_area;
 pub mod search;
+#[cfg(feature = "unstable")]
 pub mod section;
 pub mod select;
 pub mod separator;
 pub mod sidebar;
 pub mod skeleton;
+#[cfg(feature = "unstable")]
 pub mod sortable;
+#[cfg(feature = "unstable")]
 pub mod spacer;
 pub mod spec;
 pub mod spinner;
@@ -143,13 +164,17 @@ pub mod steps;
 pub mod stream;
 pub mod table;
 pub mod tabs;
+#[cfg(feature = "unstable")]
 pub mod tag_input;
 pub mod text;
 pub mod theme;
+#[cfg(feature = "unstable")]
 pub mod timeline;
 pub mod toast;
+#[cfg(feature = "unstable")]
 pub mod toggle_group;
 pub mod tooltip;
+#[cfg(feature = "unstable")]
 pub mod tree;
 pub mod ui;
 pub mod upload;
@@ -329,7 +354,7 @@ fn layered(components: &[&str], blocks: &[&str]) -> String {
 /// inlines this once per page, or links it as `/lui.css` with `Page::linked_stylesheet`.
 pub fn stylesheet() -> &'static str {
     static CSS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    CSS.get_or_init(|| layered(COMPONENT_CSS, &blocks::CSS))
+    CSS.get_or_init(|| layered(COMPONENT_CSS, blocks::CSS))
 }
 
 /// The stylesheet with only `components`' CSS, plus the reset, the tokens, the layout and
@@ -367,7 +392,7 @@ pub(crate) fn subset_sheet(components: &[Component]) -> &'static &'static str {
             .map(|c| c.css())
             .collect();
         let blocks: &[&str] = if key & bit(&Component::Blocks) != 0 {
-            &blocks::CSS
+            blocks::CSS
         } else {
             &[]
         };
@@ -399,6 +424,7 @@ pub enum Component {
     DatePicker,
     Upload,
     Kanban,
+    #[cfg(feature = "unstable")]
     Sortable,
     Tooltip,
     Alert,
@@ -428,15 +454,21 @@ pub enum Component {
     Skeleton,
     EmptyState,
     Stat,
+    #[cfg(feature = "unstable")]
     Chart,
     Sidebar,
+    #[cfg(feature = "unstable")]
     NavMenu,
     DescriptionList,
+    #[cfg(feature = "unstable")]
     ToggleGroup,
+    #[cfg(feature = "unstable")]
     ContextMenu,
+    #[cfg(feature = "unstable")]
     InputOtp,
     Drawer,
     Palette,
+    #[cfg(feature = "unstable")]
     Marquee,
     /// The shared `data-radius` rules of [`variant`].
     Variant,
@@ -445,31 +477,49 @@ pub enum Component {
     Link,
     Kbd,
     Code,
+    #[cfg(feature = "unstable")]
     Blockquote,
+    #[cfg(feature = "unstable")]
     Prose,
+    #[cfg(feature = "unstable")]
     Container,
+    #[cfg(feature = "unstable")]
     Section,
+    #[cfg(feature = "unstable")]
     Inset,
+    #[cfg(feature = "unstable")]
     AspectRatio,
+    #[cfg(feature = "unstable")]
     ScrollArea,
+    #[cfg(feature = "unstable")]
     Center,
+    #[cfg(feature = "unstable")]
     Spacer,
     Spinner,
+    #[cfg(feature = "unstable")]
     Indicator,
     Banner,
     PopoverCard,
+    #[cfg(feature = "unstable")]
     Carousel,
     Pagination,
     Steps,
+    #[cfg(feature = "unstable")]
     Timeline,
+    #[cfg(feature = "unstable")]
     Tree,
+    #[cfg(feature = "unstable")]
     Collapsible,
+    #[cfg(feature = "unstable")]
     HoverCard,
     CheckboxGroup,
     Number,
     Search,
+    #[cfg(feature = "unstable")]
     Rating,
+    #[cfg(feature = "unstable")]
     TagInput,
+    #[cfg(feature = "unstable")]
     Resizable,
     Blocks,
 }
@@ -492,6 +542,7 @@ impl Component {
         Component::DatePicker,
         Component::Upload,
         Component::Kanban,
+        #[cfg(feature = "unstable")]
         Component::Sortable,
         Component::Tooltip,
         Component::Alert,
@@ -521,15 +572,21 @@ impl Component {
         Component::Skeleton,
         Component::EmptyState,
         Component::Stat,
+        #[cfg(feature = "unstable")]
         Component::Chart,
         Component::Sidebar,
+        #[cfg(feature = "unstable")]
         Component::NavMenu,
         Component::DescriptionList,
+        #[cfg(feature = "unstable")]
         Component::ToggleGroup,
+        #[cfg(feature = "unstable")]
         Component::ContextMenu,
+        #[cfg(feature = "unstable")]
         Component::InputOtp,
         Component::Drawer,
         Component::Palette,
+        #[cfg(feature = "unstable")]
         Component::Marquee,
         Component::Variant,
         Component::Heading,
@@ -537,31 +594,49 @@ impl Component {
         Component::Link,
         Component::Kbd,
         Component::Code,
+        #[cfg(feature = "unstable")]
         Component::Blockquote,
+        #[cfg(feature = "unstable")]
         Component::Prose,
+        #[cfg(feature = "unstable")]
         Component::Container,
+        #[cfg(feature = "unstable")]
         Component::Section,
+        #[cfg(feature = "unstable")]
         Component::Inset,
+        #[cfg(feature = "unstable")]
         Component::AspectRatio,
+        #[cfg(feature = "unstable")]
         Component::ScrollArea,
+        #[cfg(feature = "unstable")]
         Component::Center,
+        #[cfg(feature = "unstable")]
         Component::Spacer,
         Component::Spinner,
+        #[cfg(feature = "unstable")]
         Component::Indicator,
         Component::Banner,
         Component::PopoverCard,
+        #[cfg(feature = "unstable")]
         Component::Carousel,
         Component::Pagination,
         Component::Steps,
+        #[cfg(feature = "unstable")]
         Component::Timeline,
+        #[cfg(feature = "unstable")]
         Component::Tree,
+        #[cfg(feature = "unstable")]
         Component::Collapsible,
+        #[cfg(feature = "unstable")]
         Component::HoverCard,
         Component::CheckboxGroup,
         Component::Number,
         Component::Search,
+        #[cfg(feature = "unstable")]
         Component::Rating,
+        #[cfg(feature = "unstable")]
         Component::TagInput,
+        #[cfg(feature = "unstable")]
         Component::Resizable,
         Component::Blocks,
     ];
@@ -580,6 +655,9 @@ impl Component {
         Component::Split,
         // The busy button's ring.
         Component::Spinner,
+        // The type scale and weights, which Heading reads from Text's rules.
+        Component::Text,
+        Component::Heading,
     ];
 
     /// This component's `CSS`: empty for `Blocks` (its parts are `blocks::CSS`) and for
@@ -601,6 +679,7 @@ impl Component {
             Component::DatePicker => date_picker::CSS,
             Component::Upload => upload::CSS,
             Component::Kanban => kanban::CSS,
+            #[cfg(feature = "unstable")]
             Component::Sortable => sortable::CSS,
             Component::Tooltip => tooltip::CSS,
             Component::Alert => alert::CSS,
@@ -633,15 +712,21 @@ impl Component {
             Component::Skeleton => skeleton::CSS,
             Component::EmptyState => empty_state::CSS,
             Component::Stat => stat::CSS,
+            #[cfg(feature = "unstable")]
             Component::Chart => chart::CSS,
             Component::Sidebar => sidebar::CSS,
+            #[cfg(feature = "unstable")]
             Component::NavMenu => nav_menu::CSS,
             Component::DescriptionList => description_list::CSS,
+            #[cfg(feature = "unstable")]
             Component::ToggleGroup => toggle_group::CSS,
+            #[cfg(feature = "unstable")]
             Component::ContextMenu => context_menu::CSS,
+            #[cfg(feature = "unstable")]
             Component::InputOtp => input_otp::CSS,
             Component::Drawer => drawer::CSS,
             Component::Palette => palette::CSS,
+            #[cfg(feature = "unstable")]
             Component::Marquee => marquee::CSS,
             Component::Variant => variant::CSS,
             Component::Heading => heading::CSS,
@@ -649,31 +734,49 @@ impl Component {
             Component::Link => link::CSS,
             Component::Kbd => kbd::CSS,
             Component::Code => code::CSS,
+            #[cfg(feature = "unstable")]
             Component::Blockquote => blockquote::CSS,
+            #[cfg(feature = "unstable")]
             Component::Prose => prose::CSS,
+            #[cfg(feature = "unstable")]
             Component::Container => container::CSS,
+            #[cfg(feature = "unstable")]
             Component::Section => section::CSS,
+            #[cfg(feature = "unstable")]
             Component::Inset => inset::CSS,
+            #[cfg(feature = "unstable")]
             Component::AspectRatio => aspect_ratio::CSS,
+            #[cfg(feature = "unstable")]
             Component::ScrollArea => scroll_area::CSS,
+            #[cfg(feature = "unstable")]
             Component::Center => center::CSS,
+            #[cfg(feature = "unstable")]
             Component::Spacer => spacer::CSS,
             Component::Spinner => spinner::CSS,
+            #[cfg(feature = "unstable")]
             Component::Indicator => indicator::CSS,
             Component::Banner => banner::CSS,
             Component::PopoverCard => popover_card::CSS,
+            #[cfg(feature = "unstable")]
             Component::Carousel => carousel::CSS,
             Component::Pagination => pagination::CSS,
             Component::Steps => steps::CSS,
+            #[cfg(feature = "unstable")]
             Component::Timeline => timeline::CSS,
+            #[cfg(feature = "unstable")]
             Component::Tree => tree::CSS,
+            #[cfg(feature = "unstable")]
             Component::Collapsible => collapsible::CSS,
+            #[cfg(feature = "unstable")]
             Component::HoverCard => hover_card::CSS,
             Component::CheckboxGroup => checkbox_group::CSS,
             Component::Number => number::CSS,
             Component::Search => search::CSS,
+            #[cfg(feature = "unstable")]
             Component::Rating => rating::CSS,
+            #[cfg(feature = "unstable")]
             Component::TagInput => tag_input::CSS,
+            #[cfg(feature = "unstable")]
             Component::Resizable => resizable::CSS,
             Component::Blocks => "",
         }
@@ -758,6 +861,7 @@ pub const COMPONENT_CSS: &[&str] = &[
     date_picker::CSS,
     upload::CSS,
     kanban::CSS,
+    #[cfg(feature = "unstable")]
     sortable::CSS,
     tooltip::CSS,
     alert::CSS,
@@ -788,15 +892,21 @@ pub const COMPONENT_CSS: &[&str] = &[
     skeleton::CSS,
     empty_state::CSS,
     stat::CSS,
+    #[cfg(feature = "unstable")]
     chart::CSS,
     sidebar::CSS,
+    #[cfg(feature = "unstable")]
     nav_menu::CSS,
     description_list::CSS,
+    #[cfg(feature = "unstable")]
     toggle_group::CSS,
+    #[cfg(feature = "unstable")]
     context_menu::CSS,
+    #[cfg(feature = "unstable")]
     input_otp::CSS,
     drawer::CSS,
     palette::CSS,
+    #[cfg(feature = "unstable")]
     marquee::CSS,
     variant::CSS,
     heading::CSS,
@@ -804,31 +914,49 @@ pub const COMPONENT_CSS: &[&str] = &[
     link::CSS,
     kbd::CSS,
     code::CSS,
+    #[cfg(feature = "unstable")]
     blockquote::CSS,
+    #[cfg(feature = "unstable")]
     prose::CSS,
+    #[cfg(feature = "unstable")]
     container::CSS,
+    #[cfg(feature = "unstable")]
     section::CSS,
+    #[cfg(feature = "unstable")]
     inset::CSS,
+    #[cfg(feature = "unstable")]
     aspect_ratio::CSS,
+    #[cfg(feature = "unstable")]
     scroll_area::CSS,
+    #[cfg(feature = "unstable")]
     center::CSS,
+    #[cfg(feature = "unstable")]
     spacer::CSS,
     spinner::CSS,
+    #[cfg(feature = "unstable")]
     indicator::CSS,
     banner::CSS,
     popover_card::CSS,
+    #[cfg(feature = "unstable")]
     carousel::CSS,
     pagination::CSS,
     steps::CSS,
+    #[cfg(feature = "unstable")]
     timeline::CSS,
+    #[cfg(feature = "unstable")]
     tree::CSS,
+    #[cfg(feature = "unstable")]
     collapsible::CSS,
+    #[cfg(feature = "unstable")]
     hover_card::CSS,
     checkbox_group::CSS,
     number::CSS,
     search::CSS,
+    #[cfg(feature = "unstable")]
     rating::CSS,
+    #[cfg(feature = "unstable")]
     tag_input::CSS,
+    #[cfg(feature = "unstable")]
     resizable::CSS,
 ];
 
@@ -1794,10 +1922,6 @@ mod tests {
         (
             "Rating::value",
             "the score to check, as every field's `.value(..)`",
-        ),
-        (
-            "Search::results_id",
-            "names the results by their id; `aria-controls` is how it says so",
         ),
         (
             "TagInput::action",
@@ -3412,6 +3536,18 @@ mod tests {
                 ui.record_page("R").back("/rs").render(),
             ]
         }),
+        ("RecordPage", "id", |ui| {
+            [
+                ui.record_page("R").delete("/r/delete").render(),
+                ui.record_page("R").delete("/r/delete").id("x").render(),
+            ]
+        }),
+        ("ErrorSummary", "id", |ui| {
+            [
+                ui.error_summary(&[("a", "A is needed")]).render(),
+                ui.error_summary(&[("a", "A is needed")]).id("x").render(),
+            ]
+        }),
         ("ContextMenu", "action", |ui| {
             [
                 ui.context_menu("C").link("A", "/a").render(),
@@ -3708,10 +3844,10 @@ mod tests {
                 ui.search("q", "Q").placeholder("Find").render(),
             ]
         }),
-        ("Search", "results_id", |ui| {
+        ("Search", "aria_controls", |ui| {
             [
                 ui.search("q", "Q").render(),
-                ui.search("q", "Q").results_id("r").render(),
+                ui.search("q", "Q").aria_controls("r").render(),
             ]
         }),
         ("Search", "id", |ui| {

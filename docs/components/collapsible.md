@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Collapsible` | `ui.collapsible(trigger: &str, body: Markup)` | beta |
+| `Collapsible` | `ui.collapsible(trigger: &str, body: Markup)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Collapsible`
 

@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `InputOtp` | `ui.input_otp(name: &str, label: &str)` | beta |
+| `InputOtp` | `ui.input_otp(name: &str, label: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `InputOtp`
 

@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `SchedulePage` | `ui.schedule_page(title: &str)` | beta |
+| `SchedulePage` | `ui.schedule_page(title: &str)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `SchedulePage`
 

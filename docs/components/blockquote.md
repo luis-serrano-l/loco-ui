@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Blockquote` | `ui.blockquote()` | beta |
+| `Blockquote` | `ui.blockquote()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Blockquote`
 

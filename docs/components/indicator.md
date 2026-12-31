@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Indicator` | `ui.indicator(count: u64)` | beta |
+| `Indicator` | `ui.indicator(count: u64)` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Indicator`
 

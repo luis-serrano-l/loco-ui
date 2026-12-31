@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Timeline` | `ui.timeline()` | beta |
+| `Timeline` | `ui.timeline()` | beta: needs `features = ["unstable"]` |
 
 ## Props of `Timeline`
 

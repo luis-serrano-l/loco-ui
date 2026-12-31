@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `Steps` | `ui.steps()` | beta |
+| `Steps` | `ui.steps()` | stable |
 
 ## Props of `Steps`
 

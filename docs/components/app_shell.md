@@ -6,7 +6,7 @@
 
 | `lui!` | Constructor | Status |
 |---|---|---|
-| `AppShell` | `ui.app_shell(name: &str)` | beta |
+| `AppShell` | `ui.app_shell(name: &str)` | stable |
 
 ## Props of `AppShell`
 

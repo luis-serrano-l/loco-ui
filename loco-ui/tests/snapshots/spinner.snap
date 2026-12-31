@@ -2,9 +2,11 @@
 source: loco-ui/tests/snapshots.rs
 ---
 caps: all
-<span class="lui-spinner" role="status" aria-label="Loading results" data-size="3">
+<span class="lui-spinner" role="status" data-size="3">
+<span class="lui-sr">Loading results</span>
 </span>
 
 caps: none
-<span class="lui-spinner" role="status" aria-label="Loading results" data-size="3">
+<span class="lui-spinner" role="status" data-size="3">
+<span class="lui-sr">Loading results</span>
 </span>

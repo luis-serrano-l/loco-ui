@@ -4,7 +4,7 @@ source: loco-ui/tests/snapshots.rs
 caps: all
 <div class="lui-record">
 <div class="lui-record-head">
-<h1>Invoice 42</h1>
+<h1 class="lui-record-title">Invoice 42</h1>
 <div class="lui-record-actions">
 <a class="lui-button" href="/invoices/42/edit">Edit</a>
 <div class="lui-dialog lui-dialog-danger">
@@ -48,7 +48,7 @@ caps: all
 caps: none
 <div class="lui-record">
 <div class="lui-record-head">
-<h1>Invoice 42</h1>
+<h1 class="lui-record-title">Invoice 42</h1>
 <div class="lui-record-actions">
 <a class="lui-button" href="/invoices/42/edit">Edit</a>
 <div class="lui-dialog lui-dialog-danger">

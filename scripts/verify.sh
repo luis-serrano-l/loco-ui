@@ -21,6 +21,9 @@ cargo fmt --all --check
 
 echo "== clippy (deny warnings)"
 cargo clippy --workspace --all-targets -- -D warnings
+# The tests turn the `unstable` feature on (a dev-dependency of the crate on itself), so the
+# library as an app gets it by default, with the beta builders compiled out, is checked alone.
+cargo clippy -p loco-ui --lib -- -D warnings
 
 if $full; then
   echo "== tests (unit, doc, only-one-script, conformance, snapshots, Blitz layout + screenshots)"

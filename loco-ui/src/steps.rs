@@ -189,7 +189,8 @@ impl Render for Steps<'_> {
                     @let class = match (s.state, s.error) {
                         (State::Current, true) => "lui-steps-current lui-steps-error",
                         (State::Current, false) => "lui-steps-current",
-                        (State::Done, _) => "lui-steps-done",
+                        (State::Done, true) => "lui-steps-done lui-steps-error",
+                        (State::Done, false) => "lui-steps-done",
                         (State::Todo, true) => "lui-steps-error",
                         (State::Todo, false) => "",
                     };

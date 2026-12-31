@@ -12,8 +12,10 @@
 //! route in [`crate::enhance::router`] (Loco's initializer mounts it too); another server
 //! answers it with [`dismiss_cookie`].
 //!
-//! **Accessibility:** a complementary landmark named by its text; the close button is named
-//! "Dismiss: &lt;text&gt;". Checked by axe-core in headless Firefox on every demo route, both
+//! **Accessibility:** a complementary landmark named by its text, so two banners on a
+//! page are two landmarks with two names; the close button is named "Dismiss: &lt;text&gt;". The id it is dismissed under
+//! comes from `.id(..)` or the text, with anything but ASCII letters, digits and `-` written
+//! as its code point, so a banner in any language can be closed. Checked by axe-core in headless Firefox on every demo route, both
 //! capability variants, light and dark (no moderate, serious or critical violation).
 //!
 //! **What it does not do without script:** close in place: closing is a round trip (with the
@@ -62,6 +64,25 @@ pub fn dismiss_cookie(id: &str, secure: bool) -> Option<String> {
             .secure(secure)
             .to_string()
     })
+}
+
+/// The id a banner or an alert is dismissed under, from its `.id(..)` or its text: letters
+/// and digits of ASCII and `-` stay, any other character becomes its code point in hex
+/// (`_` is `-5f-`, `ó` is `-f3-`), so [`dismiss_cookie`] accepts it in every language.
+/// Text with nothing to keep is `x`.
+pub(crate) fn dismiss_id(key: &str) -> String {
+    use std::fmt::Write;
+    let mut id = String::new();
+    for c in slug(key).chars() {
+        if c.is_ascii_alphanumeric() || c == '-' {
+            id.push(c);
+        } else {
+            // Writing to a String cannot fail.
+            let _ = write!(id, "-{:x}-", u32::from(c));
+        }
+    }
+    let id = id.trim_matches('-');
+    if id.is_empty() { "x".into() } else { id.into() }
 }
 
 /// The close form of a banner or an alert: the id and the page to come back to, and an icon
@@ -157,10 +178,7 @@ impl<'a> Banner<'a> {
 impl Render for Banner<'_> {
     fn render(&self) -> Markup {
         let ui = self.ui;
-        let id = self.id.map_or_else(
-            || slug(self.text).trim_matches('-').to_string(),
-            str::to_string,
-        );
+        let id = dismiss_id(self.id.unwrap_or(self.text));
         if self.dismiss && ui.dismissed(&id) {
             return Markup::default();
         }
@@ -225,7 +243,7 @@ pub const CSS: &str = r#"
 .lui-banner-link { color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
 .lui-banner-link:hover { text-decoration-thickness: 2px; }
 .lui-banner-link > .lui-icon { width: 1rem; height: 1rem; margin-inline-start: var(--lui-space-1); vertical-align: -0.1875rem; }
-.lui-banner-dismiss { margin: -0.25rem -0.5rem -0.25rem 0; }
+.lui-banner-dismiss { margin-block: -0.25rem; margin-inline: 0 -0.5rem; }
 .lui-banner-dismiss .lui-button { color: inherit; }
 .lui-banner-dismiss .lui-button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 /* A 44px hit area on touch: inline padding grows the target, not the line. */
@@ -244,6 +262,20 @@ mod tests {
         assert!(c.starts_with("lui-dismiss-v2-is-out=1; Path=/; Max-Age=31536000"));
         assert_eq!(dismiss_cookie("a; Path=/x", false), None);
         assert_eq!(dismiss_cookie("", false), None);
+    }
+
+    #[test]
+    fn every_text_gives_an_id_the_cookie_takes() {
+        for (text, id) in [
+            ("v2 is out", "v2-is-out"),
+            ("Versión 2", "versi-f3-n-2"),
+            ("v2_news", "v2-5f-news"),
+            ("!!!", "x"),
+        ] {
+            assert_eq!(dismiss_id(text), id);
+            assert!(dismiss_cookie(&dismiss_id(text), false).is_some(), "{text}");
+        }
+        assert_ne!(dismiss_id("設定"), dismiss_id("請求"));
     }
 
     #[test]
