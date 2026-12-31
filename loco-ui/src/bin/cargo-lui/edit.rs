@@ -179,9 +179,50 @@ pub fn add_dependency(contents: &str, name: &str, value: &str) -> Result<String,
     Ok(doc.to_string())
 }
 
+/// Move the `rev` of the dependency `name` to `rev` when it is a dependency on `git` pinned
+/// to another commit, which is what an older `cargo lui install` wrote. A path, a version, a
+/// branch or another repository is the owner's choice and stays.
+pub fn pin_dependency(contents: &str, name: &str, git: &str, rev: &str) -> Result<String, String> {
+    let mut doc: DocumentMut = contents.parse().map_err(|e| format!("{e}"))?;
+    let Some(dep) = doc
+        .get_mut("dependencies")
+        .and_then(Item::as_table_like_mut)
+        .and_then(|deps| deps.get_mut(name))
+        .and_then(Item::as_table_like_mut)
+    else {
+        return Ok(contents.to_string());
+    };
+    let from_git = dep.get("git").and_then(Item::as_str) == Some(git);
+    match dep.get("rev").and_then(Item::as_str) {
+        Some(old) if from_git && old != rev => {
+            dep.insert("rev", toml_edit::value(rev));
+            Ok(doc.to_string())
+        }
+        _ => Ok(contents.to_string()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_older_pin_moves_and_the_owners_choice_stays() {
+        let git = "https://example.test/ui";
+        let old = "[dependencies]\nloco-ui = { git = \"https://example.test/ui\", rev = \"aaa\", features = [\"loco\"] } # ui\n";
+        let new = pin_dependency(old, "loco-ui", git, "bbb").unwrap();
+        assert_eq!(new, old.replace("aaa", "bbb"));
+        assert_eq!(pin_dependency(&new, "loco-ui", git, "bbb").unwrap(), new);
+        for kept in [
+            "[dependencies]\nloco-ui = { path = \"../ui\" }\n",
+            "[dependencies]\nloco-ui = \"0.2\"\n",
+            "[dependencies]\nloco-ui = { git = \"https://example.test/ui\", branch = \"main\" }\n",
+            "[dependencies]\nloco-ui = { git = \"https://example.test/fork\", rev = \"aaa\" }\n",
+            "[dependencies]\nmaud = \"0.27\"\n",
+        ] {
+            assert_eq!(pin_dependency(kept, "loco-ui", git, "bbb").unwrap(), kept);
+        }
+    }
 
     #[test]
     fn the_initializer_goes_first_once() {

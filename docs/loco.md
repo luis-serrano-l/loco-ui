@@ -33,6 +33,28 @@ cargo lui install            # in the app's directory, or `cargo lui install pat
 cargo lui --help             # every command
 ```
 
+### Upgrading
+
+Install the newer `cargo-lui` (the `cargo install` line above, with `--force`) and run
+`cargo lui install` again, and `cargo lui auth` if the app has the account pages.
+`--dry-run` first shows what it would do. For each file the installer owns (the two scaffold
+templates, `src/views/layout.rs`, `src/views/look.rs`, `src/controllers/account.rs`,
+`src/views/account.rs`):
+
+| It prints | When | What happens |
+|---|---|---|
+| `upgraded` | the file is still as an older version wrote it | replaced by the new one |
+| `kept` | you edited it | left alone; `--force` replaces it, `git diff` then shows what you lose |
+| `unchanged` | it is already the new one | nothing |
+
+It knows an untouched file by `.cargo-lui` in the app's root: a line per file with a hash
+of what was written. Commit it. An app installed before that file existed is recognised
+from the hashes of every past template, which the installer carries. The `loco-ui` line in
+`Cargo.toml` moves to the installer's commit when it is the git pin `install` wrote; a
+path, a version or a branch you set stays. Lines already added to `src/app.rs` and the
+`mod.rs` files are not touched again, and code a scaffold generated earlier is yours: it
+is never rewritten, so read the [changelog](../CHANGELOG.md)'s Breaking entries for it.
+
 `loco-ui/tests/install.rs` runs it on a fresh `loco new` app and builds the result. By hand,
 the same steps are the rest of this page:
 

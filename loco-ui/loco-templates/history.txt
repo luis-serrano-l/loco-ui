@@ -1,0 +1,40 @@
+# Every version of the files `cargo lui install` and `cargo lui auth` write, as a hash
+# (FNV-1a, 64 bits, over the text with LF line ends) and the template's path here. An app
+# installed before the installer kept a record (`.cargo-lui`, M58) is upgraded by it: a file
+# whose hash is listed was never edited, so a newer template may replace it.
+# A test fails when a template's current hash is missing: add the line it prints.
+1fb651f65b471903 scaffold/api/controller.t
+ec894d19a1952600 scaffold/api/controller.t
+624e9dea5ea3393e scaffold/api/controller.t
+0664714aa0a41a5f scaffold/api/controller.t
+17f607ef5da6e602 scaffold/api/controller.t
+3f4edbfdc7e25337 scaffold/api/controller.t
+78702aa2ab720a8f scaffold/api/controller.t
+d90130471ba656ac scaffold/api/controller.t
+77569e9a6d36c276 scaffold/api/controller.t
+c3f4aa6d5990c06f scaffold/api/controller.t
+129bab57bfcb09a6 scaffold/api/dto.t
+add4efab1ff5ac85 scaffold/api/dto.t
+9fc51cfcd012e53f scaffold/api/dto.t
+1800ac5a4a3ce041 scaffold/api/dto.t
+357b217ac3f847cc scaffold/api/dto.t
+e82bb106dd9fe744 scaffold/api/dto.t
+d9e379eef4bda56a scaffold/api/dto.t
+99060313c6d956bd scaffold/api/dto.t
+cb6ea7c5eda8a1b7 scaffold/api/dto.t
+2e8fdc01516ee513 scaffold/api/dto.t
+5c563fe0439b2727 scaffold/api/dto.t
+96b2cfc391307cd3 scaffold/api/dto.t
+3fdc50dc87a6a767 auth/controller.rs
+4f8d594d520c4e3b auth/controller.rs
+110dc2507efe7544 auth/controller.rs
+e49333252d025066 auth/controller.rs
+f0939046a4747e16 auth/controller.rs
+2101bae93fa28c5b auth/controller.rs
+5de1c79fb7f0e28d auth/views.rs
+e19c66c2f9884131 auth/views.rs
+00144beb731f3de4 auth/views.rs
+89ec68139f6bb066 auth/views.rs
+8b42818dd6162a2f auth/views.rs
+c0fe796484c4e7dc install/layout.rs
+c234bdb7255c7098 install/look.rs

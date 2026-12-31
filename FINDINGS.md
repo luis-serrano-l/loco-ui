@@ -1432,6 +1432,35 @@ gaps found, and what came of them:
   `docs/screen-reader.md` is the script; until its "What was run" table has a row, no
   claim about NVDA or VoiceOver is made anywhere. Tabs are links with `aria-current`, not
   ARIA tabs, so a reader says "link, current", which the script states as expected.
+- **`firefox --headless --screenshot` hangs; a WebDriver window stops at 500px.** The
+  one-shot screenshot flag never returned on the development machine (Firefox 162, a snap),
+  so M57 measured instead of looking. `scripts/look-shot.mjs` drives geckodriver. Set
+  Window Rect answers 500 for any narrower width, with or without `--width` on the
+  command line and whatever `layout.css.devPixelsPerPx` says; WebDriver BiDi's
+  `browsingContext.setViewport` sets a 420px viewport, and media and container queries
+  see it. It needs node 22 (the built-in `WebSocket`).
+- **What the look check on the twenty left as it is** (2026-12-31, Firefox, light and dark,
+  1280, 768 and 420). Against Radix Themes: controls 36px for 32px and 16px side padding
+  for 12px; the warn soft button is a duller tint than Radix orange; a badge's tint is
+  one step off the soft button's, dimmer in dark (4.8:1); the solid danger button turns
+  salmon with dark text in dark; table header labels are muted, not ink; sort headers
+  show no arrow until sorted; body rows are 49px for 41px (the row menu button sets it);
+  the stat grid at 768 is 3 + 1; the vertical tabs' bar is ink where the underline's is
+  the brand colour. Placeholder contrast is 3.6:1 light and 4.15:1 dark, the same grey
+  as Radix's. Off the list: overlapping avatars cover the end of each other's initials,
+  and a range's last tick sits 2px past its track. None is a defect of layout; each is a
+  change of look, which `docs/stability.md` keeps for a minor release.
+- **A still cannot show** hover, focus, an open menu, a toast (it exists only after a
+  post) or a modal dialog: `/dialog?dialog=confirm` is the server-opened dialog, which
+  sits in the flow with no backdrop by design. Those are covered by the browser check's
+  assertions, not by eye.
+- **An installer cannot tell its own old file from an edited one without a record.** Both
+  differ from the new template. `cargo lui` keeps `.cargo-lui` in the app (hash and path)
+  and, for apps older than that, the hash of every past template. What stays out of
+  reach: code `cargo loco generate scaffold` already wrote into the app from an old
+  template, and the lines added to `src/app.rs`, which are only ever added, not revised.
+  A hash is of the text with LF line ends, so a checkout with CRLF still counts as
+  untouched.
 - **A dialog without invoker commands has no focus return to test.** It opens by a page
   load (`?dialog=<id>`) and closes by a link to the page without it, so focus starts at
   the top of the page both times. The walk asserts only that it comes open.

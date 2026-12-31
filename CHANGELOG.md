@@ -112,6 +112,19 @@ Five changes to stable builders, each with what to do about it.
   after Escape. Nothing failed, so no component changed. `docs/screen-reader.md` is a
   script of 54 steps for NVDA with Firefox and VoiceOver with Safari on the twenty; it has
   not been run.
+- Fixed, from the look check on the twenty (now run: `scripts/look.sh` takes its shots
+  through geckodriver): a table on a card or panel is one surface, where its sticky first
+  columns and scroll shadows painted the page background; vertical tabs in a narrow
+  container take the full width, with the rule under the titles; a card's header action
+  no longer wraps under a short title in a narrow card; the text of a file field is
+  centred in the control; the selected colour preset shows its colour, not the pressed
+  button's grey.
+- New: `cargo lui install` and `cargo lui auth` upgrade an app set up by an older version.
+  They record what they write in `.cargo-lui` (commit it), replace a file that is still
+  as written (`upgraded`), keep one you edited (`kept`, `--force` overwrites), and move
+  the `loco-ui` git pin `install` wrote to the installer's commit. An app installed
+  before this is recognised from the hashes of the past templates. Until now every file
+  of an older install was reported as edited and kept. `docs/loco.md`, Upgrading.
 
 #### M57
 

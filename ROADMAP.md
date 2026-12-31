@@ -4143,12 +4143,44 @@ pushed, published or posted without the owner's yes.
   return to assert (FINDINGS). `docs/screen-reader.md`: 54 steps for NVDA with Firefox and
   VoiceOver with Safari, a column to fill in for each, not served by the demo. The box
   stays open until the owner has run it (BLOCKED.md).
-- [ ] auto · Fix `scripts/look.sh` on the development machine (`firefox --headless
+- [x] auto · Fix `scripts/look.sh` on the development machine (`firefox --headless
   --screenshot` hangs; drive it through WebDriver as `browser-check.mjs` does), then run
   the real look check on the twenty against their reference libraries, which M57 replaced
   with a measurement.
-- [ ] auto · An upgrade path: what `cargo lui` does to an app that already ran `install` or
+  Done: `scripts/look-shot.mjs` takes the shots through geckodriver, one headless Firefox
+  per colour scheme kept for all its pages, the preferences that were in `user.js` passed
+  as capabilities. A WebDriver window stops at 500px, so the viewport is set through
+  WebDriver BiDi (`browsingContext.setViewport`), which gives a true 420. `look.sh` keeps
+  its page list and arguments; `--only` now takes several names with commas, and it says
+  so when the demo does not start. Fifteen pages, 105 shots, take 32 seconds (it was up to
+  90 seconds a shot). The check was then run on the fifteen pages that show the twenty:
+  every shot read against its reference. Fixed: the table's frame is one surface (its
+  sticky columns painted `--lui-bg` over a panel of another colour, and the edge shadows'
+  covers left a strip); vertical tabs, stacked in a narrow container, take the width with
+  the rule under the titles; a card's header action stays beside a short title in a
+  16rem card; a file field's text is centred in the control; and, off the list, the
+  selected colour preset shows its colour. Kept different, each on purpose or recorded in
+  FINDINGS: controls are 36px where Radix size 2 is 32px (the scale in `layout.rs`);
+  select arrows are the browser's triangle; the pagination gap is a text ellipsis; the
+  default tabs are a segmented strip, the underline variant is the Radix match; a card's
+  padding is Radix size 3; the combobox has a Search button (the no-script path) and its
+  chips sit outside the field. Not seen by a still: hover and focus, an open menu, a
+  toast, the modal dialog (the shot is the server-opened one, in the flow).
+- [x] auto · An upgrade path: what `cargo lui` does to an app that already ran `install` or
   `auth` on an older version, tested on `tests/fresh-loco-app`.
+  Done: until now a file an older version wrote looked the same as one the owner edited:
+  both differ from the new template, so both were kept and an upgrade did nothing.
+  `install` and `auth` now write `.cargo-lui` in the app (a hash and a path for each of
+  the six files they own) and print `upgraded` for a file whose hash is still the recorded
+  one, `kept` for an edited one. An app from before the record is recognised by
+  `loco-templates/history.txt`, the hash of every version of each template since the
+  first (35 lines, from `git log`); a unit test fails when a template changes and its hash
+  is not added. `install` also moves the `loco-ui` git pin it wrote to its own commit
+  (`edit::pin_dependency`); a path, version, branch or fork stays. Nothing is stamped
+  into the files: the controller template must start with the `parent` line. Tests in
+  `tests/install.rs`: an older install is upgraded, an edit kept, the dry run writes
+  nothing, the pin moves, a path dependency stays. Not covered: code a scaffold already
+  generated, which is the app's (`docs/loco.md`, Upgrading).
 
 ## After the publish (waits on the owner's `cargo publish`)
 - [ ] README "Install", `docs/loco.md` and the `cargo lui install` git `rev=` pin switch to

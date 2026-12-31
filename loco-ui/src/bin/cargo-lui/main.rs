@@ -44,6 +44,11 @@
 //! Every command is idempotent: a second run changes nothing. A file that exists with other
 //! content is left alone and reported (`--force` overwrites it), and `--dry-run` prints what
 //! would change without writing.
+//!
+//! `install` and `auth` are also the upgrade: they note each file they write and its hash
+//! in the app's `.cargo-lui`, so a later version replaces a file that is still as written
+//! (`upgraded`), keeps one that was edited, and moves the git pin it wrote to its own commit.
+//! An app from before the record is known by `loco-templates/history.txt`.
 
 mod add;
 mod edit;
@@ -85,7 +90,10 @@ new        a new app: app shell, settings, theme toggle, 404 page, CSP, a check 
 scaffold   `cargo loco generate scaffold` with loco-ui's options (`--parent notebook`)
 
 --dry-run  print what would change and write nothing
---force    overwrite files that were edited since they were written";
+--force    overwrite files that were edited since they were written
+
+To upgrade an app, install the newer cargo-lui and run `install` (and `auth`) again:
+files still as an older version wrote them are replaced, edited ones are kept.";
 
 fn main() -> ExitCode {
     // `cargo lui ..` runs this binary as `cargo-lui lui ..`.
@@ -300,11 +308,14 @@ fn install(options: &Options) -> Result<(), String> {
     let app = &options.app;
     let files = &options.files;
     loco_app(app)?;
-    let templates = app.join(".loco-templates/scaffold/api");
-    files.write(&templates.join("controller.t"), CONTROLLER)?;
-    files.write(&templates.join("dto.t"), DTO)?;
-    files.write(&app.join("src/views/layout.rs"), LAYOUT)?;
-    files.write(&app.join("src/views/look.rs"), LOOK)?;
+    for (file, name, content) in [
+        (CONTROLLER_TEMPLATE, "scaffold/api/controller.t", CONTROLLER),
+        (DTO_TEMPLATE, "scaffold/api/dto.t", DTO),
+        ("src/views/layout.rs", "install/layout.rs", LAYOUT),
+        ("src/views/look.rs", "install/look.rs", LOOK),
+    ] {
+        files.template(app, file, name, content)?;
+    }
     files.edit(&app.join("src/views/mod.rs"), |s| {
         edit::add_line(&edit::add_line(s, "pub mod layout;")?, "pub mod look;")
     })?;
@@ -314,6 +325,12 @@ fn install(options: &Options) -> Result<(), String> {
     let dep = options.dependency(r#""loco""#);
     files.edit(&app.join("Cargo.toml"), |s| {
         let s = edit::add_dependency(s, "loco-ui", &dep)?;
+        // An app installed by an older build: its templates were just upgraded, so the
+        // library they are written for comes with them.
+        let s = match (&options.dep_path, options.rev.clone().or_else(source_rev)) {
+            (None, Some(rev)) => edit::pin_dependency(&s, "loco-ui", GIT, &rev)?,
+            _ => s,
+        };
         edit::add_dependency(&s, "maud", r#""0.27""#)
     })?;
     println!("done: `cargo loco generate scaffold <model> <fields..>` now writes Maud views");
@@ -334,8 +351,13 @@ fn auth(options: &Options) -> Result<(), String> {
             "needs the starter's users model and AuthMailer (`loco new` with a database)".into(),
         );
     }
-    files.write(&app.join("src/controllers/account.rs"), ACCOUNT_CONTROLLER)?;
-    files.write(&app.join("src/views/account.rs"), ACCOUNT_VIEWS)?;
+    files.template(
+        app,
+        "src/controllers/account.rs",
+        "auth/controller.rs",
+        ACCOUNT_CONTROLLER,
+    )?;
+    files.template(app, "src/views/account.rs", "auth/views.rs", ACCOUNT_VIEWS)?;
     files.edit(&app.join("src/controllers/mod.rs"), |s| {
         edit::add_line(s, "pub mod account;")
     })?;
@@ -372,6 +394,41 @@ fn auth(options: &Options) -> Result<(), String> {
 /// `--parent` writes it here for the one run and puts the line back.
 const PARENT_LINE: &str = "{% set parent = \"\" -%}";
 const CONTROLLER_TEMPLATE: &str = ".loco-templates/scaffold/api/controller.t";
+const DTO_TEMPLATE: &str = ".loco-templates/scaffold/api/dto.t";
+
+/// Every version of the installed files there has been, `<hash> <template>` a line.
+const HISTORY: &str = include_str!("../../../loco-templates/history.txt");
+/// The app's record of what `install` and `auth` wrote: `<hash> <file>` a line.
+const RECORD: &str = ".cargo-lui";
+const RECORD_HEADER: &str =
+    "# Written by `cargo lui`: the files it wrote and a hash of each as written. A later
+# version replaces a file that still has its hash and keeps one you edited. Commit it.
+";
+
+/// FNV-1a, 64 bits, of the text with LF line ends: the same on every machine and Rust
+/// version, which `std`'s hasher does not promise.
+fn hash(text: &str) -> String {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for byte in text.replace("\r\n", "\n").bytes() {
+        h = (h ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
+    }
+    format!("{h:016x}")
+}
+
+/// The `<hash> <name>` lines of a record or of [`HISTORY`].
+fn entries(text: &str) -> impl Iterator<Item = (&str, &str)> {
+    text.lines()
+        .filter(|line| !line.starts_with('#'))
+        .filter_map(|line| line.split_once(' '))
+}
+
+/// Whether `text`, found in the app's `file`, is what some version of the installer wrote
+/// there from the template `name`: the app's `record` says so, or the template's history.
+fn untouched(record: &str, file: &str, name: &str, text: &str) -> bool {
+    let hash = hash(text);
+    entries(record).any(|entry| entry == (hash.as_str(), file))
+        || entries(HISTORY).any(|entry| entry == (hash.as_str(), name))
+}
 
 /// `cargo loco generate scaffold MODEL FIELD..` in the app; `--parent` is set in the app's
 /// copy of the controller template for the run ([`PARENT_LINE`]).
@@ -460,6 +517,69 @@ impl Files {
         Ok(())
     }
 
+    /// Write `content`, a file `install` or `auth` owns, to `file` in the app, and upgrade
+    /// one an older version wrote. A file is known to be untouched when its hash is the one
+    /// the app's record ([`RECORD`]) has for it or, for an app with no record, the hash of
+    /// some earlier version of the template `name` ([`HISTORY`]); then it is replaced. Any
+    /// other content is the owner's edit and is kept unless `--force`.
+    pub fn template(
+        &self,
+        app: &Path,
+        file: &str,
+        name: &str,
+        content: &str,
+    ) -> Result<(), String> {
+        let path = app.join(file);
+        let old = match fs::read_to_string(&path) {
+            Ok(old) => Some(old),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => None,
+            Err(e) => return Err(format!("{}: {e}", path.display())),
+        };
+        let record = fs::read_to_string(app.join(RECORD)).unwrap_or_default();
+        let ours = |old: &str| untouched(&record, file, name, old);
+        let verb = match &old {
+            Some(old) if old == content => {
+                println!("unchanged {}", path.display());
+                return self.record(app, &record, file, content);
+            }
+            Some(old) if ours(old) => ("upgraded ", "upgrade"),
+            Some(_) if self.force => ("overwrote", "overwrite"),
+            Some(_) => {
+                println!("kept      {} (edited; --force overwrites)", path.display());
+                return Ok(());
+            }
+            None => ("wrote    ", "write"),
+        };
+        let (verb, would) = verb;
+        if self.dry_run {
+            println!("would {would} {}", path.display());
+            return Ok(());
+        }
+        if let Some(dir) = path.parent() {
+            fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+        }
+        fs::write(&path, content).map_err(|e| format!("{}: {e}", path.display()))?;
+        println!("{verb} {}", path.display());
+        self.record(app, &record, file, content)
+    }
+
+    /// Note in the app's record that `file` now holds `content`.
+    fn record(&self, app: &Path, record: &str, file: &str, content: &str) -> Result<(), String> {
+        let hash = hash(content);
+        if self.dry_run || entries(record).any(|entry| entry == (hash.as_str(), file)) {
+            return Ok(());
+        }
+        let mut lines: Vec<String> = entries(record)
+            .filter(|(_, name)| *name != file)
+            .map(|(hash, name)| format!("{hash} {name}"))
+            .collect();
+        lines.push(format!("{hash} {file}"));
+        lines.sort_by(|a, b| a[17..].cmp(&b[17..]));
+        let path = app.join(RECORD);
+        fs::write(&path, format!("{RECORD_HEADER}{}\n", lines.join("\n")))
+            .map_err(|e| format!("{}: {e}", path.display()))
+    }
+
     /// Apply `change` to the file (created empty when missing) and write it back only if it
     /// changed. A file with CRLF line ends is edited as LF and written back with CRLF.
     pub fn edit(
@@ -492,5 +612,47 @@ impl Files {
             println!("edited    {}", path.display());
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A template changed without its hash added to `history.txt` would leave every app
+    /// installed from this version, and with no record, unable to upgrade.
+    #[test]
+    fn the_history_lists_every_template_as_it_is_now() {
+        for (name, content) in [
+            ("scaffold/api/controller.t", CONTROLLER),
+            ("scaffold/api/dto.t", DTO),
+            ("install/layout.rs", LAYOUT),
+            ("install/look.rs", LOOK),
+            ("auth/controller.rs", ACCOUNT_CONTROLLER),
+            ("auth/views.rs", ACCOUNT_VIEWS),
+        ] {
+            assert!(
+                untouched("", "any", name, content),
+                "add to loco-templates/history.txt:\n{} {name}",
+                hash(content)
+            );
+            assert!(untouched("", "any", name, &content.replace('\n', "\r\n")));
+            assert!(!untouched("", "any", name, &format!("{content}// mine\n")));
+        }
+        assert!(!untouched("", "any", "install/look.rs", LAYOUT));
+    }
+
+    #[test]
+    fn the_record_knows_a_file_by_its_path() {
+        let record = format!("# note\n{} src/views/look.rs\n", hash("old\n"));
+        assert!(untouched(&record, "src/views/look.rs", "none", "old\n"));
+        assert!(!untouched(&record, "src/views/layout.rs", "none", "old\n"));
+        assert!(!untouched(&record, "src/views/look.rs", "none", "new\n"));
+    }
+
+    #[test]
+    fn the_hash_is_fnv_1a() {
+        assert_eq!(hash(""), "cbf29ce484222325");
+        assert_eq!(hash("a"), "af63dc4c8601ec8c");
     }
 }

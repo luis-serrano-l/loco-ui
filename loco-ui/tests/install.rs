@@ -260,6 +260,106 @@ fn auth_needs_the_dependency_first() {
     assert!(String::from_utf8_lossy(&out.stderr).contains("run `cargo lui install` first"));
 }
 
+/// The installer's hash of a file (FNV-1a, 64 bits), as its record `.cargo-lui` writes it.
+fn hash(text: &str) -> String {
+    let fnv = text.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, byte| {
+        (h ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3)
+    });
+    format!("{fnv:016x}")
+}
+
+/// An app that ran `install` and `auth` on an older version: three files as that version
+/// wrote them (recorded with their hashes), one of them edited since.
+#[test]
+fn an_older_install_is_upgraded_and_an_edit_is_kept() {
+    let app = fresh_copy("upgrade");
+    lui(&["install"], &app, &["--rev", "0123abc"]);
+    lui(&["auth"], &app, &[]);
+    let record = read(&app, ".cargo-lui");
+    for file in [
+        ".loco-templates/scaffold/api/controller.t",
+        ".loco-templates/scaffold/api/dto.t",
+        "src/views/layout.rs",
+        "src/views/look.rs",
+        "src/controllers/account.rs",
+        "src/views/account.rs",
+    ] {
+        let line = format!("{} {file}\n", hash(&read(&app, file)));
+        assert!(record.contains(&line), "{line}{record}");
+    }
+
+    let old = "// what an older cargo-lui wrote\n";
+    let dto = ".loco-templates/scaffold/api/dto.t";
+    let (look, views) = ("src/views/look.rs", "src/views/account.rs");
+    let mut older = record.clone();
+    for file in [dto, look, views] {
+        older = older.replace(&hash(&read(&app, file)), &hash(old));
+        fs::write(app.join(file), old).unwrap();
+    }
+    fs::write(app.join(".cargo-lui"), &older).unwrap();
+    fs::write(
+        app.join(look),
+        "// what an older cargo-lui wrote\n// mine\n",
+    )
+    .unwrap();
+
+    let dry = lui(&["install"], &app, &["--rev", "4567def", "--dry-run"]);
+    assert_eq!(dry.matches("would upgrade").count(), 1, "{dry}");
+    assert!(dry.contains("would edit"), "{dry}");
+    assert_eq!(read(&app, dto), old);
+    assert_eq!(read(&app, ".cargo-lui"), older);
+
+    let out = lui(&["install"], &app, &["--rev", "4567def"]);
+    assert_eq!(out.matches("upgraded").count(), 1, "{out}");
+    assert_eq!(out.matches("kept").count(), 1, "{out}");
+    assert_eq!(out.matches("edited ").count(), 1, "{out}");
+    assert!(!out.contains("wrote"), "{out}");
+    assert_eq!(
+        read(&app, dto),
+        include_str!("../loco-templates/scaffold/api/dto.t")
+    );
+    assert!(read(&app, look).ends_with("// mine\n"));
+    let toml = read(&app, "Cargo.toml");
+    assert!(
+        toml.contains(r#"rev = "4567def""#) && !toml.contains("0123abc"),
+        "{toml}"
+    );
+
+    let auth = lui(&["auth"], &app, &[]);
+    assert_eq!(auth.matches("upgraded").count(), 1, "{auth}");
+    assert_eq!(
+        read(&app, views),
+        include_str!("../loco-templates/auth/views.rs")
+    );
+    // The record is back to what a fresh install wrote, but for the edited file, which
+    // keeps the hash it was written with: reverting the edit makes it upgradable again.
+    assert_eq!(
+        read(&app, ".cargo-lui"),
+        record.replace(
+            &hash(include_str!("../loco-templates/install/look.rs")),
+            &hash(old)
+        )
+    );
+
+    let again = lui(&["install"], &app, &["--rev", "4567def"]);
+    assert!(
+        !again.contains("upgraded") && !again.contains("edited "),
+        "{again}"
+    );
+    fs::write(app.join(look), old).unwrap();
+    assert!(lui(&["install"], &app, &["--rev", "4567def"]).contains("upgraded"));
+}
+
+/// A dependency the owner pointed somewhere else is theirs: a path stays a path.
+#[test]
+fn an_upgrade_leaves_a_path_dependency() {
+    let app = fresh_copy("upgrade-path");
+    install(&app);
+    let toml = read(&app, "Cargo.toml");
+    lui(&["install"], &app, &["--rev", "4567def"]);
+    assert_eq!(read(&app, "Cargo.toml"), toml);
+}
+
 #[test]
 fn an_edited_file_is_kept() {
     let app = fresh_copy("edited");
