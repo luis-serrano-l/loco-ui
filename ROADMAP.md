@@ -3835,6 +3835,68 @@ sort, paging and filter links reloaded the page or went home; 55 of 100 builders
   The type ramp is unchanged. The demo frame is 85rem (1360px) wide, was 84.
 - [ ] Yours: push, so the Pages workflow publishes the new export.
 
+## M57 · What an outsider checks before adopting
+
+Planned on 2026-12-30, from a review of the repository as someone choosing a component
+library for a Loco or Axum app would read it. In the order the gaps would stop them. Boxes
+marked "auto" need no decision and are worked top to bottom; "Yours" wait on the owner.
+
+- [ ] auto · A stability policy in `docs/stability.md` (served at `/docs/stability`, linked
+  from the README): what a breaking change is (builder signatures, class names, markup a
+  test or stylesheet can select, token names and token values), that a change of look ships
+  only in a minor release with a CHANGELOG entry, and what `beta` allows. The M56 spacing
+  change is the worked example.
+- [ ] auto · The browser check in Chromium and WebKit as well as Firefox.
+  `scripts/browser-check.mjs` speaks WebDriver, so it takes the driver and browser from the
+  environment (`chromedriver`, `safaridriver` or WebKitGTK's `WebKitWebDriver`); CI runs it
+  as a matrix. A check that only one engine can pass is skipped there by name with the
+  reason, and the gap goes in FINDINGS. `pages` needs Firefox and Chromium; WebKit reports
+  until it is steady.
+- [ ] auto · A browser support table in `docs/browsers.md`, generated from the `Cap` list and
+  each component's "Platform features" header: per component, the first Chrome, Firefox and
+  Safari version with the full behaviour, and what an older one gets (the fallback). A test
+  keeps it in step with the headers, like the README matrix.
+- [ ] auto · A scheduled CI job (weekly): `cargo update`, then the installer test against the
+  newest Loco, the workspace tests on the newest stable Rust, and the browser check on the
+  runners' current browsers. It opens an issue when it fails. This is the job FINDINGS M55
+  asked for; it would have caught the Tera 2 break, the Rust 1.101 messages and the Firefox
+  162 click a month earlier.
+- [ ] auto · `deny` is in `pages`' needs or reports on its own schedule, so an advisory does
+  not sit red for a month beside a green deploy. Dependabot covers `cargo` as well as npm.
+- [ ] auto · Loco with Tera: find out and write down whether one component can be used in an
+  app that keeps its Tera views (a Tera function that renders a builder, or a Maud fragment
+  passed into the template context). If it works, `docs/start/loco.md` gets the recipe and
+  the example app one Tera page that uses it; if it does not, the page says so first, with
+  what moving a view to Maud costs.
+- [ ] auto · Stable first. Pick the twenty builders an app cannot do without (button, input,
+  form, table, dialog, card, tabs, toast, select, pagination and the rest by use in the two
+  example apps), run `component-reviewer` and the look check on each, fix what they find and
+  mark them `stable`. The README leads with those; the rest are listed as beta.
+- [ ] auto · A threat model for what `cargo lui auth` generates, in `docs/security.md`:
+  password hashing parameters, session cookie flags, session fixation and expiry, CSRF on
+  the forms, sign-in timing, rate limiting (absent or not), and what the app owner must
+  still do. Tests for each claim in `tests/install.rs`. Found weaknesses are fixed in the
+  templates, not only written down.
+- [ ] auto · Beside other tools: a page each for Tailwind (the cascade layers mean utility
+  classes win; which preflight rules collide), htmx and Alpine (swap roots, what
+  `enhance.js` listens for, how to turn one off), with a test page per tool in the demo's
+  test suite that loads both and fails on a console error.
+- [ ] auto · `lui!` in the editor: measure what rust-analyzer gives inside the macro
+  (completion of setters, go to definition, the position of an error) and record it in
+  `docs/ergonomics.md`. Where spans can be improved in `loco-ui-macros`, improve them; the
+  `trybuild` files pin the result.
+- [ ] auto · The compiler-message tests no longer break with each Rust release: pin them to
+  the MSRV toolchain in CI, or normalise the context lines, so `test` fails only when the
+  macro's own message changes.
+- [ ] Yours: publish to crates.io (BLOCKED.md, "The publish itself"). Until then there is no
+  semver, no `cargo update` and no docs.rs page, and it is the first thing a visitor checks.
+- [ ] Yours: a hosted demo server where forms, sorting and uploads work (BLOCKED.md, M26
+  launch). The static export stays as the fallback. Needs an account on a host and a
+  decision on resetting state; the `Dockerfile` and the reset job are auto once you choose.
+- [ ] Yours: an outside security review of the generated auth code, after the threat model.
+- [ ] Yours: cut the surface. If the twenty stable builders are what you will support, say
+  which of the other eighty are experiments that may be removed.
+
 ## After the publish (waits on the owner's `cargo publish`)
 - [ ] README "Install", `docs/loco.md` and the `cargo lui install` git `rev=` pin switch to
   the crates.io version (`cargo add loco-ui --features …`); the "not on crates.io yet" line goes.
