@@ -1,0 +1,13 @@
+# What `docker build` does not send: build output, git history, databases of a local run,
+# editor and agent state. The rest of the repository is the context, since the workspace
+# needs every member's manifest and the demo embeds files from docs/ and loco-ui/src/.
+target
+**/target
+.git
+.github
+.claude
+.code-review-graph
+scripts/node_modules
+tests/shots
+**/*.sqlite
+**/*.sqlite-*

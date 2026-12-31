@@ -4087,6 +4087,20 @@ pushed, published or posted without the owner's yes.
 - [ ] auto, then Yours · A live demo with a real server. The Pages export disables every
   form, so a visitor never sees a round trip. auto: a deployable build of the demo and of
   `examples/loco-app` (Dockerfile, health check, reset of seeded data). Yours: the deploy.
+  Done but the deploy: `demo/Dockerfile` and `examples/loco-app/Dockerfile`, two stages,
+  a user without privileges, `HEALTHCHECK` on `GET /healthz` (plain `ok`; the notes app
+  pings its database first). The demo binds `HOST` (default `127.0.0.1`, `0.0.0.0` in the
+  image) and holds nothing to reset: uploads are in memory and capped. The notes app got
+  `config/production.yaml` (`JWT_SECRET` has no default) and `DEMO_RESET_MINUTES`: seed in
+  any environment, name the demo account on the landing page, and delete and reseed on
+  that interval (`app::reset`); the demo account keeps a fixed public id so its session
+  outlives a reset. `scripts/images.sh` builds both, waits for healthy and asks
+  `/healthz`; CI's `images` job runs it. Run locally: 115 and 123 MB, both healthy; in the
+  notes container a notebook added as the demo account was gone after a one-minute reset
+  and the session still worked. `docs/deploy.md` has the variables. Kept different from
+  the plan: the images build with `panic=unwind` and thin LTO, not the workspace's release
+  profile, which aborts the process on a panic. Open: the host and the address
+  (BLOCKED.md).
 - [ ] auto, after a push (Yours) · Safari is read from compatibility data, never measured.
   Make the WebKit CI job block a release once it is green, and record every difference it
   finds in FINDINGS. This closes M57's open WebKit box. The job cannot be run on the

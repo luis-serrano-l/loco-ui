@@ -13,7 +13,8 @@ HTML controllers and [Maud](https://maud.lambda.xyz) views instead, built from a
 components (forms, dialogs, tables, a kanban board), with sign-in pages one command away.
 
 **[Live demo](https://luis-serrano-l.github.io/loco-ui/)**: every component, as a static
-snapshot.
+snapshot. To see the forms post, run the server: `cargo run -p demo`, or the image in
+[`docs/deploy.md`](docs/deploy.md).
 
 ![The notes list of the example app: a sidebar, a search box and a table of notes](docs/examples/loco-notes-table.png)
 

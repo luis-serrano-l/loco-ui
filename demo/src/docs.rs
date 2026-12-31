@@ -171,10 +171,17 @@ pub(crate) const DOCS: &[Doc] = &[
 /// Markdown files under `docs/` that are not pages, and why (the test that keeps [`DOCS`]
 /// complete reads it). The link check still reads them.
 #[cfg(test)]
-pub(crate) const NOT_SERVED: &[(&str, &str)] = &[(
-    "docs/launch-post.md",
-    "a draft for the owner to post (BLOCKED.md), not documentation",
-)];
+pub(crate) const NOT_SERVED: &[(&str, &str)] = &[
+    (
+        "docs/launch-post.md",
+        "a draft for the owner to post (BLOCKED.md), not documentation",
+    ),
+    (
+        "docs/deploy.md",
+        "how to host this repository's demo and example, not documentation of the library; \
+         one more link in the docs navigation also puts /docs/ergonomics over the 96 KB budget",
+    ),
+];
 
 /// A heading of a rendered file: its level, its id and its text.
 pub(crate) struct Heading {

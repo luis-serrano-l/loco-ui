@@ -1,5 +1,6 @@
 //! `cargo run -p demo` serves the component demo on http://127.0.0.1:3000 (`PORT` overrides
-//! the port; the checks use 3001 so they never kill a server you are looking at).
+//! the port; the checks use 3001 so they never kill a server you are looking at; `HOST`
+//! overrides the address, as `demo/Dockerfile` does).
 //! `cargo run -p demo -- spec` prints `spec/components.json`; `-- spec write` regenerates
 //! that file and the README feature matrix from `loco_ui::spec::SPECS`, and the AI-readable
 //! docs (`docs/llms.txt`, `docs/llms-full.txt`, `docs/components/*.md`, see `demo::llms`).
@@ -31,10 +32,12 @@ async fn serve() {
         .ok()
         .and_then(|p| p.parse::<u16>().ok())
         .unwrap_or(3000);
-    let listener = tokio::net::TcpListener::bind(("127.0.0.1", port))
+    // `HOST=0.0.0.0` in a container, where the port is published from outside.
+    let host = std::env::var("HOST").unwrap_or_else(|_| "127.0.0.1".into());
+    let listener = tokio::net::TcpListener::bind((host.as_str(), port))
         .await
         .unwrap();
-    println!("http://127.0.0.1:{port}");
+    println!("http://{host}:{port}");
     axum::serve(listener, demo::router()).await.unwrap();
 }
 

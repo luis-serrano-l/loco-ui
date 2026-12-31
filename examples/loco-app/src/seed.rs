@@ -17,6 +17,16 @@ use crate::models::{
 /// Sign in with these.
 pub const EMAIL: &str = "ada@example.com";
 pub const PASSWORD: &str = "analytical-engine";
+/// The demo account's public id (`users.pid`).
+const PID: uuid::Uuid = uuid::Uuid::from_u128(0xada0_1815_1852_4000_8000_0000_0000_0001);
+
+/// How often a public copy puts its data back, from `DEMO_RESET_MINUTES`; unset, `0` or not
+/// a number is never. When set, the app also seeds outside development and the landing
+/// page names the demo account (`App::before_run`, `views::home::landing`).
+pub fn reset_minutes() -> Option<u64> {
+    let minutes = std::env::var("DEMO_RESET_MINUTES").ok()?;
+    minutes.trim().parse().ok().filter(|m| *m > 0)
+}
 
 /// `(notebook, title, body, tags, days ago, pinned, archived)`
 const NOTES: &[(&str, &str, &str, &str, i64, bool, bool)] = &[
@@ -173,6 +183,12 @@ pub async fn demo(db: &DatabaseConnection) -> Result<()> {
         name: "Ada Lovelace".into(),
     };
     let me = users::Model::create_with_password(db, &params).await?;
+    // The same public id every time, so a session of the demo account outlives a reset
+    // (`app::reset`): the cookie names the account by this id. It is no secret; the cookie
+    // is signed.
+    let mut me = me.into_active_model();
+    me.pid = Set(PID);
+    let me = me.update(db).await?;
     let me = me.into_active_model().verified(db).await?;
     let now = Utc::now();
     let mut books = Vec::new();

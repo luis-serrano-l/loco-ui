@@ -1,0 +1,52 @@
+# What `LOCO_ENV=production` reads, which is what examples/loco-app/Dockerfile sets.
+# docs/deploy.md lists the variables.
+
+logger:
+  enable: true
+  level: <%= get_env(name="LOG_LEVEL", default="info") %>
+  format: compact
+
+server:
+  port: <%= get_env(name="PORT", default="5150") %>
+  # Every interface: in a container the port is published from outside.
+  binding: <%= get_env(name="BINDING", default="0.0.0.0") %>
+  # The address the mails' links start with.
+  host: <%= get_env(name="APP_URL", default="http://localhost:5150") %>
+  middlewares:
+    # The router's fallback is loco-ui's 404 page (`App::before_routes`).
+    fallback:
+      enable: false
+
+workers:
+  # No background jobs in this app.
+  mode: ForegroundBlocking
+
+database:
+  uri: <%= get_env(name="DATABASE_URL", default="sqlite://loco_app_production.sqlite?mode=rwc") %>
+  enable_logging: false
+  connect_timeout: 500
+  idle_timeout: 500
+  min_connections: 1
+  max_connections: 1
+  auto_migrate: true
+  dangerously_truncate: false
+  dangerously_recreate: false
+
+mailer:
+  # No mail leaves a public copy: sign-up works, and the verify, reset and magic links are
+  # dropped. Set `MAILER_STUB=false` and the SMTP variables to send them.
+  stub: <%= get_env(name="MAILER_STUB", default="true") %>
+  smtp:
+    enable: true
+    host: <%= get_env(name="SMTP_HOST", default="localhost") %>
+    port: <%= get_env(name="SMTP_PORT", default="1025") %>
+    secure: <%= get_env(name="SMTP_SECURE", default="false") %>
+
+auth:
+  jwt:
+    location:
+      from: Cookie
+      name: auth
+    # No default: the app does not start without a secret of its own.
+    secret: <%= get_env(name="JWT_SECRET") %>
+    expiration: 604800 # 7 days

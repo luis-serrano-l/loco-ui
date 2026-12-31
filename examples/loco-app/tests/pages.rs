@@ -200,6 +200,54 @@ async fn a_tera_view_holds_components() {
     page.screenshot(format!("{SHOTS}/loco-about.png")).unwrap();
 }
 
+/// What a deployed copy needs (`docs/deploy.md`): a health check a host can poll, and a
+/// reset that deletes what visitors wrote and brings the demo account back.
+#[tokio::test]
+#[serial]
+async fn a_public_copy_answers_its_health_check_and_puts_its_data_back() {
+    let boot = boot_test::<App>().await.unwrap();
+    let router = boot.router.clone().unwrap();
+    let db = &boot.app_context.db;
+    let res = send(&router, "GET", "/healthz", "", "").await;
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(text(res).await, "ok");
+
+    let visitor = sign_up(&router, "Visitor").await;
+    let res = send(&router, "POST", "/notebooks", &visitor, "name=Mine").await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+
+    loco_app::app::reset(&boot.app_context).await.unwrap();
+    let mine = notebooks::Entity::find()
+        .filter(notebooks::Column::Name.eq("Mine"))
+        .all(db)
+        .await
+        .unwrap();
+    assert!(mine.is_empty(), "the visitor's notebook is gone");
+    assert!(
+        users::Model::find_by_email(db, "visitor@example.com")
+            .await
+            .is_err(),
+        "and so is the visitor"
+    );
+    // The visitor's cookie is signed out, not an error.
+    let res = send(&router, "GET", "/", &visitor, "").await;
+    assert!(text(res).await.contains("Notes that live on your server."));
+    // The demo account is back with its notes, and its password works.
+    let form = format!(
+        "email={}&password={}",
+        loco_app::seed::EMAIL.replace('@', "%40"),
+        loco_app::seed::PASSWORD
+    );
+    let demo = auth_cookie(&send(&router, "POST", "/signin", "", &form).await);
+    let html = text(send(&router, "GET", "/notes", &demo, "").await).await;
+    assert!(html.contains("Release checklist"), "{html}");
+    // A second reset writes the same rows again rather than failing on the first ones, and
+    // the demo account's session outlives it: the account keeps its public id.
+    loco_app::app::reset(&boot.app_context).await.unwrap();
+    let res = send(&router, "GET", "/notes", &demo, "").await;
+    assert_eq!(res.status(), StatusCode::OK);
+}
+
 #[tokio::test]
 #[serial]
 async fn signed_out_visitors_get_the_sign_in_form_the_landing_page_and_the_404() {

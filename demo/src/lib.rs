@@ -161,6 +161,8 @@ pub fn router() -> Router {
         .merge(llms::routes())
         .merge(loco_ui::caps::router())
         .merge(loco_ui::enhance::router())
+        // What a host asks to learn the server is up (`demo/Dockerfile`'s HEALTHCHECK).
+        .route("/healthz", axum::routing::get(|| async { "ok" }))
         .fallback(loco_ui::blocks::not_found)
         .layer(site::LOOK.layer())
         .layer(axum::middleware::from_fn(loco_ui::enhance::slim))

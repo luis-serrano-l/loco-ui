@@ -21,6 +21,10 @@ The first start in development, with no users yet, seeds a demo account: sign in
 `ada@example.com` / `analytical-engine`. `cargo loco db seed --reset` puts it back.
 `src/seed.rs` writes it in Rust so the dates follow today.
 
+To run it as a container, with the data put back on an interval for a public copy, see
+[`docs/deploy.md`](../../docs/deploy.md): `Dockerfile`, `config/production.yaml`,
+`GET /healthz` and `DEMO_RESET_MINUTES`.
+
 What wrote what:
 
 - **Generated, then edited**: notebooks and tasks, by `cargo loco generate scaffold` with the

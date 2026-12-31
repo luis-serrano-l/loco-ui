@@ -302,6 +302,16 @@ jobs:
         cargo test --manifest-path ci/${{ matrix.crate }}/Cargo.toml
         grep -A1 -E '^name = "(axum|maud|loco-rs)"$' ci/${{ matrix.crate }}/Cargo.lock
 
+  # docs/deploy.md: the demo and the notes app each build as an image, start, and pass
+  # their own health check. Nothing is pushed to a registry. It stays out of `pages`' needs:
+  # a base image that cannot be pulled should not hold back the demo.
+  images:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build both images and wait for their health checks
+      run: scripts/images.sh
+
   # Links in the README, the docs and the changelog: local paths must exist and outside
   # addresses must answer. It stays out of `pages`' needs: a site that is down for an hour
   # should not hold back the demo. crates.io refuses automated clients, and the docs.rs and

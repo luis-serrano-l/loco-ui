@@ -78,8 +78,15 @@ fn notes_per_week(notes: &[Listed]) -> Vec<(String, f64)> {
         .collect()
 }
 
+/// What a host asks to learn the app is up: `ok` once the database answers, a 500 if not.
+async fn healthz(State(ctx): State<AppContext>) -> Result<Response> {
+    ctx.db.ping().await?;
+    format::text("ok")
+}
+
 pub fn routes() -> Routes {
     Routes::new()
         .add("/", get(index))
+        .add("/healthz", get(healthz))
         .add("/theme", post(theme))
 }

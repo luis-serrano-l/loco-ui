@@ -447,6 +447,16 @@ async fn a_query_that_does_not_parse_renders_the_page() {
     }
 }
 
+/// The health check is plain text, not a page: a host polls it every few seconds.
+#[tokio::test]
+async fn the_health_check_answers_ok() {
+    let req = Request::get("/healthz").body(Body::empty()).unwrap();
+    let res = router().oneshot(req).await.unwrap();
+    assert_eq!(res.status(), 200);
+    let body = axum::body::to_bytes(res.into_body(), 64).await.unwrap();
+    assert_eq!(&body[..], b"ok");
+}
+
 #[tokio::test]
 async fn caps_beacon_sets_one_cookie_per_flag() {
     let req = Request::get("/lui/caps?flag=popover")

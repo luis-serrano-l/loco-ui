@@ -1394,3 +1394,15 @@ gaps found, and what came of them:
   named "Announcement" instead of by its text, which a screen reader then reads twice. Two
   banners on one page then share a role and a name, and axe-core fails `landmark-unique`
   (moderate) on `/banner`. The name stays the banner's text.
+- **Loco reads the JWT secret as base64.** A secret with a `-` in it (a UUID, a URL-safe
+  token) starts the app and then fails every sign-in with a 500,
+  `Jwt(InvalidSecret(InvalidByte(..)))`; the health check stays green. Found by running
+  the image, not by a test: the tests use the development secret. `docs/deploy.md` says
+  letters and digits only and gives `openssl rand -hex 32`.
+- **`panic = "abort"` in the release profile is wrong for a server.** The workspace sets it
+  for the benchmarks and the binary size. In a server one handler that panics would end
+  the process and every other request with it, so the two Dockerfiles override it
+  (`CARGO_PROFILE_RELEASE_PANIC=unwind`) and Axum answers that one request with a 500.
+- **A reset has to keep the demo account's id.** Loco's session cookie names the user by
+  `pid`, and `create_with_password` draws a new one, so the first version of the reset
+  signed the demo account out every interval. The seed now sets a fixed `pid`.

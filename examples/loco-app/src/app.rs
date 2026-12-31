@@ -12,7 +12,7 @@ use loco_rs::{
 };
 use migration::Migrator;
 use sea_orm::{EntityTrait, PaginatorTrait};
-use std::path::Path;
+use std::{path::Path, time::Duration};
 
 use crate::{
     controllers,
@@ -21,6 +21,17 @@ use crate::{
 };
 
 pub struct App;
+
+/// Where `users.yaml` is, from the directory the app starts in (the Dockerfile copies it).
+const FIXTURES: &str = "src/fixtures";
+
+/// Every row deleted and the demo account written again, what `cargo loco db seed --reset`
+/// does, for a running app. The demo account keeps its `pid`, so its sessions stay valid;
+/// any other account is gone and its cookie is signed out on the next request.
+pub async fn reset(ctx: &AppContext) -> Result<()> {
+    App::truncate(ctx).await?;
+    App::seed(ctx, Path::new(FIXTURES)).await
+}
 
 /// Loco's Tera engine over `assets/views/`, as a generated Loco app has it. Only `/about`
 /// uses it: the one page kept in Tera to show components inside a Tera view.
@@ -73,17 +84,32 @@ impl Hooks for App {
     }
 
     /// The first start in development seeds the demo account (see `seed`), so a fresh
-    /// checkout opens on notes rather than an empty page.
+    /// checkout opens on notes rather than an empty page. A public copy
+    /// (`DEMO_RESET_MINUTES`) seeds in any environment and then puts the data back on that
+    /// interval, so what one visitor wrote is gone for the next.
     async fn before_run(ctx: &AppContext) -> Result<()> {
-        if ctx.environment == Environment::Development
+        let every = seed::reset_minutes();
+        if (ctx.environment == Environment::Development || every.is_some())
             && users::Entity::find().count(&ctx.db).await? == 0
         {
-            Self::seed(ctx, Path::new("src/fixtures")).await?;
+            Self::seed(ctx, Path::new(FIXTURES)).await?;
             tracing::info!(
                 "seeded the demo account: {} / {}",
                 seed::EMAIL,
                 seed::PASSWORD
             );
+        }
+        if let Some(minutes) = every {
+            let ctx = ctx.clone();
+            tokio::spawn(async move {
+                loop {
+                    tokio::time::sleep(Duration::from_secs(minutes * 60)).await;
+                    match reset(&ctx).await {
+                        Ok(()) => tracing::info!("reset the demo data"),
+                        Err(e) => tracing::error!("could not reset the demo data: {e}"),
+                    }
+                }
+            });
         }
         Ok(())
     }

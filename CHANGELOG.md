@@ -97,6 +97,11 @@ Five changes to stable builders, each with what to do about it.
 - Fixed: 44px targets on a coarse pointer for a link outside a paragraph, the error
   summary's links and the settings page's navigation; long text wraps in an error summary,
   a description list's terms and the auth card's title.
+- New: the demo and `examples/loco-app` build as container images (`demo/Dockerfile`,
+  `examples/loco-app/Dockerfile`, `docs/deploy.md`), each with `GET /healthz`. The demo
+  reads `HOST` for the address it binds. The notes app has a production configuration and
+  `DEMO_RESET_MINUTES`, which seeds the demo account and puts the data back on that
+  interval. `scripts/images.sh` and CI's `images` job build and start both.
 
 #### M57
 

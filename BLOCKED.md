@@ -96,6 +96,12 @@ run only after every other check passes) are done.
 Yours: Settings → Pages → Source "GitHub Actions", then push `main`; the site lands at
 https://luis-serrano-l.github.io/loco-ui/ (put that link in `docs/launch-post.md`).
 
+Since M58 a real server can be hosted too: `demo/Dockerfile` and
+`examples/loco-app/Dockerfile` build, run and pass their health checks (`docs/deploy.md`,
+`scripts/images.sh`). Yours: pick a container host and an address, set `JWT_SECRET` and
+`DEMO_RESET_MINUTES` for the notes app, and tell me the two addresses for the README and
+the Pages banner. I push no image and deploy nothing.
+
 Posting stays with you and waits for the publish: the draft is `docs/launch-post.md`, and the
 suggested order is crate first, then r/rust and This Week in Rust, with the Pages link filled in.
 

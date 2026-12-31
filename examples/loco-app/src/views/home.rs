@@ -8,6 +8,13 @@ use crate::{
 
 /// Signed out: what the app is, and the way in.
 pub fn landing(ui: &Ui) -> Markup {
+    let hint = crate::seed::reset_minutes().map(|minutes| {
+        format!(
+            "Sign in as {} with the password {}. Everything is put back every {minutes} minutes, so do not keep anything here.",
+            crate::seed::EMAIL,
+            crate::seed::PASSWORD
+        )
+    });
     lui! {
         Flash;
         div class="notes-landing" {
@@ -17,6 +24,10 @@ pub fn landing(ui: &Ui) -> Markup {
             Cluster {
                 LinkButton("Sign in", "/signin") primary;
                 LinkButton("Create an account", "/signup");
+            }
+            // A public copy (`DEMO_RESET_MINUTES`) says how to get in and that nothing stays.
+            @if let Some(hint) = &hint {
+                Alert("Try it with the demo account") description=(hint.as_str());
             }
         }
         div class="notes-features" {
