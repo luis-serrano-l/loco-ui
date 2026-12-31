@@ -20,7 +20,45 @@ changelog under "Breaking changes":
 | The words of `i18n::Text` keys | a key removed or its meaning changed |
 | The minimum Rust version, or the range of `axum`, `maud` or `loco-rs` accepted | Loco 1.3 became the minimum in M55 |
 
-Adding a setter, a component, a token or a class is not breaking.
+Adding a setter, a component, a token or a class is not breaking. The enums a release adds
+to (`Component`, `Icon`, `Cap`, `i18n::Text`) are `#[non_exhaustive]`, so a `match` on one
+needs a `_` arm and a new variant does not break it.
+
+## Supported versions
+
+| What | Supported | Tested in CI |
+|---|---|---|
+| Rust | 1.88 or newer; 1.94 or newer with the `loco` feature, which is what loco-rs asks for | 1.88 (`msrv`, `oldest`), 1.94 (`oldest`), stable (the rest) |
+| Axum | 0.8, any patch | 0.8.0 (`oldest`) and the newest 0.8 |
+| Maud | 0.27, any patch | 0.27.0 (`oldest`) and the newest 0.27 |
+| Loco | 1.3 or newer, below 2 | 1.3.0 (`oldest`) and the newest 1.x, weekly |
+
+The oldest of each is pinned exactly in two small crates, `ci/oldest-axum` and
+`ci/oldest-loco`, which the `oldest` job builds and tests on the oldest Rust. The weekly
+workflow updates every dependency inside its range and runs the tests again, so a new Axum
+or Loco patch that breaks something opens an issue. Raising a minimum is a breaking change
+(the table above); the pin in `ci/` moves in the same commit.
+
+A new minor of Axum or Maud (0.9, 0.28) is a different crate to Cargo: support for it is a
+minor release of loco-ui, and the old one is dropped in the same release.
+
+## How it is enforced
+
+- **The Rust API**, by `cargo-semver-checks` on `loco-ui`, `loco-ui-caps` and
+  `loco-ui-macros` (`scripts/semver.sh`, the `semver` job). On every push it compares with
+  what was there before: a break fails the run unless the same commits add a
+  "**Breaking**" bullet to the changelog. Before a release it compares with the last
+  release and fails unless the version says minor.
+- **Class names, elements and attributes**, by the HTML snapshots in
+  `loco-ui/tests/snapshots/`, one per builder: a change shows as a diff that has to be
+  accepted by hand.
+- **Setters and their documentation**, by the `PROPS` tests: a setter missing from the
+  spec, or a spec entry with no setter, fails.
+- **Versions**, by the `msrv` and `oldest` jobs above.
+
+The tool reads function signatures and types. It cannot see a class that was renamed or a
+layout that moved, and it does not know stable from beta: a beta builder's setter is held
+to the same rule in CI, which is stricter than this page asks.
 
 ## A change of look is a change
 

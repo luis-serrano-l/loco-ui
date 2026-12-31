@@ -47,6 +47,17 @@ Five changes to stable builders, each with what to do about it.
 - New: `ui.checkbox(..).hide_label()` and `ui.switch(..).hide_label()` render the control
   alone, the label as its `aria-label`. The table's row and select-all boxes are built this
   way; their markup is unchanged.
+- **Breaking**: `Component`, `Icon` and `caps::Cap` are `#[non_exhaustive]`, so a release
+  can add a component, an icon or a capability without breaking a `match`. A `match` on
+  one of them outside the crate now needs a `_ => ..` arm; constructing and comparing
+  variants is unchanged. `cargo-semver-checks` found it: `Component::Resizable`, added
+  after the 0.2.0 release commit, was a breaking change by Cargo's rules.
+- Supported versions are written down and built: Rust 1.88 (1.94 with `loco`), Axum 0.8,
+  Maud 0.27, Loco 1.3 or newer (`docs/stability.md`). CI's new `oldest` job tests Axum
+  0.8.0 with Maud 0.27.0 on Rust 1.88 and Loco 1.3.0 on Rust 1.94, pinned in `ci/`.
+- CI's `semver` job covers `loco-ui-macros` too, runs on every push and blocks: a break in
+  the Rust API fails unless the same push adds a "**Breaking**" bullet here
+  (`scripts/semver.sh`; `--release` checks the version bump against the last release).
 
 #### M57
 

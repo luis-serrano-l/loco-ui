@@ -205,7 +205,7 @@ jobs:
         RUSTDOCFLAGS: --cfg docsrs -D warnings
 
   # The `rust-version` in the three published manifests. Up to `axum`: the `loco` feature
-  # needs 1.94, which loco-rs 1.2 declares itself.
+  # needs 1.94, which loco-rs declares itself; the `oldest` job builds it on that.
   msrv:
     runs-on: ubuntu-latest
     steps:
@@ -240,12 +240,12 @@ jobs:
     - name: cargo deny
       run: cargo deny --manifest-path loco-ui/Cargo.toml --all-features --exclude-dev check
 
-  # Public API changes against the branch a PR targets. Breaking changes are expected until
-  # 0.2.0 is tagged, so this only reports for now.
+  # docs/stability.md by a tool: the Rust API of the three published crates beside what was
+  # there before this push (the base branch on a pull request). A break fails unless the
+  # same commits add a "**Breaking**" bullet to the changelog; scripts/semver.sh has the
+  # rule, and its `--release` form is what the release skill runs against the last release.
   semver:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
     - uses: actions/checkout@v4
       with:
@@ -257,8 +257,45 @@ jobs:
     - uses: taiki-e/install-action@v2
       with:
         tool: cargo-semver-checks
+    # A first push, a forced one and a manual run have no earlier commit to name: the script
+    # then compares with the last release.
     - name: cargo semver-checks
-      run: cargo semver-checks -p loco-ui -p loco-ui-caps --baseline-rev origin/${{ github.base_ref }}
+      env:
+        BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+      run: |
+        if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+          scripts/semver.sh "$BASE"
+        else
+          scripts/semver.sh
+        fi
+
+  # The oldest Axum and Maud (on the MSRV) and the oldest Loco (on the Rust Loco needs) that
+  # docs/stability.md says are supported, pinned exactly in two small crates under ci/. The
+  # other jobs build what the lockfile holds, which is the newest.
+  oldest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - crate: oldest-axum
+            rust: "1.88"
+          - crate: oldest-loco
+            rust: "1.94"
+    name: oldest (${{ matrix.crate }}, Rust ${{ matrix.rust }})
+    steps:
+    - uses: actions/checkout@v4
+    - uses: dtolnay/rust-toolchain@master
+      with:
+        toolchain: ${{ matrix.rust }}
+    - uses: Swatinem/rust-cache@v2
+      with:
+        key: ${{ github.job }}-${{ matrix.crate }}
+        workspaces: ci/${{ matrix.crate }}
+    - name: Test on the pinned versions
+      run: |
+        cargo test --manifest-path ci/${{ matrix.crate }}/Cargo.toml
+        grep -A1 -E '^name = "(axum|maud|loco-rs)"$' ci/${{ matrix.crate }}/Cargo.lock
 
   # Links in the README, the docs and the changelog: local paths must exist and outside
   # addresses must answer. It stays out of `pages`' needs: a site that is down for an hour
@@ -310,8 +347,8 @@ jobs:
   # cookies and paging need `cargo run -p demo` (each page carries a banner saying so).
   # Turn Pages on in the repository settings with "GitHub Actions" as the source.
   pages:
-    # `deny` and `semver` stay out: a new advisory upstream should not hold back the demo.
-    needs: [lint, test, shots, install, browser, docs, docsrs, msrv, publish-dry-run]
+    # `deny` stays out: a new advisory upstream should not hold back the demo.
+    needs: [lint, test, shots, install, browser, docs, docsrs, msrv, oldest, semver, publish-dry-run]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

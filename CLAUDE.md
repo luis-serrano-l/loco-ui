@@ -37,6 +37,8 @@ scripts/snapshot.sh [dir]          # static GitHub Pages snapshot of every GET p
 cargo run -p loco-ui --features cli -- install <app> --dep-path "$PWD/loco-ui"   # the cargo-lui installer on a Loco app (also `auth`, `add`, `new`, `eject`; `--help`); tests/install.rs runs it on tests/fresh-loco-app
 scripts/verify.sh [--full]         # fmt check, clippy, tests but the Blitz crate (--full runs it too), <script> grep; run before committing. Clippy at every feature level, the installer test, rustdoc and the browser check run only in CI (.github/workflows/rust.yml, parallel jobs); never run them all locally
 scripts/check-script.sh            # the <script> grep alone; verify.sh, CI and the commit hook all call this one copy
+scripts/semver.sh [--release] [rev] # cargo-semver-checks on the three crates beside rev (default: the last release); CI runs it on every push: an API break needs a **Breaking** changelog bullet in the same push
+cargo test --manifest-path ci/oldest-axum/Cargo.toml   # the oldest Axum and Maud supported, pinned (ci/oldest-loco: Loco); CI's `oldest` job, on Rust 1.88 and 1.94
 ```
 
 ## Repo tooling

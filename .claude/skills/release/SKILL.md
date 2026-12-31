@@ -51,8 +51,11 @@ RUSTDOCFLAGS="--cfg docsrs" cargo +nightly doc --no-deps --all-features -p loco-
   in it, each crate carries its `LICENSE` and README.
 - The nightly doc build needs the `docsrs` cfg spelling the crates use (`doc_cfg`); a
   failure here fails on docs.rs too.
-- If `cargo-semver-checks` is installed: `cargo semver-checks -p loco-ui` against the last
-  published version (none before 0.2.0: skip and say so).
+- `scripts/semver.sh --release` (needs `cargo install cargo-semver-checks`): the three
+  crates beside the last release, the newest `v*` tag or before the first tag the last
+  "Release X.Y.Z" commit. It fails when the Rust API broke and the bumped version does not
+  say minor. Run it after step 3; a failure means the bump is too small, not that the check
+  is wrong.
 
 ## 5. Commit and stop
 

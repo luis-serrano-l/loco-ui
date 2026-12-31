@@ -10,6 +10,8 @@ scripts/verify.sh        # format check, clippy, tests, the <script> grep
 ```
 
 CI also runs clippy at every feature level, rustdoc, the docs.rs build, the 1.88 MSRV check,
+the oldest Axum and Loco supported (`ci/`), `cargo-semver-checks` (`scripts/semver.sh`: a
+break in the Rust API needs a "**Breaking**" bullet in the changelog in the same push),
 `cargo package`, `cargo deny`, the installer test and headless Firefox. You do not need to
 run those locally.
 
@@ -199,6 +201,8 @@ loco-ui-test/examples/probe.rs   render any HTML file through Blitz, print boxes
 docs/examples/              the /examples gallery's Blitz shots of the two example apps
 scripts/verify.sh           the local verification pass (CI runs the slow checks)
 scripts/check-script.sh     the <script> grep, shared by verify.sh, CI and the commit hook
+scripts/semver.sh           cargo-semver-checks on the three crates; `--release` before a release
+ci/oldest-axum, oldest-loco the oldest Axum, Maud and Loco supported, pinned; CI's `oldest` job
 loco-ui/src/_template.rs.txt  a component skeleton with a TODO per convention (not packaged)
 FINDINGS.md                 what works, what needs a fallback, what is impossible without JS
 CHANGELOG.md                what each version added; both crates share the version

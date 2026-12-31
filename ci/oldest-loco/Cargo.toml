@@ -1,0 +1,20 @@
+# The oldest Loco that loco-ui's `loco` feature says it supports, pinned exactly, on the
+# Rust that Loco itself needs. CI's `oldest` job runs `cargo test` here; it is its own
+# workspace so the pin does not reach the repository's lockfile. When loco-ui raises the
+# minimum, raise the pin with it (docs/stability.md, "Supported versions").
+[workspace]
+
+[package]
+name = "oldest-loco"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+
+[dependencies]
+loco-ui = { path = "../../loco-ui", features = ["loco"] }
+loco-rs = { version = "=1.3.0", default-features = false }
+axum = "0.8"
+maud = "0.27"
+serde = { version = "1", features = ["derive"] }
+validator = { version = "0.20", features = ["derive"] }

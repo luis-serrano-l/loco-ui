@@ -4034,9 +4034,27 @@ pushed, published or posted without the owner's yes.
   links, and `docs/examples/` shots were not retaken. Four **Breaking** notes in the
   changelog. Checked with the unit tests, Blitz and the Firefox browser check at 400, 1000
   and 1400px; Chrome and WebKit run only in CI.
-- [ ] auto · `cargo-semver-checks` in CI on the three published crates, so "stable" is
+- [x] auto · `cargo-semver-checks` in CI on the three published crates, so "stable" is
   enforced by a tool and not by a document. State the MSRV and the Loco and Axum versions
   supported, and test the oldest of each in CI.
+  Done: `scripts/semver.sh` runs `cargo-semver-checks` on `loco-ui`, `loco-ui-caps` and
+  `loco-ui-macros`. The `semver` job runs it on every push and pull request against what
+  was there before and blocks (it was pull requests only, two crates, `continue-on-error`):
+  a break fails unless the same commits add a "**Breaking**" bullet to the changelog, which
+  is the rule `docs/stability.md` already had. `--release` is the stricter form for the
+  `release` skill: against the last release, a break passes only when the version says
+  minor. Run against the "Release 0.2.0" commit it found one break, `Component::Resizable`
+  added to an exhaustive enum; `Component`, `Icon` and `caps::Cap` are now
+  `#[non_exhaustive]` (a **Breaking** note in the changelog). `docs/stability.md` has
+  "Supported versions" (Rust 1.88, 1.94 with `loco`; Axum 0.8; Maud 0.27; Loco 1.3 or
+  newer) and "How it is enforced". The new `oldest` job tests `ci/oldest-axum` (Axum 0.8.0,
+  Maud 0.27.0, Rust 1.88) and `ci/oldest-loco` (Loco 1.3.0, Rust 1.94), two crates outside
+  the workspace with exact pins; both passed locally on those toolchains with warnings
+  denied. `pages` needs `oldest` and `semver`. Kept different from the plan: no
+  `-Z direct-minimal-versions` job, because exact pins in a manifest say which versions
+  are tested and need no nightly. Not done here: the manifests still say 0.2.0 although
+  the tool and the changelog both say the next release breaks; which version is published
+  first is the owner's (BLOCKED.md).
 - [ ] auto, then Yours · Shrink the surface. 54 of 100 builders are beta. For each:
   graduate it (reviewer plus browser measurement, as M57 did), move it behind a cargo
   feature, or delete it. auto: the list with a recommendation per builder, the graduations
@@ -4065,8 +4083,10 @@ pushed, published or posted without the owner's yes.
 ## After the publish (waits on the owner's `cargo publish`)
 - [ ] README "Install", `docs/loco.md` and the `cargo lui install` git `rev=` pin switch to
   the crates.io version (`cargo add loco-ui --features …`); the "not on crates.io yet" line goes.
-- [ ] CI `semver` job compares with the published 0.2.0 (`--baseline-version 0.2.0` instead
+- [x] CI `semver` job compares with the published 0.2.0 (`--baseline-version 0.2.0` instead
   of the base branch) and loses its `continue-on-error`.
+  Done in M58 without the publish: the job blocks on every push, and
+  `scripts/semver.sh --release` compares with the newest `v*` tag once the publish is tagged.
 - [ ] Tick M13 box 4 (the publish); tag `v0.2.0`.
 - [ ] Launch (M26) and the Loco link (M29), both outward: the owner posts, from
   `docs/launch-post.md` with the Pages link.

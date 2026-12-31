@@ -1,0 +1,19 @@
+# The oldest Axum and Maud that loco-ui says it supports, pinned exactly, on the MSRV.
+# CI's `oldest` job runs `cargo test` here; it is its own workspace so the pins do not
+# reach the repository's lockfile. When loco-ui raises a minimum, raise the pin with it
+# (docs/stability.md, "Supported versions").
+[workspace]
+
+[package]
+name = "oldest-axum"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+[dependencies]
+loco-ui = { path = "../../loco-ui", features = ["axum"] }
+axum = "=0.8.0"
+maud = "=0.27.0"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", features = ["util"] }

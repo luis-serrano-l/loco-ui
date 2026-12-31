@@ -48,8 +48,16 @@ git tag v0.2.0 && git push --tags
 
 After the publish: README "Install" and `docs/loco.md` switch from the git dependency to
 `cargo add loco-ui` (and the installer's `rev=` pin to the crates.io version); tick ROADMAP
-M13 box 4 and the "After the publish" section; point the `semver` CI job at the
-published 0.2.0 (`--baseline-version`) and drop its `continue-on-error`.
+M13 box 4 and the "After the publish" section. The `semver` job needs nothing: since M58 it
+blocks on every push, and `scripts/semver.sh --release` compares with the newest `v*` tag
+once there is one.
+
+Since M58 the tool also says which version this is. `scripts/semver.sh --release` compares
+main with the "Release 0.2.0" commit of 2026-10-15 and fails: the changelog's "Since 0.2.0"
+section holds breaking changes, and `Component`, `Icon` and `Cap` became
+`#[non_exhaustive]`. Nothing was published, so either answer is honest: publish main as
+0.2.0 (fold "Since 0.2.0" into the 0.2.0 section and tag the publish commit), or publish
+it as 0.3.0 (the `release` skill bumps the three manifests). The manifests still say 0.2.0.
 
 ## Rename to `nojs-ui`? (M26, box 1), answered
 

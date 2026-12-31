@@ -36,9 +36,11 @@ use maud::{Markup, PreEscaped, Render, html};
 use crate::Ui;
 use crate::props::{Prop, PropKind};
 
-/// Which icon to draw.
+/// Which icon to draw. Not exhaustive: a release adds icons, so a `match` on it needs a
+/// `_` arm.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[allow(missing_docs)]
+#[non_exhaustive]
 pub enum Icon {
     ArrowLeft,
     ArrowRight,

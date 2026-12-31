@@ -1350,6 +1350,19 @@ gaps found, and what came of them:
   `lui-tabs-badge`, not `ui.badge`; a `.priority(2)` first column hides the cell that holds
   the lines of the hidden columns; skeleton rows and the totals row have no such lines; a
   stale `?edit.<id>=` key that matches no row still shows every column.
+- **What cargo-semver-checks sees of a component library.** It reads the Rust API:
+  against the 0.2.0 release commit it found one break in 32 commits, a variant added to the
+  exhaustive `Component` enum, and none of the eight the changelog lists, which are
+  classes, markup, layout and behaviour. So it guards the signatures and the snapshots
+  guard the HTML; neither sees a layout that moved, which is what the browser check and
+  the look check are for. It also cannot tell a stable builder from a beta one, so in CI
+  a beta setter is held to the stable rule
+  ([cargo-semver-checks](https://github.com/obi1kenobi/cargo-semver-checks) has no
+  per-item opt-out; a cargo feature around the beta builders would be one).
+- **A check on every push needs a rule for a break made on purpose.** With the version
+  unchanged the tool fails any break, and the version is bumped only at a release. The
+  rule in `scripts/semver.sh`: a break passes when the same commits add a "**Breaking**"
+  bullet to the changelog; at a release the version has to say it.
 - **One search box, two roots.** The nearest swap root wins, so a combobox that became its
   own root stopped updating the list it filters in `examples/loco-app` (the notes page).
   `.target(id)` names the caller's root through `data-lui-target`, and the script's

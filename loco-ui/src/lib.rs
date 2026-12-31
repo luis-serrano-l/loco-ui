@@ -378,9 +378,11 @@ pub(crate) fn subset_sheet(components: &[Component]) -> &'static &'static str {
 
 /// One component's stylesheet, for [`stylesheet_for`]: a variant per entry of
 /// [`COMPONENT_CSS`], in its order, and `Blocks` for every block. A test fails when the two
-/// lists drift apart, so a new component adds its variant at the end.
+/// lists drift apart, so a new component adds its variant at the end. Not exhaustive: a
+/// release adds components, so a `match` on it needs a `_` arm.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[allow(missing_docs)]
+#[non_exhaustive]
 pub enum Component {
     Layout,
     Button,

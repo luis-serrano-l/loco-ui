@@ -65,8 +65,10 @@ pub const COOKIE_PREFIX: &str = "lui-cap-";
 /// Cookie lifetime in seconds (30 days), so browser upgrades get re-detected eventually.
 pub const COOKIE_MAX_AGE: u32 = 30 * 24 * 60 * 60;
 
-/// One browser capability the server can learn about.
+/// One browser capability the server can learn about. Not exhaustive: a release adds
+/// capabilities, so a `match` on it needs a `_` arm.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Cap {
     /// The browser loaded the beacons at all. Absent on a first visit or a non-visual client.
     Probed,

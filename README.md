@@ -152,7 +152,9 @@ The other 80 are there to reach for when a page needs one: 26 more are stable an
 beta. A stable builder changes only in a breaking release, with a
 migration note in the changelog; a beta one is new and a setter may still be renamed.
 What counts as breaking, including a change of look, is in
-[`docs/stability.md`](docs/stability.md). The first Chrome, Firefox and Safari version with each
+[`docs/stability.md`](docs/stability.md), with the versions supported: Rust 1.88 (1.94 with
+Loco), Axum 0.8, Maud 0.27, Loco 1.3 or newer; CI builds the oldest of each and runs
+`cargo-semver-checks` on every push. The first Chrome, Firefox and Safari version with each
 component's full behaviour, and what is tested, is in [`docs/browsers.md`](docs/browsers.md).
 An app that already uses Tailwind, htmx or Alpine keeps it:
 [`docs/beside.md`](docs/beside.md) has the one setting each needs.
