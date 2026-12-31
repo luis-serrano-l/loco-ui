@@ -74,6 +74,14 @@ jobs:
     # The installer is behind `cli` (its toml_edit stays out of the library); its quick tests.
     - name: Tests (cli feature)
       run: cargo test -p loco-ui --features cli --bin cargo-lui --test install
+    # The `lui!` error messages are the compiler's text, pinned to one release
+    # (loco-ui-macros/tests/ui/RUSTC); on any other the test above skips them. Keep this
+    # toolchain and that file the same.
+    - uses: dtolnay/rust-toolchain@1.101
+    - name: Macro error messages (pinned rustc)
+      run: cargo +1.101 test -p loco-ui-macros --test compile_fail
+      env:
+        LUI_PINNED_RUSTC: 1
 
   # Blitz layout assertions and the screenshots in target/shots/.
   shots:

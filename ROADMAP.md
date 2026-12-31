@@ -3856,13 +3856,21 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
   each component's "Platform features" header: per component, the first Chrome, Firefox and
   Safari version with the full behaviour, and what an older one gets (the fallback). A test
   keeps it in step with the headers, like the README matrix.
-- [ ] auto · A scheduled CI job (weekly): `cargo update`, then the installer test against the
+- [x] auto · A scheduled CI job (weekly): `cargo update`, then the installer test against the
   newest Loco, the workspace tests on the newest stable Rust, and the browser check on the
   runners' current browsers. It opens an issue when it fails. This is the job FINDINGS M55
   asked for; it would have caught the Tera 2 break, the Rust 1.101 messages and the Firefox
   162 click a month earlier.
-- [ ] auto · `deny` is in `pages`' needs or reports on its own schedule, so an advisory does
+  Done: `.github/workflows/weekly.yml`, Mondays and on demand: `cargo update` in the
+  workspace and in the installer fixture, then four checks side by side (workspace tests,
+  the installer test with its scaffold, the browser check, `cargo deny`). A failing check
+  opens the issue "Weekly check failed: <check>" or comments on the open one. Not run yet:
+  a schedule starts only from the default branch, so its first run is after the push.
+- [x] auto · `deny` is in `pages`' needs or reports on its own schedule, so an advisory does
   not sit red for a month beside a green deploy. Dependabot covers `cargo` as well as npm.
+  Done: `deny` stays out of `pages`' needs, as the comment there argues, and is the fourth
+  check of the weekly run, read against the committed lockfile, so an advisory becomes an
+  issue within a week. Dependabot already covered `cargo` (monthly); nothing to add.
 - [ ] auto · Loco with Tera: find out and write down whether one component can be used in an
   app that keeps its Tera views (a Tera function that renders a builder, or a Maud fragment
   passed into the template context). If it works, `docs/start/loco.md` gets the recipe and
@@ -3885,9 +3893,14 @@ marked "auto" need no decision and are worked top to bottom; "Yours" wait on the
   (completion of setters, go to definition, the position of an error) and record it in
   `docs/ergonomics.md`. Where spans can be improved in `loco-ui-macros`, improve them; the
   `trybuild` files pin the result.
-- [ ] auto · The compiler-message tests no longer break with each Rust release: pin them to
+- [x] auto · The compiler-message tests no longer break with each Rust release: pin them to
   the MSRV toolchain in CI, or normalise the context lines, so `test` fails only when the
   macro's own message changes.
+  Done: the messages are pinned to one release, named in `loco-ui-macros/tests/ui/RUSTC`
+  (1.101). On another compiler the test prints why and skips; CI's `test` job installs
+  1.101 for this one test and sets `LUI_PINNED_RUSTC=1`, which makes a mismatch a failure,
+  so the cases cannot go unrun. Normalising the context lines was the other way; it would
+  have hidden a real change in where an error points.
 - [ ] Yours: publish to crates.io (BLOCKED.md, "The publish itself"). Until then there is no
   semver, no `cargo update` and no docs.rs page, and it is the first thing a visitor checks.
 - [ ] Yours: a hosted demo server where forms, sorting and uploads work (BLOCKED.md, M26

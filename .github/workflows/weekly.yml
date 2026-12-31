@@ -1,0 +1,71 @@
+name: Weekly
+
+# What breaks without a commit: a new Loco, a new Rust, a new Firefox, a new advisory. Each
+# Monday this updates every dependency inside its semver range and runs the checks that the
+# lockfile and the last green run would otherwise hide (FINDINGS, M55 and M57). A failure
+# opens an issue, or adds a comment to the one already open; nothing here deploys.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  newest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: tests
+            run: cargo test --workspace --exclude loco-ui-test
+          - check: installer
+            run: cargo test -p loco-ui --features cli --test install -- --include-ignored
+          - check: browser
+            run: |
+              cargo build -p demo
+              npm install --prefix scripts --no-audit --no-fund
+              firefox --version
+              node scripts/browser-check.mjs
+          - check: advisories
+            run: cargo deny --manifest-path loco-ui/Cargo.toml --all-features --exclude-dev check
+    steps:
+    - uses: actions/checkout@v4
+    - uses: dtolnay/rust-toolchain@stable
+    - name: System libraries
+      run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev
+    - uses: taiki-e/install-action@v2
+      with:
+        tool: sea-orm-cli@2,cargo-deny
+    # The advisories are read against the committed lockfile: that is what a user of the
+    # repository builds. Every other check runs on the newest versions the manifests allow.
+    - name: Newest dependencies
+      if: matrix.check != 'advisories'
+      run: |
+        rustc --version
+        cargo update
+        cargo update --manifest-path loco-ui/tests/fresh-loco-app/Cargo.toml
+        cargo tree -p loco-rs --depth 0
+    - name: ${{ matrix.check }}
+      run: ${{ matrix.run }}
+    - name: Open or update the issue
+      if: failure()
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TITLE: "Weekly check failed: ${{ matrix.check }}"
+        RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        body="The weekly run on the newest Rust, dependencies and browser failed in \`${{ matrix.check }}\`: $RUN"
+        number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')
+        if [ -n "$number" ]; then
+          gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+        else
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$body"
+        fi
