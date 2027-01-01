@@ -121,7 +121,15 @@ pub(crate) async fn landing(ui: Ui) -> Page {
                         figcaption { (path) }
                         pre tabindex="0" aria-label=(path) { code { (crate::code::highlight(&code)) } }
                     }
-                    div class="lui-home-live" { (start(&ui)) }
+                    div class="lui-home-live" {
+                        // A tab link carries the tabs' own state only; with the script off
+                        // it must also keep the page that way.
+                        @if script_off {
+                            (PreEscaped(start(&ui).into_string().replace("href=\"/?tab.", "href=\"/?script=off&amp;tab.")))
+                        } @else {
+                            (start(&ui))
+                        }
+                    }
                 }
                 p class="lui-home-hint" {
                     @if script_off {

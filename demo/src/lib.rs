@@ -26,8 +26,12 @@ use tower_http::compression::{
 };
 
 /// Every demo path the no-script test and the screenshot test visit.
-pub const PATHS: [&str; 110] = [
+pub const PATHS: [&str; 113] = [
     "/",
+    // The landing page's tabs, so the static export has them.
+    "/?tab.server=0",
+    "/?tab.server=1",
+    "/?tab.server=2",
     "/components",
     "/caps",
     "/button?loading=1",
