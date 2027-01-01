@@ -18,7 +18,7 @@ caps: all
 <circle cx="11" cy="11" r="8"/>
 <path d="m21 21-4.3-4.3"/>
 </svg>
-<input id="lui-palette-q" class="lui-palette-input" name="q" type="search" value="new" placeholder="Type a command or a page" list="lui-palette-list" autocomplete="off" autofocus aria-label="Search">
+<input id="lui-palette-q" class="lui-palette-input" name="q" type="text" value="new" placeholder="Type a command or a page" list="lui-palette-list" autocomplete="off" autofocus aria-label="Search">
 <button type="submit" class="lui-button lui-button-primary lui-button-small" data-size="1" data-tone="brand" data-variant="solid">Go</button>
 </form>
 </search>
@@ -77,7 +77,7 @@ caps: none
 <circle cx="11" cy="11" r="8"/>
 <path d="m21 21-4.3-4.3"/>
 </svg>
-<input id="lui-palette-q" class="lui-palette-input" name="q" type="search" value="new" placeholder="Type a command or a page" list="lui-palette-list" autocomplete="off" autofocus aria-label="Search">
+<input id="lui-palette-q" class="lui-palette-input" name="q" type="text" value="new" placeholder="Type a command or a page" list="lui-palette-list" autocomplete="off" autofocus aria-label="Search">
 <button type="submit" class="lui-button lui-button-primary lui-button-small" data-size="1" data-tone="brand" data-variant="solid">Go</button>
 </form>
 </search>

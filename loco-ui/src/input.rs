@@ -1535,6 +1535,9 @@ input[type=color] { padding: 0.25rem; }
 input[type=file] { padding-block: 0; line-height: calc(var(--lui-control-h) - 2px); }
 input::file-selector-button { font: inherit; font-weight: 500; color: var(--lui-fg); background: transparent; border: 0; padding: 0 0.5rem 0 0; }
 :is(input, select, textarea):focus-visible { border-color: var(--lui-ring); }
+/* WebKit puts focus on a part inside a date or time field (the day, the month): the field
+   then matches :focus-within and not :focus-visible, so it drew no ring (M58). */
+input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week]):focus-within { border-color: var(--lui-ring); outline: 3px solid color-mix(in srgb, var(--lui-ring) 50%, transparent); }
 /* Chrome stops Tab on the picker button of a date or time field, a part of the control the
    field's own ring does not follow (the field no longer matches :focus there). */
 input::-webkit-calendar-picker-indicator:focus-visible { outline: 2px solid var(--lui-ring); outline-offset: 1px; border-radius: var(--lui-radius-sm); }

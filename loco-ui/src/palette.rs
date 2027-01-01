@@ -306,7 +306,9 @@ impl Render for Palette<'_> {
             search {
                 form method="get" action=(action) class="lui-palette-form" {
                     (Icon::Search)
-                    (Input::search_box("q", label, query.unwrap_or("")).id(&input_id).list(&list_id).autofocus().autocomplete("off").placeholder(ui.text(Text::TypeCommand)).class("lui-palette-input"))
+                    // A text field, not type="search": WebKit gives Escape in a search field
+                    // to the field, and the popover around it stays open (FINDINGS, M58).
+                    (Input::text_box("q", label, query.unwrap_or("")).id(&input_id).list(&list_id).autofocus().autocomplete("off").placeholder(ui.text(Text::TypeCommand)).class("lui-palette-input"))
                     (ui.button(ui.text(Text::Go)).primary().small())
                 }
             }

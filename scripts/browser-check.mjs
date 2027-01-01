@@ -61,7 +61,8 @@ const { sessionId } = await wd("POST", "/session", { capabilities: { alwaysMatch
 const S = "/session/" + sessionId;
 const go = (path) => wd("POST", S + "/url", { url: DEMO + path });
 const js = (script, ...args) => wd("POST", S + "/execute/sync", { script, args });
-const find = (css) => wd("POST", S + "/element", { using: "css selector", value: css }).then((e) => Object.values(e)[0]);
+const find = (css) => wd("POST", S + "/element", { using: "css selector", value: css })
+  .then((e) => Object.values(e)[0], (e) => { throw new Error(`${e.message} (${css})`); });
 // A swap can land between find and click; a stale reference just means "find it again".
 // In Firefox 162, for up to half a second after a navigation, a point inside a table that
 // scrolls in a query container hits the <table>, not the cell or button drawn there, and a
@@ -73,6 +74,10 @@ const click = async (css, tries = 10) => wd("POST", S + `/element/${await find(c
     if (tries > 0 && /scrolled into view|not interactable/.test(e.message)) { await sleep(100); return click(css, tries - 1); }
     throw e;
   });
+// The Enter key. WebDriver has two: Return (U+E006) and Enter (U+E007, the keypad's).
+// WebKitWebDriver sends no keypress for the second, so a form is not submitted; every
+// engine takes the first.
+const ENTER = "\ue006";
 const type = async (css, text) => wd("POST", S + `/element/${await find(css)}/value`, { text });
 const navigations = () => js("return performance.getEntriesByType('navigation').length");
 async function until(fn, what, ms = 3000) {
@@ -339,7 +344,16 @@ try {
   await go("/palette");
   await click("main .lui-palette-open");
   await until(async () => await js("return document.querySelector('#cmd').matches(':popover-open') && document.activeElement.name === 'q'"), "palette: opens focused");
-  await type("#cmd input[name=q]", "Toasts\ue007"); // Enter
+  await type("#cmd input[name=q]", "Toasts" + ENTER);
+  // WebKitGTK 2.52 gives the first Enter to the field's open <datalist> list (it closes
+  // it) and sends no keypress; the second one submits the form (FINDINGS, M58).
+  if (BROWSER === "webkit") {
+    await sleep(500);
+    if ((await js("return location.pathname")) === "/palette") {
+      skip("palette: one Enter goes to the page", "the first Enter closes the datalist suggestions, the second submits");
+      await type("#cmd input[name=q]", ENTER);
+    }
+  }
   await until(async () => (await js("return location.pathname")) === "/toast", "palette: exact name goes to its page");
 
   // Toasts: posted, stacked in the corner, calm ones fade, danger stays.
@@ -541,6 +555,7 @@ try {
   // have none (a page that depends on server state must not be reused), so there the click
   // fetches again (FINDINGS, M57).
   if (BROWSER === "chrome") skip("index: the prefetched page came from the cache", "Chrome does not reuse a prefetch that has no freshness lifetime");
+  else if (BROWSER === "webkit") skip("index: the prefetched page came from the cache", "WebKit does not act on <link rel=prefetch>; the click fetches the page");
   else assert(await js("return performance.getEntriesByType('navigation')[0].transferSize") === 0, "index: the prefetched page came from the cache");
   assert(await js("return document.documentElement.dataset.theme") === "dark", "index: the cached copy follows the theme cookie");
   await click(".lui-theme button[value=auto]");
@@ -583,13 +598,18 @@ try {
   // demo ships one script, so this driver puts the other in, as it does axe. Any uncaught
   // error, rejected promise or policy violation fails.
   const tool = (file) => readFileSync(new URL("./node_modules/" + file, import.meta.url), "utf8");
+  // WebKitWebDriver holds a string evaluated from an injected script to the page's policy
+  // (no 'unsafe-eval'), where geckodriver and chromedriver let it through. There the
+  // source is written into the injected script itself, which the policy does not cover.
+  const inline = BROWSER === "webkit";
+  const evaluate = (source) => inline ? `(function () {\n${source}\n}).call(window);` : "(0, eval)(arguments[0]);";
   const load = (source) => wd("POST", S + "/execute/sync", {
-    args: [source],
+    args: inline ? [] : [source],
     script: `const note = (m) => { document.documentElement.dataset.errors = (document.documentElement.dataset.errors || "") + m + "\\n"; };
       addEventListener("error", (e) => note(e.message));
       addEventListener("unhandledrejection", (e) => note(String(e.reason)));
       addEventListener("securitypolicyviolation", (e) => note("csp: " + e.violatedDirective));
-      (0, eval)(arguments[0]);`,
+      ${evaluate(source)}`,
   });
   const errors = () => js("return document.documentElement.dataset.errors || ''");
   const style = (css, prop) => js("return getComputedStyle(document.querySelector(arguments[0]))[arguments[1]]", css, prop);
@@ -665,7 +685,7 @@ try {
   // A scroll-driven one (.reveal(), where the browser has view timelines) is cancelled: it
   // has no end to jump to, and without it the tile is as it is once scrolled into view.
   function audit(source, done) {
-    (0, eval)(source);
+    if (source) (0, eval)(source);
     for (const a of document.getAnimations()) {
       if (a.timeline && a.timeline !== document.timeline) { a.cancel(); continue; }
       const end = a.effect && a.effect.getComputedTiming().endTime;
@@ -685,6 +705,9 @@ try {
   };
   const setCookies = async (pairs) => {
     await wd("DELETE", S + "/cookie");
+    // WebKitWebDriver answers Add Cookie with success and stores nothing; there the page
+    // writes them (they are plain cookies of the page's own origin).
+    if (BROWSER === "webkit") return js("arguments[0].split('; ').forEach(function (c) { document.cookie = c + '; path=/'; })", pairs);
     for (const pair of pairs.split("; ")) {
       const [name, value] = pair.split("=");
       await wd("POST", S + "/cookie", { cookie: { name, value, path: "/" } });
@@ -698,8 +721,10 @@ try {
       for (const path of paths) {
         await go(path);
         const found = await wd("POST", S + "/execute/async", {
-          args: [axe],
-          script: "(" + audit + ")(arguments[0], arguments[arguments.length - 1]);",
+          args: inline ? [] : [axe],
+          script: inline
+            ? evaluate(axe) + "(" + audit + ")(null, arguments[arguments.length - 1]);"
+            : "(" + audit + ")(arguments[0], arguments[arguments.length - 1]);",
         });
         for (const v of found) {
           if (((path === "/" || path === "/components") && v.id === "landmark-unique") || (path === "/stream" && v.id === "region")) continue;
@@ -780,13 +805,19 @@ try {
   const isOpen = (sel) => js("var e = document.querySelector(arguments[0]); return e.localName === 'dialog' ? e.open : e.matches(':popover-open')", sel);
   for (const [path, trigger, panel, name] of overlays) {
     await go(path);
+    // The forced cookies ask for popover="hint", which an engine without it treats as
+    // "manual" (no Escape). Its own visitors never get that variant: it is not detected.
+    if (await js("var p = document.querySelector(arguments[0]); return p.getAttribute('popover') === 'hint' && p.popover !== 'hint'", panel)) {
+      skip(`keyboard: Escape closes the ${name}`, "no popover=hint in this engine; the server only sends it on a detected capability");
+      continue;
+    }
     await click(trigger);
     await until(() => isOpen(panel), `${name} open`);
     await press("\ue00c");
     await until(async () => !(await isOpen(panel)), `${name} closed by Escape`);
     assert(true, `keyboard: Escape closes the ${name}`);
     await js("document.querySelector(arguments[0]).focus()", trigger);
-    await press("\ue007");
+    await press(ENTER);
     await until(() => isOpen(panel), `${name} opened by Enter`);
     const inside = await js("var p = document.querySelector(arguments[0]); return p.localName !== 'dialog' || p.contains(document.activeElement)", panel);
     await press("\ue00c");
@@ -797,7 +828,7 @@ try {
   // still puts focus back on the button.
   await go("/popover");
   await js("document.querySelector('main button[popovertarget=lui-menu-account]').focus()");
-  await press("\ue007");
+  await press(ENTER);
   await until(() => isOpen("#lui-menu-account"), "menu opened by Enter");
   await press("\ue015");
   const onItem = await js("return !!document.activeElement.closest('#lui-menu-account')");
@@ -810,7 +841,7 @@ try {
     await setCookies(caps.old);
     await go("/popover");
     await js("document.querySelector('main #lui-menu-account > summary').focus()");
-    await press("\ue007");
+    await press(ENTER);
     await until(() => js("return document.querySelector('main #lui-menu-account').open"), "menu fallback opened by Enter");
     await press("\ue004");
     const within = await js("return !!document.activeElement.closest('#lui-menu-account') && document.activeElement.localName !== 'summary'");
@@ -845,15 +876,15 @@ try {
     await until(() => js("return !!document.querySelector('input[name=name]')"), "wizard back at its first step");
   }
   await type("input[name=name]", "Ada");
-  await type("input[name=email]", "ada@lovelace.dev\ue007");
+  await type("input[name=email]", "ada@lovelace.dev" + ENTER);
   await until(() => js("return !!document.querySelector('input[name=topics]')"), "wizard on its optional step");
-  await type("input[name=topics]", "rust\ue007");
+  await type("input[name=topics]", "rust" + ENTER);
   await until(() => js("return !!document.querySelector('.lui-wizard-review')"), "wizard on its review step");
   assert((await text(".lui-wizard-review")).includes("rust"), "keyboard: Enter on an optional wizard step goes on with its answers, not Skip");
   await go("/counter");
   const was = await text(".lui-counter output"), want = was === "6" ? "8" : "6";
   await js("document.querySelector('.lui-counter input[name=value]').value = ''");
-  await type(".lui-counter input[name=value]", want + "\ue007");
+  await type(".lui-counter input[name=value]", want + ENTER);
   await until(async () => (await text(".lui-counter output")) === want, `counter set to ${want} by Enter`);
   assert(true, "keyboard: Enter in a typed counter sets the value, not the decrement");
 
@@ -863,7 +894,9 @@ try {
   await click(".lui-kanban-move button");
   await until(() => js("return document.activeElement.closest('.lui-kanban-card') && document.activeElement.id.startsWith(arguments[0].replace(/-\\w+$/, '-'))", moved), "kanban: focus on the moved card");
   assert(true, "keyboard: after a Kanban move, focus stays on the moved card's button");
-  await go("/list");
+  // WebKitWebDriver sometimes answers this navigation while the page is still the board
+  // (the move's swap was just applied); asked again, it goes.
+  await until(async () => { await go("/list"); return (await js("return location.pathname")) === "/list"; }, "the list page opened");
   await click(".lui-pager-more");
   await until(() => js("return document.activeElement.id === 'more'"), "pager: focus on the first new row");
   assert(true, "keyboard: Load more moves focus to the first new row");
@@ -973,6 +1006,15 @@ try {
         stops++;
       }
       for (let i = 0; i < total; i++) if (!reached.has(String(i))) unreached.push(`${path} [${variant}]: ${await js("return (" + describe + ")(arguments[0])", i)}`);
+    }
+  }
+  // WebKitGTK leaves <input type="color"> out of the Tab order (a click or the label opens
+  // its picker); nothing in the page decides that (FINDINGS, M58).
+  if (BROWSER === "webkit") {
+    const colours = unreached.filter((u) => u.includes("input") && u.includes(".lui-color-input"));
+    if (colours.length) {
+      skip(`keyboard: Tab reaches ${colours.length} colour fields`, "WebKitGTK does not stop Tab on a colour field");
+      unreached.splice(0, unreached.length, ...unreached.filter((u) => !colours.includes(u)));
     }
   }
   if (unreached.length) console.error(unreached.join("\n"));

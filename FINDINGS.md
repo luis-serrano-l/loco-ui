@@ -1464,3 +1464,33 @@ gaps found, and what came of them:
 - **A dialog without invoker commands has no focus return to test.** It opens by a page
   load (`?dialog=<id>`) and closes by a link to the page without it, so focus starts at
   the top of the page both times. The walk asserts only that it comes open.
+- **WebKitGTK 2.52, first full run of the browser check** (WebKitWebDriver and MiniBrowser
+  under Xvfb, the driver unpacked from its `.deb`, nothing installed). Two faults in the
+  library, fixed:
+  - Escape in an `<input type="search">` goes to the field and never reaches the popover
+    around it, so the command palette could not be closed from the keyboard. Its field is
+    `type="text"` now. The filter boxes of the table, select and combobox are still
+    `type="search"`; none sits in a popover that Escape must close.
+  - Focus in a date or time field is on a part inside it (the day, the month). The field
+    matches `:focus-within`, not `:focus-visible`, so it drew no ring. Those five types
+    take the ring on `:focus-within`.
+
+  What the engine does differently, each skipped by name in the check:
+  - Invoker commands are not detected (the `@supports` beacon for `Cap::Invokers` asks for
+    `::picker(select)`), so the dialog arrives as the `:target` link fallback. With the
+    cookie forced, `command="show-modal"` works there: the detection is stricter than it
+    needs to be, and the fallback is what its visitors get.
+  - The first Enter in a field with an open `<datalist>` list closes the list; the second
+    submits. In Firefox and Chrome one Enter submits.
+  - `<link rel="prefetch">` is not acted on.
+  - `popover="hint"` is read as `manual`. The hover card only sends it with interest
+    invokers, which are not detected either.
+  - `<input type="color">` is not a Tab stop.
+- **WebKitWebDriver beside geckodriver and chromedriver.** Add Cookie answers with success
+  and stores nothing (the check writes cookies from the page there). The keypad Enter
+  (U+E007) sends no `keypress`, so it submits no form; Return (U+E006) does, in every
+  driver. A string evaluated from an injected script is held to the page's
+  Content-Security-Policy (`unsafe-eval`), so axe and the other tools are written into the
+  injected script itself. "stale element reference" comes with an empty message, and a
+  click just after a navigation can answer "element not interactable" or find the
+  navigation not yet made; the check retries those.

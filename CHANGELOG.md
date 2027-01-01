@@ -48,6 +48,12 @@ Five changes to stable builders, each with what to do about it.
   moved to `/components`, with a link to each layer at the top.
 - Fixed: in Chrome, focus on the picker button of a date or time field, and on a carousel's
   generated previous, next and dot buttons, draws a ring.
+- Fixed: in WebKit, Escape closes the command palette. Its field is `type="text"` now, not
+  `type="search"`: WebKit gives Escape in a search field to the field and the popover
+  stayed open. The field loses the browser's clear button; a selector on
+  `.lui-palette-input[type=search]` no longer matches.
+- Fixed: in WebKit, a date or time field draws its focus ring (focus there is on a part
+  inside the field, which matches `:focus-within` and not `:focus-visible`).
 - New: `.id(..)` on `Select`, `Combobox` and `RadioGroup`, for two with one name on a page.
   The ids without it are unchanged.
 - New: `ui.checkbox(..).hide_label()` and `ui.switch(..).hide_label()` render the control

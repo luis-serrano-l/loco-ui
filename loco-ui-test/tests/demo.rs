@@ -1013,7 +1013,7 @@ async fn stats_and_empty_state() {
 async fn command_palette_suggests_and_lists_matches() {
     let page = Page::render(demo::router(), "/palette?q=ta", MODERN).await;
     assert!(page.exists("button.lui-palette-open[popovertarget=cmd][accesskey=j]"));
-    assert!(page.exists("#cmd[popover] input[type=search][list=cmd-list][autofocus]"));
+    assert!(page.exists("#cmd[popover] input[type=text][list=cmd-list][autofocus]"));
     assert!(page.count("datalist#cmd-list option") >= 19);
     assert!(!page.is_visible("#cmd"), "the popover is closed on arrival");
     assert!(
