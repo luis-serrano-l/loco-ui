@@ -538,7 +538,8 @@ impl Files {
         let record = fs::read_to_string(app.join(RECORD)).unwrap_or_default();
         let ours = |old: &str| untouched(&record, file, name, old);
         let verb = match &old {
-            Some(old) if old == content => {
+            // A checkout with CRLF line ends holds the same file: not one to upgrade.
+            Some(old) if old.replace("\r\n", "\n") == content.replace("\r\n", "\n") => {
                 println!("unchanged {}", path.display());
                 return self.record(app, &record, file, content);
             }

@@ -348,6 +348,13 @@ fn an_older_install_is_upgraded_and_an_edit_is_kept() {
     );
     fs::write(app.join(look), old).unwrap();
     assert!(lui(&["install"], &app, &["--rev", "4567def"]).contains("upgraded"));
+
+    // The same files checked out with CRLF line ends are the same files.
+    let crlf = read(&app, look).replace('\n', "\r\n");
+    fs::write(app.join(look), &crlf).unwrap();
+    let windows = lui(&["install"], &app, &["--rev", "4567def"]);
+    assert!(!windows.contains("upgraded"), "{windows}");
+    assert_eq!(read(&app, look), crlf);
 }
 
 /// A dependency the owner pointed somewhere else is theirs: a path stays a path.
