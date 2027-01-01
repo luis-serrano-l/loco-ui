@@ -69,7 +69,8 @@ const find = (css) => wd("POST", S + "/element", { using: "css selector", value:
 const click = async (css, tries = 10) => wd("POST", S + `/element/${await find(css)}/click`, {})
   .catch(async (e) => {
     if (/stale/.test(e.message)) return click(css, tries);
-    if (tries > 0 && /scrolled into view/.test(e.message)) { await sleep(100); return click(css, tries - 1); }
+    // WebKitWebDriver answers "element not interactable" for a moment after a navigation.
+    if (tries > 0 && /scrolled into view|not interactable/.test(e.message)) { await sleep(100); return click(css, tries - 1); }
     throw e;
   });
 const type = async (css, text) => wd("POST", S + `/element/${await find(css)}/value`, { text });
