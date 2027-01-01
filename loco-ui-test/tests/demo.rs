@@ -14,7 +14,7 @@ fn shot(page: &mut Page, name: &str) {
 /// `index-modern.png` is the proof that a theme is a value passed to `Page::tokens`.
 #[tokio::test]
 async fn index_under_another_palette() {
-    let mut page = Page::render(demo::router(), "/?palette=linen", MODERN).await;
+    let mut page = Page::render(demo::router(), "/components?palette=linen", MODERN).await;
     assert!(
         page.exists("style.lui-tokens"),
         "Page::tokens emits the token overrides"
@@ -27,7 +27,7 @@ async fn index_under_another_palette() {
 /// a component rendered live on a stage, with a box, not just its name.
 #[tokio::test]
 async fn every_group_on_the_index_has_a_live_component() {
-    let page = Page::render_at(demo::router(), "/", MODERN, 1280, 900).await;
+    let page = Page::render_at(demo::router(), "/components", MODERN, 1280, 900).await;
     let groups = page.count(".lui-index > ul");
     // The components sidebar heads its overview link "Components" (M42), then one per group.
     let headings =
@@ -51,8 +51,12 @@ async fn every_group_on_the_index_has_a_live_component() {
 /// folds into a `<details>` above the page on a phone. Shots at 1280 and 420 wide.
 #[tokio::test]
 async fn the_sidebar_is_a_column_when_wide_and_folds_when_narrow() {
-    for path in ["/", "/dialog"] {
-        let name = if path == "/" { "index" } else { "dialog" };
+    for path in ["/components", "/dialog"] {
+        let name = if path == "/components" {
+            "index"
+        } else {
+            "dialog"
+        };
         let mut wide = Page::render_at(demo::router(), path, MODERN, 1280, 900).await;
         let nav = wide
             .bbox(".lui-site-nav .lui-sidebar")
@@ -63,7 +67,7 @@ async fn the_sidebar_is_a_column_when_wide_and_folds_when_narrow() {
             "{path}: the sidebar is beside the page: {nav:?} {main:?}"
         );
         assert!(
-            main.width > 832.0 || path != "/",
+            main.width > 832.0 || path != "/components",
             "{path}: the index is wider than 52rem: {main:?}"
         );
         assert_eq!(

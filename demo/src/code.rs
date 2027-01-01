@@ -8,7 +8,8 @@ use std::sync::LazyLock;
 
 /// Every file with `// code:` markers, as `(path, source)`, so every component page can show
 /// the code that draws it. A new route file goes here.
-pub(crate) const SOURCES: [(&str, &str); 13] = [
+pub(crate) const SOURCES: [(&str, &str); 14] = [
+    ("demo/src/landing.rs", include_str!("landing.rs")),
     ("demo/src/routes/theme.rs", include_str!("routes/theme.rs")),
     (
         "demo/src/routes/blocks.rs",

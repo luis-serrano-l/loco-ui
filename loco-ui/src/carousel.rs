@@ -184,6 +184,8 @@ pub const CSS: &str = r#"
   .lui-carousel-viewport::scroll-button(inline-start) { content: "\2039" / attr(data-prev); inset-inline-start: calc(anchor(start) + 0.5rem); }
   .lui-carousel-viewport::scroll-button(inline-end) { content: "\203A" / attr(data-next); inset-inline-end: calc(anchor(end) + 0.5rem); }
   @media (pointer: coarse) { .lui-carousel-viewport::scroll-button(*) { width: var(--lui-hit); height: var(--lui-hit); } }
+  /* Tab stops on the generated buttons, which take none of the page's own focus rules. */
+  .lui-carousel-viewport::scroll-button(*):focus-visible { outline: 2px solid var(--lui-ring); outline-offset: 2px; }
 }
 @supports selector(::scroll-marker) {
   .lui-carousel-dots { display: none; }
@@ -191,6 +193,7 @@ pub const CSS: &str = r#"
   .lui-carousel-viewport::scroll-marker-group { display: flex; justify-content: center; gap: var(--lui-space-2); padding-top: var(--lui-space-3); }
   .lui-carousel-item::scroll-marker { content: "" / attr(aria-label); width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--lui-gray-6); }
   .lui-carousel-item::scroll-marker:target-current { background: var(--lui-fg); }
+  .lui-carousel-item::scroll-marker:focus-visible { outline: 2px solid var(--lui-ring); outline-offset: 2px; }
 }
 "#;
 

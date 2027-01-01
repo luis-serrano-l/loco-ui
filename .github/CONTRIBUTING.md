@@ -144,7 +144,7 @@ search as you type, in-place table sort, wizard steps, live range output, theme)
   `--lui-overlay` from them; `--lui-font-sans` and `--lui-font-mono` can be overridden on `:root`.
   `layout::Tokens` holds them for light and dark, `ui.page(..).tokens(&t)` applies another set
   once per page, and `docs/theming.md` says what each one affects and which pairs must keep contrast.
-  `/?palette=linen` in the demo is the same index under a second palette.
+  `/components?palette=linen` in the demo is the same index under a second palette.
   `scripts/look.sh` shoots every demo page (light and dark, 1280, 768 and 420 wide) beside the
   reference library page it copies (Radix Themes, shadcn, Origin UI, Tremor, Dice UI, Magic UI),
   for comparing by eye; `--only <name>` shoots one page, `--tag before` writes to its own

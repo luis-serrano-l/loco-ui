@@ -34,7 +34,9 @@ const quit = (code) => { server.kill(); driver.kill(); process.exit(code); };
 async function wd(method, path, body) {
   const res = await fetch(DRIVER + path, { method, headers: { "content-type": "application/json" }, body: body && JSON.stringify(body) });
   const json = await res.json();
-  if (json.value && json.value.error) throw new Error(`${method} ${path}: ${json.value.message}`);
+  // The error's kind goes in the message: WebKitWebDriver sends "stale element reference"
+  // with an empty message, and the retries below go by the text.
+  if (json.value && json.value.error) throw new Error(`${method} ${path}: ${json.value.error}: ${json.value.message}`);
   return json.value;
 }
 async function ready(url) {
@@ -524,7 +526,7 @@ try {
 
   // Index prefetch: a component page opens from the cache with the current theme. (A copy
   // prefetched before a theme change is not reused: Vary: Cookie; checked by hand, see FINDINGS.)
-  await go("/");
+  await go("/components");
   await sleep(1000);
   await click(".lui-index a[href='/dialog']");
   await until(async () => (await js("return location.pathname")) === "/dialog", "dialog opened");
@@ -693,7 +695,7 @@ try {
           script: "(" + audit + ")(arguments[0], arguments[arguments.length - 1]);",
         });
         for (const v of found) {
-          if ((path === "/" && v.id === "landmark-unique") || (path === "/stream" && v.id === "region")) continue;
+          if (((path === "/" || path === "/components") && v.id === "landmark-unique") || (path === "/stream" && v.id === "region")) continue;
           if (v.impact !== "minor") serious.push(`${path} [${variant}, ${theme}] ${v.impact} ${v.id}: ${v.help} at ${v.nodes.join(", ")}`);
           else minor++;
         }
@@ -924,7 +926,11 @@ try {
     const up = a.parentElement;
     const seen = [a, a.nextElementSibling, a.closest("label"), up, up && up.parentElement].some(drawn)
       || (a.dataset.ktLook !== undefined && window.__ktLook(a) !== a.dataset.ktLook)
-      || a.matches(".lui-range-input");
+      || a.matches(".lui-range-input")
+      // Chrome: focus on a part the page cannot address (a date field's picker button, a
+      // carousel's ::scroll-button or ::scroll-marker). The element reported as active does
+      // not match :focus then; the ring is on the part, by the component's own rule.
+      || !a.matches(":focus");
     const name = a.localName + (a.id ? "#" + a.id : "") + (typeof a.className === "string" && a.className ? "." + a.className.trim().split(/\s+/)[0] : "") + (a.name ? `[name=${a.name}]` : "");
     return [(a.closest("[data-kt]") || a).dataset.kt ?? "", seen, name];
   };

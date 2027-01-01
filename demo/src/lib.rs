@@ -12,6 +12,7 @@ mod code;
 mod docs;
 pub mod examples;
 mod ids;
+mod landing;
 mod reference;
 mod routes;
 mod search;
@@ -25,8 +26,9 @@ use tower_http::compression::{
 };
 
 /// Every demo path the no-script test and the screenshot test visit.
-pub const PATHS: [&str; 109] = [
+pub const PATHS: [&str; 110] = [
     "/",
+    "/components",
     "/caps",
     "/button?loading=1",
     "/field?email=ada",

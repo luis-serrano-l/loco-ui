@@ -16,7 +16,8 @@ use std::borrow::Cow;
 
 pub(crate) fn routes() -> Router {
     Router::new()
-        .route("/", get(index))
+        .route("/", get(crate::landing::landing))
+        .route("/components", get(index))
         .route("/lang", post(lang_submit))
 }
 
@@ -829,7 +830,7 @@ fn sidebar(ui: &Ui) -> Markup {
     let mut nav = ui
         .sidebar("Components")
         .group("Components")
-        .link("Overview", "/");
+        .link("Overview", "/components");
     for group in LAYERS.iter().flat_map(|l| l.2) {
         nav = nav.group(group);
         for c in COMPONENTS.iter().filter(|c| c.group == *group) {
@@ -849,18 +850,25 @@ fn sidebar(ui: &Ui) -> Markup {
 /// one toolbar beside it, the language of the components' own words and the theme switch
 /// (under the title when the page is narrow).
 fn title_bar(ui: &Ui, back: bool, title: Markup) -> Markup {
-    let languages = html! {
-        form method="post" action="/lang" class="lui-lang" {
-            @for (tag, name) in [("en", "English"), ("es", "Español")] {
-                (ui.button(name).small().ghost().name("lang").value(tag).pressed(ui.lang() == tag))
-            }
-        }
-    };
     html! {
-        @if back { a class="lui-back" href="/" { "All components" } }
+        @if back { a class="lui-back" href="/components" { "All components" } }
         div class="lui-title-bar" {
             h1 { (title) }
-            div class="lui-toolbar" { (languages) (ui.theme_toggle("/theme")) }
+            (toolbar(ui))
+        }
+    }
+}
+
+/// The language of the components' own words and the theme switch.
+pub(crate) fn toolbar(ui: &Ui) -> Markup {
+    html! {
+        div class="lui-toolbar" {
+            form method="post" action="/lang" class="lui-lang" {
+                @for (tag, name) in [("en", "English"), ("es", "Español")] {
+                    (ui.button(name).small().ghost().name("lang").value(tag).pressed(ui.lang() == tag))
+                }
+            }
+            (ui.theme_toggle("/theme"))
         }
     }
 }
@@ -1002,9 +1010,15 @@ pub(crate) fn page(ui: &Ui, title: &str, body: Markup) -> Page {
     } else {
         html! { (ui.flash()) (body) }
     };
+    frame(ui, title, shell(ui, title, body))
+}
+
+/// A page of the site around `content`: the header with the search box, the head's
+/// description and icon, and the `?script=off` and `?css=linked` variants. [`page`] puts the
+/// sidebar and the title in `content`; the landing page brings its own.
+pub(crate) fn frame(ui: &Ui, title: &str, content: Markup) -> Page {
     let page = head(
-        ui.page(title, shell(ui, title, body))
-            .header(header_with_search(ui)),
+        ui.page(title, content).header(header_with_search(ui)),
         title,
     );
     // `?script=off`: the same page without the enhancement script, served under
@@ -1072,12 +1086,14 @@ async fn index(ui: Ui) -> Page {
         "Components",
         html! {
             @let count = |groups: &[&str]| COMPONENTS.iter().filter(|c| groups.contains(&c.group)).count();
-            p class="lui-lede" { (count(LAYERS[0].2)) " primitives, " (count(LAYERS[1].2)) " components, " (count(LAYERS[2].2)) " widgets and one of your own, for Axum and Maud, all working with JavaScript turned off. The HTML platform and plain form posts do the work. Each page loads one optional script, " code { "/lui/enhance.js" } ", which updates the same markup in place instead of reloading. Block it and every page still works. Every component below is live: the same call its page shows, and its name leads to that page." }
-            p { a href="/start" { "Get started" } ": install it on Axum, Loco or any server. Or search the components, their props and the guides from the box at the top of every page." }
+            p class="lui-lede" { "Every component below is live: the same call its page shows. Its name leads to that page, with the code, the props and the keys." }
+            nav class="lui-index-jump" aria-label="Layers" { @for (layer, _, groups) in LAYERS {
+                a href={ "#" (loco_ui::slug(layer)) } { (layer) " " span { (count(groups)) } }
+            } }
             @if !ui.has(Cap::Probed) { p class="lui-note" { "First visit: this page is the fallback variant. Reload and the server will know your browser." } }
-            p class="lui-note" { "Theme: " @if linen { a href="/" { "neutral" } " · linen and copper" } @else { "neutral · " a href="/?palette=linen" { "linen and copper" } } ", see " code { "docs/theming.md" } }
+            p class="lui-note" { "Theme: " @if linen { a href="/components" { "neutral" } ", or linen and copper" } @else { "neutral, or " a href="/components?palette=linen" { "linen and copper" } } " (" a href="/docs/theming" { "theming" } ")" }
             div class="lui-index" { @for (layer, blurb, groups) in LAYERS {
-                h2 { (layer) }
+                h2 id=(loco_ui::slug(layer)) { (layer) }
                 p class="lui-index-layer" { (blurb) }
                 @for group in groups.iter() {
                     @if groups.len() > 1 { h3 { (group) } }
@@ -1182,7 +1198,7 @@ fn header_parts(search: Markup) -> Markup {
             span { "Interactive HTML for Rust servers, works without JavaScript" }
             nav class="lui-site-links" aria-label="Site" {
                 a href="/start" { "Get started" }
-                a href="/" { "Components" }
+                a href="/components" { "Components" }
                 a href="/docs/theming" { "Theming" }
                 a href="/examples" { "Examples" }
                 a href="/changelog" { "Changelog" }
@@ -1393,7 +1409,13 @@ body:has(.lui-site) > .lui-site-header { max-width: 85rem; }
 .lui-props td:nth-child(3) { min-width: 10rem; }
 .lui-props td:nth-child(6) { min-width: 16rem; }
 .lui-props td:nth-child(7) { white-space: nowrap; }
+.lui-index-jump { display: flex; flex-wrap: wrap; gap: var(--lui-space-1) var(--lui-space-4); margin: 0 0 var(--lui-space-3); font-size: 0.9375rem; }
+.lui-index-jump a { color: var(--lui-fg); text-decoration: none; font-weight: 500; min-height: 1.75rem; }
+.lui-index-jump a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.lui-index-jump span { color: var(--lui-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { .lui-index-jump a { min-height: 44px; display: inline-flex; align-items: center; } }
 .lui-index { max-width: none; }
+.lui-index h2 { scroll-margin-top: var(--lui-space-4); }
 .lui-index h2 { margin: var(--lui-space-8) 0 var(--lui-space-1); font-size: 1.5rem; line-height: 2rem; }
 .lui-index-layer { margin: 0 0 var(--lui-space-3); color: var(--lui-muted); font-size: 0.875rem; }
 .lui-index h3 { margin: var(--lui-space-4) 0 var(--lui-space-3); font-size: 0.875rem; font-weight: 500; color: var(--lui-muted); text-transform: uppercase; letter-spacing: 0.05em; }

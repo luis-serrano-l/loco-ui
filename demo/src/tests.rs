@@ -85,7 +85,7 @@ async fn the_index_shows_every_component_and_every_page_the_sidebar() {
             .unwrap();
         String::from_utf8(bytes.to_vec()).unwrap()
     };
-    let index = body("/").await;
+    let index = body("/components").await;
     for crate::site::Entry { href, title, .. } in COMPONENTS {
         assert!(
             preview(href).is_some(),
@@ -105,7 +105,7 @@ async fn the_index_shows_every_component_and_every_page_the_sidebar() {
         );
     }
     for (path, current) in [
-        ("/", "/"),
+        ("/components", "/components"),
         ("/dialog?dialog=confirm", "/dialog"),
         ("/blocks/auth", "/blocks/auth"),
     ] {
@@ -184,7 +184,7 @@ async fn pages_ship_only_the_enhancement_script() {
             // sections (platform tables, anatomy). The longest guide (`/docs/api`) is 75 KB.
             let budget = match path {
                 // Every component live; M52's four page blocks took it from under 300 to 319 KB.
-                "/" => 328,
+                "/components" => 328,
                 // The stage drawn twice, in each theme.
                 p if p.contains("themes=both") => 112,
                 // The whole CHANGELOG, which grows with every milestone.
@@ -263,7 +263,8 @@ async fn every_component_page_shows_its_code() {
             .filter_map(|l| l.trim().strip_prefix("// code: "))
         {
             assert!(
-                COMPONENTS.iter().any(|c| c.href == l),
+                // The landing page shows the code of its own example.
+                l == "/" || COMPONENTS.iter().any(|c| c.href == l),
                 "{path}: {l} is not a component page"
             );
         }

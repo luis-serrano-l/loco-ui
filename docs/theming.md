@@ -200,7 +200,7 @@ assert!(page.into_string().contains("--lui-bg: light-dark(#f4efe6, #161311);"));
 
 Its ratios: `fg`/`bg` 15.1 and 14.9, `muted`/`bg` 6.2 and 6.8, `primary`/`bg` 6.8 and 7.9,
 `on-primary`/`primary` 7.7 and 8.0, `ok`/`bg` 5.6 and 10.5. Every text pair clears 4.5. The
-demo shows the pair: `/` is the default, `/?palette=linen` is this one.
+demo shows the pair: `/components` is the default, `/components?palette=linen` is this one.
 
 `.tokens(..)` puts a second `<style class="lui-tokens">` right after the stylesheet, in the
 `lui.tokens` layer; it declares every

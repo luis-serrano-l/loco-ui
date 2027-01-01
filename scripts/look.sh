@@ -25,6 +25,8 @@ shadcn=https://ui.shadcn.com/docs/components
 origin=https://coss.com/origin
 tremor=https://tremor.so/docs
 pages="
+index|/|
+start|/start|
 button|/button?loading=1|$radix/button
 field|/field?email=ada|$radix/text-field
 inputs|/inputs|$radix/select

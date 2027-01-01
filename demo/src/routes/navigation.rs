@@ -146,7 +146,7 @@ fn nav_menu(ui: &Ui) -> Markup {
                 ("Calendar", "/calendar", "Months you page through, days you pick."),
                 ("Files", "/table", "Sort, filter and page a thousand rows."),
             ]);
-            panel "Resources" ([("Docs", "/"), ("Theming", "/?palette=linen")]);
+            panel "Resources" ([("Docs", "/"), ("Theming", "/components?palette=linen")]);
             link "Pricing" "/pricing";
             link "Navigation menu" "/nav-menu";
         }

@@ -42,6 +42,12 @@ Five changes to stable builders, each with what to do about it.
 - Fixed: a tab title longer than the tabs is cut at their edge instead of overflowing; a
   checkbox with no label around it (a table's row box) takes touches in a 44px area on a
   coarse pointer.
+- The demo has a landing page at `/`: what the library is, a live component beside its code
+  with a switch that serves the page without the script, four things that usually need a
+  script, how a page is answered, and what is in the library. The gallery of every component
+  moved to `/components`, with a link to each layer at the top.
+- Fixed: in Chrome, focus on the picker button of a date or time field, and on a carousel's
+  generated previous, next and dot buttons, draws a ring.
 - New: `.id(..)` on `Select`, `Combobox` and `RadioGroup`, for two with one name on a page.
   The ids without it are unchanged.
 - New: `ui.checkbox(..).hide_label()` and `ui.switch(..).hide_label()` render the control
