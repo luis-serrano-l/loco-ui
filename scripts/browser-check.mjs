@@ -75,8 +75,7 @@ const click = async (css, tries = 10) => wd("POST", S + `/element/${await find(c
     throw e;
   });
 // The Enter key. WebDriver has two: Return (U+E006) and Enter (U+E007, the keypad's).
-// WebKitWebDriver sends no keypress for the second, so a form is not submitted; every
-// engine takes the first.
+// The check sends the first, the key a keyboard's main Enter is.
 const ENTER = "\ue006";
 const type = async (css, text) => wd("POST", S + `/element/${await find(css)}/value`, { text });
 const navigations = () => js("return performance.getEntriesByType('navigation').length");

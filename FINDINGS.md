@@ -1487,9 +1487,7 @@ gaps found, and what came of them:
     invokers, which are not detected either.
   - `<input type="color">` is not a Tab stop.
 - **WebKitWebDriver beside geckodriver and chromedriver.** Add Cookie answers with success
-  and stores nothing (the check writes cookies from the page there). The keypad Enter
-  (U+E007) sends no `keypress`, so it submits no form; Return (U+E006) does, in every
-  driver. A string evaluated from an injected script is held to the page's
+  and stores nothing (the check writes cookies from the page there). A string evaluated from an injected script is held to the page's
   Content-Security-Policy (`unsafe-eval`), so axe and the other tools are written into the
   injected script itself. "stale element reference" comes with an empty message, and a
   click just after a navigation can answer "element not interactable" or find the
