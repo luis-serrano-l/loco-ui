@@ -294,6 +294,11 @@ try {
 
   // Dialog: opens modal from the invoker, focus on the first field, Escape closes, confirm posts.
   await go("/dialog");
+  // An engine whose beacons do not report invoker commands (WebKitGTK 2.52) is sent the
+  // `:target` link instead of the button; Blitz checks that fallback (loco-ui-test).
+  if (!(await js("return !!document.querySelector('button[command=show-modal]')"))) {
+    skip("dialog: opens from the invoker, Escape closes, confirm posts", "the server sent the :target link fallback, no invoker commands detected");
+  } else {
   await click("button[command=show-modal]");
   await until(async () => await js("return document.querySelector('dialog').open"), "dialog open");
   assert(await js("return document.activeElement.name") === "reason", "dialog: focus landed on the first field");
@@ -305,6 +310,7 @@ try {
   await until(async () => (await js("return document.querySelector('.lui-flash')?.textContent")) || "").then(() => {}, () => {});
   await until(async () => /Account deleted/.test(await js("return document.querySelector('.lui-flash')?.textContent || ''")), "flash after confirm");
   assert(await js("return location.pathname") === "/dialog" && !(await js("return document.querySelector('dialog').open")), "dialog: confirm posted and the server came back");
+  }
 
   // Popover: arrow keys walk the items, submenu opens inside, an action posts and comes back.
   await go("/popover");
