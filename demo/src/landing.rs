@@ -70,6 +70,32 @@ fn start(ui: &Ui) -> Markup {
     }
 }
 
+/// The tabs' links as this page needs them. A tab link is a page load without the script
+/// (and in the static export), which would start again at the top: each gets the
+/// section's fragment, so the new page opens where the reader was. It carries the tabs'
+/// own state only, so with the script off it must also keep the page that way.
+fn tab_links(html: &str, script_off: bool) -> String {
+    const HREF: &str = "href=\"/?tab.";
+    let mut out = String::with_capacity(html.len() + 64);
+    let mut rest = html;
+    while let Some(i) = rest.find(HREF) {
+        let end = rest[i + HREF.len()..]
+            .find('"')
+            .map_or(rest.len(), |j| i + HREF.len() + j);
+        out.push_str(&rest[..i]);
+        out.push_str(if script_off {
+            "href=\"/?script=off&amp;tab."
+        } else {
+            HREF
+        });
+        out.push_str(&rest[i + HREF.len()..end]);
+        out.push_str("#home-proof");
+        rest = &rest[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
 /// `draw`'s markup with its ids prefixed, so several previews share the page.
 fn live(ui: &Ui, href: &str) -> Markup {
     let Some(draw) = preview(href) else {
@@ -112,8 +138,8 @@ pub(crate) async fn landing(ui: Ui) -> Page {
                     h2 id="home-proof" { "This is a component, and this is all of its code" }
                     nav class="lui-home-script" aria-label="Script" {
                         span { "This page's script" }
-                        a href=(ui.link_without("script")) aria-current=[(!script_off).then_some("true")] { "On" }
-                        a href=(ui.link_with("script", "off")) aria-current=[script_off.then_some("true")] { "Off" }
+                        a href={ (ui.link_without("script")) "#home-proof" } aria-current=[(!script_off).then_some("true")] { "On" }
+                        a href={ (ui.link_with("script", "off")) "#home-proof" } aria-current=[script_off.then_some("true")] { "Off" }
                     }
                 }
                 div class="lui-home-pair" {
@@ -122,13 +148,7 @@ pub(crate) async fn landing(ui: Ui) -> Page {
                         pre tabindex="0" aria-label=(path) { code { (crate::code::highlight(&code)) } }
                     }
                     div class="lui-home-live" {
-                        // A tab link carries the tabs' own state only; with the script off
-                        // it must also keep the page that way.
-                        @if script_off {
-                            (PreEscaped(start(&ui).into_string().replace("href=\"/?tab.", "href=\"/?script=off&amp;tab.")))
-                        } @else {
-                            (start(&ui))
-                        }
+                        (PreEscaped(tab_links(&start(&ui).into_string(), script_off)))
                     }
                 }
                 p class="lui-home-hint" {
@@ -247,7 +267,7 @@ body:has(.lui-home) > .lui-site-header > span { display: none; }
 
 /* The proof: the code and what it draws, one frame, one rule between them. */
 .lui-home-proof > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--lui-space-2) var(--lui-space-4); margin-block-end: var(--lui-space-3); }
-.lui-home-proof > header h2 { margin: 0; }
+.lui-home-proof > header h2 { margin: 0; scroll-margin-block-start: var(--lui-space-5); }
 .lui-home-script { display: flex; align-items: baseline; gap: var(--lui-space-3); font-size: 0.875rem; }
 .lui-home-script span { color: var(--lui-muted); }
 .lui-home-script a { color: var(--lui-muted); text-decoration: none; font-weight: 500; }
