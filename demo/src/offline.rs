@@ -25,6 +25,11 @@ pub const TAG: &str = "lui-static-tag";
 pub const CSS: &str = r#"<style>
 .lui-static-tag { display: inline-flex; align-self: center; justify-self: start; inline-size: fit-content; margin: var(--lui-space-1); vertical-align: middle; white-space: nowrap; }
 a[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; text-decoration: none; }
+.lui-static-note { margin-block-end: var(--lui-space-4); color: var(--lui-muted); font-size: 0.875rem; }
+.lui-static-note > summary { inline-size: fit-content; cursor: pointer; }
+.lui-static-note > p { max-inline-size: 65ch; margin-block: var(--lui-space-2) 0; }
+.lui-home .lui-static-note { margin-block: var(--lui-space-6) var(--lui-space-3); }
+@media (pointer: coarse) { .lui-static-note > summary { min-block-size: 44px; align-content: center; } }
 </style>"#;
 
 /// An open element the scan keeps track of.

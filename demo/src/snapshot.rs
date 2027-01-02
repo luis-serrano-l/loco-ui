@@ -139,10 +139,15 @@ fn finish(
     let html = languages(&html, page, up);
     let html = crate::offline::disable(&html, needs_server(page.0));
     let html = html.replacen("</head>", &format!("{}</head>", crate::offline::CSS), 1);
+    // The landing page keeps its headline first: the note goes above its footer. Every
+    // other page has it at the top of `<main>`, before the buttons it explains.
     let at = html
-        .find("<main")
-        .or_else(|| html.find("<body"))
-        .and_then(|i| html[i..].find('>').map(|j| i + j + 1))
+        .find("<footer class=\"lui-home-foot\"")
+        .or_else(|| {
+            html.find("<main")
+                .or_else(|| html.find("<body"))
+                .and_then(|i| html[i..].find('>').map(|j| i + j + 1))
+        })
         .unwrap_or(0);
     format!(
         "{}{}{}",
@@ -260,18 +265,21 @@ fn languages(html: &str, (current, name): (&str, &str), up: &str) -> String {
 }
 
 fn banner(other: Option<&str>, baseline: bool) -> Markup {
-    let ui = Ui::default();
-    let body = html! {
-        p { "Forms, cookies, sorting and paging need the real server, so their buttons are switched off here and marked. Clone the repository and run "
-            code { "cargo run -p demo" } " to use them. Dialogs, popovers, disclosures and tooltips work here." }
-        @if let Some(other) = other {
-            p { a href={ (other) ".html" } {
-                @if baseline { "See this page as a current browser gets it." }
-                @else { "See this page as a browser without the newer CSS features gets it." }
-            } }
+    // One quiet line that opens, not an alert: it is a note about the host, not a warning
+    // about the page.
+    html! {
+        details class="lui-static-note" {
+            summary { (BANNER) ": buttons that need the server are switched off here" }
+            p { "Forms, cookies, sorting and paging need the real server, so their buttons are switched off here and marked. Clone the repository and run "
+                code { "cargo run -p demo" } " to use them. Dialogs, popovers, disclosures and tooltips work here." }
+            @if let Some(other) = other {
+                p { a href={ (other) ".html" } {
+                    @if baseline { "See this page as a current browser gets it." }
+                    @else { "See this page as a browser without the newer CSS features gets it." }
+                } }
+            }
         }
-    };
-    html! { div style="margin-block-end: var(--lui-space-4)" { (ui.alert(BANNER).warn().body(body)) } }
+    }
 }
 
 #[cfg(test)]

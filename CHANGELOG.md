@@ -46,6 +46,8 @@ Five changes to stable builders, each with what to do about it.
   with a switch that serves the page without the script, four things that usually need a
   script, how a page is answered, and what is in the library. The gallery of every component
   moved to `/components`, with a link to each layer at the top.
+- The static export's "Static snapshot" notice is one quiet line that opens, not a yellow
+  alert; on the landing page it sits above the footer, so the headline comes first.
 - Fixed: in Chrome, focus on the picker button of a date or time field, and on a carousel's
   generated previous, next and dot buttons, draws a ring.
 - Fixed: in WebKit, Escape closes the command palette. Its field is `type="text"` now, not
