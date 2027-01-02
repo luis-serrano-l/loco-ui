@@ -32,6 +32,8 @@ check() {
   [ "$body" = ok ] || { echo "$name: /healthz answered '$body'" >&2; exit 1; }
   [ "$user" = app ] || { echo "$name: runs as '$user', not app" >&2; exit 1; }
   echo "$name: healthy, /healthz ok, user $user, $(docker images "$name:check" --format '{{.Size}}')"
+  # The image was only built to be checked: leave nothing behind on a developer's disk.
+  docker rmi "$name:check" >/dev/null 2>&1 || true
 }
 
 check loco-ui-demo demo/Dockerfile 3000 3901
@@ -39,4 +41,6 @@ check loco-ui-demo demo/Dockerfile 3000 3901
 check loco-ui-notes examples/loco-app/Dockerfile 5150 3902 \
   -e JWT_SECRET=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
   -e DEMO_RESET_MINUTES=60
+# The layers of the two builds: several GB a run, kept only while they are a day old or less.
+docker builder prune -f --filter until=24h >/dev/null 2>&1 || true
 echo "images OK"
