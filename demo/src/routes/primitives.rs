@@ -185,7 +185,7 @@ fn typography(ui: &Ui) -> Markup {
 }
 
 const CARGO_TOML: &str =
-    "[dependencies]\nloco-ui = { version = \"0.2\", features = [\"axum\"] }\naxum = \"0.8\"\n";
+    "[dependencies]\nloco-ui = { version = \"0.3\", features = [\"axum\"] }\naxum = \"0.8\"\n";
 const MAIN_RS: &str = "async fn hello(ui: Ui) -> Page {\n    ui.page(\"Hello\", lui! { Heading(\"Hello\"); Text(\"No script needed.\") muted; })\n}\n";
 
 fn code_blocks(ui: &Ui) -> Markup {

@@ -21,7 +21,7 @@ place.
 
 ## Install
 
-loco-ui is not on crates.io yet. Until the 0.2.0 release, depend on the repository:
+loco-ui is not on crates.io yet. Until the 0.3.0 release, depend on the repository:
 
 ```toml
 [dependencies]

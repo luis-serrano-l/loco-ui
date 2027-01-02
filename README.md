@@ -165,7 +165,7 @@ other 23 are beta: new, a setter may still be renamed, and they are compiled onl
 ask for them:
 
 ```toml
-loco-ui = { version = "0.2", features = ["axum", "unstable"] }
+loco-ui = { version = "0.3", features = ["axum", "unstable"] }
 ```
 
 
@@ -280,7 +280,7 @@ fallback today and what is impossible without script.
 ## Status
 
 Pre-release: not on crates.io yet, so install from the repository as above. The first
-published version will be 0.2.0; [`docs/status.md`](docs/status.md) has the rest. Issues
+published version will be 0.3.0; [`docs/status.md`](docs/status.md) has the rest. Issues
 and questions are welcome;
 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) covers running the demo, the layout of
 the repository and the conventions.

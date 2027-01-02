@@ -7,7 +7,7 @@
 #                                        passes only when the same commits add a
 #                                        "**Breaking**" bullet to CHANGELOG.md
 #   scripts/semver.sh --release [<rev>]  the release rule: a break passes only when the
-#                                        version in the manifests allows it (0.2 to 0.3)
+#                                        version in the manifests allows it (0.3 to 0.4)
 #
 # <rev> defaults to the last release: the newest `v*` tag, or before the first tag the
 # newest commit whose subject starts with "Release ". Needs cargo-semver-checks and the

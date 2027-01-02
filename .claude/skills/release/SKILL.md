@@ -6,8 +6,8 @@ description: Prepare a loco-ui release up to, and not including, the publish - c
 # Release
 
 The three published crates share one version: `loco-ui-caps`, `loco-ui-macros` and
-`loco-ui` (`loco-ui-test` and `demo` are not published). The first publish is 0.2.0 (owner,
-2026-10-14). **This skill never runs `cargo publish`, `git push`, `git tag` on a remote, or
+`loco-ui` (`loco-ui-test` and `demo` are not published). The first publish is 0.3.0 (owner,
+2027-01-01; 0.2.0 was prepared and never published). **This skill never runs `cargo publish`, `git push`, `git tag` on a remote, or
 posts anywhere.** It ends with a report and the exact commands the owner would run.
 
 ## 1. Gates first

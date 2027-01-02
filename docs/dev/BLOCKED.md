@@ -2,11 +2,11 @@
 
 Questions only the owner can answer. The name, hosting and Loco questions were answered on
 2026-09-24, copy-paste mode and the first version on 2026-10-14, the `lui!` builder mode on
-2026-11-17 (below). What is still with the owner, as of 2026-11-17 (main is past the 0.2.0
-release commit by the M47 to M54 batch, not pushed):
+2026-11-17, the deletions and 0.3.0 as the first publish on 2027-01-01 (below). What is
+still with the owner, as of 2027-01-02:
 
-1. The crates.io publish, as 0.2.0: prepared and pushed, waiting on you to run the four
-   commands under "The publish itself" below.
+1. The crates.io publish, as 0.3.0: prepared, waiting on you to run the four commands
+   under "The publish itself" below.
 2. Posting the announcement (M26) and asking Loco for a link (M29), both after the publish.
 3. Filing the Blitz and browser gaps that FINDINGS marks "the owner files it".
 4. Which beta builders are deleted (M58, box 3): answered on 2027-01-01, below.
@@ -57,8 +57,10 @@ Answered 2026-09-24: **the repository is https://github.com/luis-serrano-l/loco-
 
 ## The publish itself (M13, box 4), on hold
 
-On hold at the owner's request (2026-09-24). The first publish is **0.2.0** (answered
-2026-10-14, below); nothing is on crates.io yet. The rename is done, `repository` is set, and
+On hold at the owner's request (2026-09-24). The first publish is **0.3.0** (answered
+2027-01-01; 0.2.0, answered 2026-10-14, was prepared and never published); nothing is on
+crates.io yet. The `release` skill bumped the manifests to 0.3.0 and cut the CHANGELOG on
+2027-01-02. What follows up to the commands is the 0.2.0 history. The rename is done, `repository` is set, and
 M37 made the three crates ready (`publish-dry-run` and `docsrs` jobs in CI). The `release`
 skill bumped the manifests to 0.2.0 and dated the CHANGELOG on 2026-10-15, then stopped
 before `cargo publish`. Publish
@@ -71,7 +73,7 @@ job passed (`semver` runs only on pull requests, so it was skipped). To publish,
 cargo publish -p loco-ui-caps
 cargo publish -p loco-ui-macros
 cargo publish -p loco-ui
-git tag v0.2.0 && git push --tags
+git tag v0.3.0 && git push --tags
 ```
 
 After the publish: README "Install" and `docs/loco.md` switch from the git dependency to
@@ -85,7 +87,8 @@ main with the "Release 0.2.0" commit of 2026-10-15 and fails: the changelog's "S
 section holds breaking changes, and `Component`, `Icon` and `Cap` became
 `#[non_exhaustive]`. Nothing was published, so either answer is honest: publish main as
 0.2.0 (fold "Since 0.2.0" into the 0.2.0 section and tag the publish commit), or publish
-it as 0.3.0 (the `release` skill bumps the three manifests). The manifests still say 0.2.0.
+it as 0.3.0 (the `release` skill bumps the three manifests). Answered 2027-01-01: 0.3.0.
+The manifests say 0.3.0 and the changelog's `[0.2.0]` section is marked "not published".
 
 ## Rename to `nojs-ui`? (M26, box 1), answered
 
@@ -200,6 +203,9 @@ doctests), registered in the app through an extension trait on `Ui`. M43 built i
 22 modules can be copied, the others use crate-private helpers.
 
 ## First published version, answered
+
+Answered again on 2027-01-01: the first publish is **0.3.0**, since main broke the API
+that the 0.2.0 release commit had. The earlier answer follows.
 
 Answered 2026-10-14: the API under `[0.1.0]` in CHANGELOG no longer exists, so the first
 publish is **0.2.0**. CHANGELOG has `[0.1.0]` as an unpublished prototype and every change

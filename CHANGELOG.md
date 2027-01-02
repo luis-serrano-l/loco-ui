@@ -6,7 +6,33 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 ## [Unreleased]
 
-### Since 0.2.0
+## [0.3.0] - 2027-01-02
+
+The first publish: 0.2.0 was prepared and never published, and the changes since then
+break its API. Changes are listed by milestone, newest first.
+
+### Breaking changes in 0.3.0
+
+One line each; the milestone's bullet below says what to write instead.
+
+- M58: eleven beta builders are deleted: `center`, `spacer`, `hover_card`, `marquee`,
+  `context_menu` and the blocks `pricing_page`, `inbox_page`, `invoice_page`,
+  `onboarding_page`, `billing_page`, `schedule_page`.
+- M58: the beta builders are behind a cargo feature, `unstable`, off by default.
+- M58: `Component`, `Icon` and `caps::Cap` are `#[non_exhaustive]`.
+- M58: tabs and table write the narrow layout as the base and widen it with container
+  queries.
+- M58: a combobox is its own swap root, and its chip is `class="lui-combobox-chip"` alone.
+- M58: a `.get()` form fills its fields from the query of the request.
+- M58: `Search::results_id` is `Search::aria_controls`.
+- M58: a spinner's label is hidden text inside the `role="status"` element.
+- M58: the record page's title is `<h1 class="lui-record-title">`.
+- M50: a `Card`'s title and a `Kanban`'s column titles are `<h2>`, not `<h3>`.
+- M50: a code block's `<pre>` is `role="group"`, not `role="region"`.
+- M49: the `ar` locale is gone.
+- M47: the stylesheet no longer styles a bare `<table>`, `<th>` or `<td>`.
+
+### Changes by milestone
 
 #### M58
 
@@ -88,7 +114,7 @@ Five changes to stable builders, each with what to do about it.
 - CI's `semver` job covers `loco-ui-macros` too, runs on every push and blocks: a break in
   the Rust API fails unless the same push adds a "**Breaking**" bullet here
   (`scripts/semver.sh`; `--release` checks the version bump against the last release).
-- **Breaking**: the 34 beta builders are behind a cargo feature, `unstable`, off by default.
+- **Breaking**: the beta builders (34 then, 23 after the deletions above) are behind a cargo feature, `unstable`, off by default.
   An app that uses one adds it: `features = ["axum", "unstable"]`. Without it the builder,
   its `Component` variant, its CSS and its `props()` entry are not compiled. They are
   `container`, `section`, `inset`, `center`, `spacer`, `aspect_ratio`, `scroll_area`,
@@ -302,9 +328,10 @@ Five changes to stable builders, each with what to do about it.
   an app writes by hand is unstyled unless it sits in `ui.prose()` or the app styles it.
 - Rows outside `ui.table` no longer tint on hover (the reset gave every `tbody tr` one).
 
-## [0.2.0] - 2026-10-15
+## [0.2.0] - 2026-10-15 (not published)
 
-The first publish. The API of the 0.1.0 prototype is gone: components are builders reached
+Never published to crates.io: the release was prepared and the work went on, so 0.3.0 is
+the first publish. The API of the 0.1.0 prototype is gone: components are builders reached
 from `ui` (M18) instead of functions taking options structs, so this section lists changes
 by milestone, newest first, rather than against 0.1.0.
 

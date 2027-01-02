@@ -1,8 +1,8 @@
 # Stability
 
 What you can rely on from one release to the next, and what a release is allowed to change.
-The crates are below 1.0, so under Cargo's rules a minor release (0.2 to 0.3) may break and
-a patch release (0.2.0 to 0.2.1) may not. This page says what "break" covers here, because
+The crates are below 1.0, so under Cargo's rules a minor release (0.3 to 0.4) may break and
+a patch release (0.3.0 to 0.3.1) may not. This page says what "break" covers here, because
 for a component library it is more than function signatures.
 
 ## What counts as a breaking change
@@ -95,7 +95,7 @@ Since M58 the beta builders sit behind a cargo feature, off by default, so an ap
 only by asking:
 
 ```toml
-loco-ui = { version = "0.2", features = ["axum", "unstable"] }
+loco-ui = { version = "0.3", features = ["axum", "unstable"] }
 ```
 
 Without it the builder, its `Component` variant, its CSS and its entry in `loco_ui::props()`

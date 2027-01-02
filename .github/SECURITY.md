@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-loco-ui is not on crates.io yet. Until the first release (0.2.0), only the `main` branch
+loco-ui is not on crates.io yet. Until the first release (0.3.0), only the `main` branch
 gets fixes; after it, the latest minor version does.
 
 ## Reporting a vulnerability
