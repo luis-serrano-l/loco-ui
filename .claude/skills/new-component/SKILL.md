@@ -64,7 +64,7 @@ call, one call with setters, and the same call in `lui!` with `assert_eq!` on th
 | `demo/src/playground.rs` `ENTRIES` | an `Entry` with the switches the props table can tick | `the_playground_renders_what_was_chosen` checks the ones listed; none forces an entry |
 | `loco-ui-test/tests/demo.rs` | a `#[tokio::test]` with `Page::render` and `exists` / `is_visible` / `bbox` assertions for the parts that must lay out; Blitz gaps go in `FINDINGS.md` with an issue link | `every_route_renders_and_is_captured` writes `target/shots/<kebab>-{modern,fallback}.png` (untracked) |
 | `scripts/look.sh` `pages` | `<kebab>\|/<kebab>?state\|<reference page URL>` at the end | none: do it by hand |
-| `FINDINGS.md` | each platform or Blitz gap, with an issue link | none |
+| `docs/dev/FINDINGS.md` | each platform or Blitz gap, with an issue link | none |
 | `CHANGELOG.md` | an Unreleased bullet under the milestone heading | none |
 
 ## 4. Done when

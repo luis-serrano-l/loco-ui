@@ -79,7 +79,7 @@ Report each as PASS, FAIL (with `file:line` and one line on what is wrong) or N/
     `scripts/look.sh`.
 15. **Docs.** The README feature matrix has the component (`cargo run -p demo -- spec write`
     output is committed: `readme_matrix_is_generated_from_this_spec`); CHANGELOG has a bullet;
-    any platform or Blitz gap is in `FINDINGS.md` with an issue link.
+    any platform or Blitz gap is in `docs/dev/FINDINGS.md` with an issue link.
 
 ## Report
 

@@ -101,4 +101,4 @@ is right when read (sorted, current, the dialog open with its close link, the to
 |---|---|---|---|
 | | | | |
 
-A failed step goes to [FINDINGS.md](../FINDINGS.md) with the step number and what was said.
+A failed step goes to [FINDINGS.md](dev/FINDINGS.md) with the step number and what was said.

@@ -191,6 +191,10 @@ pub(crate) const NOT_SERVED: &[(&str, &str)] = &[
         "a draft for the owner to post (BLOCKED.md), not documentation",
     ),
     (
+        "docs/status.md",
+        "the repository's status for a visitor to GitHub, linked from the README",
+    ),
+    (
         "docs/deploy.md",
         "how to host this repository's demo and example, not documentation of the library",
     ),

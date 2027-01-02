@@ -13,7 +13,7 @@ Method adapted from Zed's `gpui-bench` skill. The benches here:
 | `scripts/bench.sh [samples]` | p50/p95 time to first byte and full response of the release demo on port 3001, plus Firefox navigation timing |
 | `node scripts/bench-swap.mjs [runs]` | click-to-paint of in-place updates: `enhance.js` beside htmx 2 on the same answers |
 
-Results go in `FINDINGS.md` as a before → after table with what changed (see the M16 section).
+Results go in `docs/dev/FINDINGS.md` as a before → after table with what changed (see the M16 section).
 
 ## Start with the question
 

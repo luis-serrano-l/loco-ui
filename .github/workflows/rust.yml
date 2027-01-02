@@ -331,7 +331,7 @@ jobs:
           --exclude '^https://caniuse\.com/'
           --exclude '^https://docs\.rs/loco-ui'
           --exclude '^https://luis-serrano-l\.github\.io/loco-ui'
-          README.md CHANGELOG.md FINDINGS.md ROADMAP.md docs/*.md
+          README.md CHANGELOG.md docs/dev/FINDINGS.md docs/dev/ROADMAP.md docs/*.md
 
   # Render speed against the branch a PR targets: both sides run on this runner, one after
   # the other, and scripts/bench-gate.sh fails when a bench's median is over 25% slower.

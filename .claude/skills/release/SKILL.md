@@ -12,9 +12,9 @@ posts anywhere.** It ends with a report and the exact commands the owner would r
 
 ## 1. Gates first
 
-Read `BLOCKED.md`. If the publish is still "on hold" or any open question there touches the
+Read `docs/dev/BLOCKED.md`. If the publish is still "on hold" or any open question there touches the
 crate names, the version or the license, stop and report it: the release waits for the owner.
-Check `ROADMAP.md`: every milestone due before the release is ticked, or say which is not.
+Check `docs/dev/ROADMAP.md`: every milestone due before the release is ticked, or say which is not.
 
 ## 2. CHANGELOG
 

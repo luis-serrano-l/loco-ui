@@ -7,6 +7,10 @@
 **Server-rendered HTML scaffolds and components for [Loco](https://loco.rs) 1.x. Every page
 works with JavaScript off.**
 
+**Status**: pre-release, 66 stable builders and 23 beta.
+[`docs/status.md`](docs/status.md) says what is supported, what may change and what has not
+been checked yet.
+
 Since Loco 1.0, `cargo loco generate scaffold` no longer writes HTML views: it writes a JSON
 API, and React pages when the app has a `frontend/`. With loco-ui the same command writes
 HTML controllers and [Maud](https://maud.lambda.xyz) views instead, built from a library of
@@ -139,7 +143,8 @@ blocks (app shell, auth, settings, list, record, error pages). Each has a page i
 [demo](https://luis-serrano-l.github.io/loco-ui/) with its code, props and keyboard keys.
 The browser check walks every component page with the keyboard alone (order, visible focus,
 focus back on the button after a dialog or menu closes); what a screen reader says is a
-script to run by hand, [`docs/screen-reader.md`](docs/screen-reader.md), not yet run.
+script to run by hand, [`docs/screen-reader.md`](docs/screen-reader.md)
+([status](docs/status.md#not-yet)).
 The components' own words are translatable (`i18n::Strings`; the demo has Spanish), and
 [`docs/components.md`](docs/components.md) writes a component of your own in about 30 lines.
 
@@ -269,13 +274,14 @@ browser-compat-data; `no` means unshipped, so that browser gets the fallback.
 
 </details>
 
-[`FINDINGS.md`](FINDINGS.md) lists what the platform does without script, what needs a
+[`docs/dev/FINDINGS.md`](docs/dev/FINDINGS.md) lists what the platform does without script, what needs a
 fallback today and what is impossible without script.
 
 ## Status
 
 Pre-release: not on crates.io yet, so install from the repository as above. The first
-published version will be 0.2.0. Issues and questions are welcome;
+published version will be 0.2.0; [`docs/status.md`](docs/status.md) has the rest. Issues
+and questions are welcome;
 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) covers running the demo, the layout of
 the repository and the conventions.
 

@@ -5,7 +5,7 @@ description: Close a loco-ui roadmap box properly - tick it in ROADMAP.md with a
 
 # Roadmap tick
 
-`ROADMAP.md` is the work queue. A box counts as done only when the code, tests, demo and docs
+`docs/dev/ROADMAP.md` is the work queue (`BLOCKED.md` and `FINDINGS.md` sit beside it). A box counts as done only when the code, tests, demo and docs
 all agree, and the note under it says what changed. A milestone is done when every box is
 ticked, `cargo clippy --workspace --all-targets` is clean, the tests pass and the README is
 updated (`CLAUDE.md`, "Roadmap").

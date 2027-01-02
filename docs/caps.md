@@ -113,14 +113,14 @@ stylesheet parses, at image priority, after the page's own resources. Each answe
 
 CSS cannot test HTML attributes, so `invokers` and `streaming_dsd` are **proxies**: CSS
 features that shipped in the same release or later. Both err on the safe side and never
-claim a feature the browser lacks; the error bands are in `FINDINGS.md` under M1.
+claim a feature the browser lacks; the error bands are in `docs/dev/FINDINGS.md` under M1.
 
 ## 7. Adding a flag
 
 1. Add a variant to `Cap` in `loco-ui-caps/src/lib.rs` and to `Cap::ALL` (display order).
 2. Give it a `name()` (snake case; it becomes the cookie, the URL and the class name), a
    `supports()` test (`None` only for `probed`) and a one-line `description()`.
-3. If the test is a proxy, say so in the doc header and add the error band to `FINDINGS.md`.
+3. If the test is a proxy, say so in the doc header and add the error band to `docs/dev/FINDINGS.md`.
 4. Branch on `caps.has(Cap::New)` in the component, emitting one variant only.
 5. `cargo test -p loco-ui-caps`: the round-trip and one-rule-per-flag tests cover the new flag
    without further changes. The `/caps` page of the demo lists it automatically.

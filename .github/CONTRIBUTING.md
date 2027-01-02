@@ -36,7 +36,7 @@ swap roots update in place; a test fails if any page ships another `<script>`.
    an `assert_eq!` on the HTML.
 6. Server state travels in a cookie or the query; changes are a `<form method="post">` and
    a redirect, never a GET with side effects.
-7. Update the README feature matrix (`cargo run -p demo -- spec write`) and `FINDINGS.md`
+7. Update the README feature matrix (`cargo run -p demo -- spec write`) and `docs/dev/FINDINGS.md`
    when a component or its fallback changes.
 8. Build parts from the primitives (`ui.button`, `ui.input`, `ui.badge`, the layouts),
    never a raw `<button>` or visible `<input>` with its own CSS.
@@ -97,7 +97,7 @@ headings, which the command palette in the header searches from every page.
 `loco-ui-test` renders every route through [Blitz](https://github.com/DioxusLabs/blitz)
 (Stylo + Taffy + vello_cpu, no script engine) and writes a PNG per route and capability level
 to `target/shots/` (not tracked), which is also the proof that every route works with no script. What Blitz
-cannot render is listed with issue links in `FINDINGS.md`. `scripts/browser-check.mjs` drives
+cannot render is listed with issue links in `docs/dev/FINDINGS.md`. `scripts/browser-check.mjs` drives
 headless Firefox through geckodriver to check the enhancement script (in-place counter, tabs,
 search as you type, in-place table sort, wizard steps, live range output, theme).
 
@@ -204,7 +204,9 @@ scripts/check-script.sh     the <script> grep, shared by verify.sh, CI and the c
 scripts/semver.sh           cargo-semver-checks on the three crates; `--release` before a release
 ci/oldest-axum, oldest-loco the oldest Axum, Maud and Loco supported, pinned; CI's `oldest` job
 loco-ui/src/_template.rs.txt  a component skeleton with a TODO per convention (not packaged)
-FINDINGS.md                 what works, what needs a fallback, what is impossible without JS
+docs/status.md              what is supported, what may change, what is not checked yet
+docs/dev/FINDINGS.md        what works, what needs a fallback, what is impossible without JS
+docs/dev/ROADMAP.md         the work queue; BLOCKED.md beside it holds the owner's questions
 CHANGELOG.md                what each version added; both crates share the version
 ```
 

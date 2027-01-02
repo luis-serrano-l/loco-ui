@@ -3,7 +3,7 @@
 Five ways to build the UI of a Rust web app, compared on what this library cares about: how
 much JavaScript the page needs, whether it keeps working without it, whether that is proven,
 what writing a component looks like, and what a Loco app gets. The maud-ui figures come from
-its 0.20.3 release, as surveyed on 2026-09-23 and 2026-09-25 (`ROADMAP.md` M26 and M29); the
+its 0.20.3 release, as surveyed on 2026-09-23 and 2026-09-25 (`docs/dev/ROADMAP.md` M26 and M29); the
 Loco column is Loco 1.x without loco-ui, from its generators reference and `loco new` 1.2.0;
 the others describe how each project works in general. Corrections are welcome.
 

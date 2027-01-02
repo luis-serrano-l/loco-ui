@@ -52,7 +52,7 @@ cargo test --manifest-path ci/oldest-axum/Cargo.toml   # the oldest Axum and Mau
 - Skill `roadmap-tick`: the "Done:" note, CHANGELOG bullet, FINDINGS entry and README step
   when closing a box; also how to count the demo snippet lines.
 - Skill `release`: CHANGELOG cut, version bump of the three crates, package and docs.rs dry
-  runs, BLOCKED.md gates; stops before `cargo publish`.
+  runs, `docs/dev/BLOCKED.md` gates; stops before `cargo publish`.
 - Skills `bench`, `plain-writing`, `rust-practices`: benchmarks, prose, Rust rules.
 - Agent `component-reviewer` (read-only): give it a module name, get a PASS/FAIL list against
   the nine conventions. `new-component` ends with it.
@@ -117,7 +117,7 @@ with `include_bytes!`): never delete those, and refresh one only on purpose
   (port 3002, seeded on first start); its `tests/pages.rs` runs over `sqlite::memory:` and
   writes `target/shots/admin-*.png`; the gallery embeds copies from `docs/examples/`.
 - `loco-ui-test/` – Blitz-based test harness: `Page::render(router, path, cookie)` then
-  `exists / is_visible / bbox / text / display / screenshot`. Blitz gaps go in `FINDINGS.md`
+  `exists / is_visible / bbox / text / display / screenshot`. Blitz gaps go in `docs/dev/FINDINGS.md`
   with an issue link, never as skipped assertions without a comment.
 
 ## Component conventions (follow exactly when adding one)
@@ -190,14 +190,17 @@ with `include_bytes!`): never delete those, and refresh one only on purpose
 
 ## Roadmap
 
-`ROADMAP.md` is the work queue: work top to bottom; M1 to M34 are ticked except boxes that
+The maintainer's files live in `docs/dev/` (`ROADMAP.md`, `BLOCKED.md`, `FINDINGS.md`);
+`CHANGELOG.md` is at the root and `docs/status.md` says what is supported and what is not yet.
+
+`docs/dev/ROADMAP.md` is the work queue: work top to bottom; M1 to M34 are ticked except boxes that
 wait on the owner. A milestone is done only when every box is ticked, clippy is clean, tests
 pass, and README is updated. Each ticked box carries a "Done:" note (what changed, new setters,
-what was kept different from the reference and why); write one when ticking. `BLOCKED.md`
+what was kept different from the reference and why); write one when ticking. `docs/dev/BLOCKED.md`
 holds the questions only the owner can answer (the crates.io publish, posting the launch,
 filing the upstream issues): never run `cargo publish`,
 push, or post anywhere without an explicit yes. `CHANGELOG.md` gets an Unreleased entry per
-milestone; `FINDINGS.md` gets every platform or Blitz gap with an issue link.
+milestone; `docs/dev/FINDINGS.md` gets every platform or Blitz gap with an issue link.
 
 ## Modern Web Guidance (frontend)
 

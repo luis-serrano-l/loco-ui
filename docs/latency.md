@@ -2,7 +2,7 @@
 
 A loco-ui page is one server round trip, so the round trip is the whole experience. This
 page collects what was measured in M16, what moved and what did not, and the order to apply it
-to your own server. The raw numbers and the reasoning are in `FINDINGS.md` (M16 sections).
+to your own server. The raw numbers and the reasoning are in `docs/dev/FINDINGS.md` (M16 sections).
 
 How it was measured: `scripts/bench.sh` starts the release demo on port 3001 and reports curl
 p50/p95 time to first byte and full response, cold (new connection) and warm (kept alive),
