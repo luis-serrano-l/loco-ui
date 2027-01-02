@@ -315,7 +315,8 @@ jobs:
   # Links in the README, the docs and the changelog: local paths must exist and outside
   # addresses must answer. It stays out of `pages`' needs: a site that is down for an hour
   # should not hold back the demo. crates.io refuses automated clients, and the docs.rs and
-  # Pages addresses of this crate do not exist before the first publish.
+  # Pages addresses of this crate do not exist before the first publish. caniuse.com drops
+  # connections from GitHub's runners (twice in M58, all seven links at once, none dead).
   links:
     runs-on: ubuntu-latest
     steps:
@@ -327,6 +328,7 @@ jobs:
           --no-progress --max-retries 3 --accept 200..=299,429
           --exclude '^https?://(127\.0\.0\.1|localhost)'
           --exclude '^https://crates\.io/'
+          --exclude '^https://caniuse\.com/'
           --exclude '^https://docs\.rs/loco-ui'
           --exclude '^https://luis-serrano-l\.github\.io/loco-ui'
           README.md CHANGELOG.md FINDINGS.md ROADMAP.md docs/*.md
