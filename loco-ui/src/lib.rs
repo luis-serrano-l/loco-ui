@@ -71,8 +71,6 @@ pub mod card;
 #[cfg(feature = "unstable")]
 pub mod carousel;
 #[cfg(feature = "unstable")]
-pub mod center;
-#[cfg(feature = "unstable")]
 pub mod chart;
 pub mod checkbox_group;
 pub mod cluster;
@@ -83,8 +81,6 @@ pub mod color;
 pub mod combobox;
 #[cfg(feature = "unstable")]
 pub mod container;
-#[cfg(feature = "unstable")]
-pub mod context_menu;
 pub mod cookie;
 pub mod counter;
 pub mod date_picker;
@@ -98,8 +94,6 @@ pub mod flash;
 pub mod form;
 pub mod grid;
 pub mod heading;
-#[cfg(feature = "unstable")]
-pub mod hover_card;
 pub mod i18n;
 pub mod icon;
 #[cfg(feature = "unstable")]
@@ -115,8 +109,6 @@ pub mod layout;
 pub mod link;
 #[cfg(feature = "loco")]
 pub mod loco;
-#[cfg(feature = "unstable")]
-pub mod marquee;
 pub mod meter;
 #[cfg(feature = "unstable")]
 pub mod nav_menu;
@@ -151,8 +143,6 @@ pub mod sidebar;
 pub mod skeleton;
 #[cfg(feature = "unstable")]
 pub mod sortable;
-#[cfg(feature = "unstable")]
-pub mod spacer;
 pub mod spec;
 pub mod spinner;
 pub mod split;
@@ -463,13 +453,9 @@ pub enum Component {
     #[cfg(feature = "unstable")]
     ToggleGroup,
     #[cfg(feature = "unstable")]
-    ContextMenu,
-    #[cfg(feature = "unstable")]
     InputOtp,
     Drawer,
     Palette,
-    #[cfg(feature = "unstable")]
-    Marquee,
     /// The shared `data-radius` rules of [`variant`].
     Variant,
     Heading,
@@ -491,10 +477,6 @@ pub enum Component {
     AspectRatio,
     #[cfg(feature = "unstable")]
     ScrollArea,
-    #[cfg(feature = "unstable")]
-    Center,
-    #[cfg(feature = "unstable")]
-    Spacer,
     Spinner,
     #[cfg(feature = "unstable")]
     Indicator,
@@ -510,8 +492,6 @@ pub enum Component {
     Tree,
     #[cfg(feature = "unstable")]
     Collapsible,
-    #[cfg(feature = "unstable")]
-    HoverCard,
     CheckboxGroup,
     Number,
     Search,
@@ -581,13 +561,9 @@ impl Component {
         #[cfg(feature = "unstable")]
         Component::ToggleGroup,
         #[cfg(feature = "unstable")]
-        Component::ContextMenu,
-        #[cfg(feature = "unstable")]
         Component::InputOtp,
         Component::Drawer,
         Component::Palette,
-        #[cfg(feature = "unstable")]
-        Component::Marquee,
         Component::Variant,
         Component::Heading,
         Component::Text,
@@ -608,10 +584,6 @@ impl Component {
         Component::AspectRatio,
         #[cfg(feature = "unstable")]
         Component::ScrollArea,
-        #[cfg(feature = "unstable")]
-        Component::Center,
-        #[cfg(feature = "unstable")]
-        Component::Spacer,
         Component::Spinner,
         #[cfg(feature = "unstable")]
         Component::Indicator,
@@ -627,8 +599,6 @@ impl Component {
         Component::Tree,
         #[cfg(feature = "unstable")]
         Component::Collapsible,
-        #[cfg(feature = "unstable")]
-        Component::HoverCard,
         Component::CheckboxGroup,
         Component::Number,
         Component::Search,
@@ -721,13 +691,9 @@ impl Component {
             #[cfg(feature = "unstable")]
             Component::ToggleGroup => toggle_group::CSS,
             #[cfg(feature = "unstable")]
-            Component::ContextMenu => context_menu::CSS,
-            #[cfg(feature = "unstable")]
             Component::InputOtp => input_otp::CSS,
             Component::Drawer => drawer::CSS,
             Component::Palette => palette::CSS,
-            #[cfg(feature = "unstable")]
-            Component::Marquee => marquee::CSS,
             Component::Variant => variant::CSS,
             Component::Heading => heading::CSS,
             Component::Text => text::CSS,
@@ -748,10 +714,6 @@ impl Component {
             Component::AspectRatio => aspect_ratio::CSS,
             #[cfg(feature = "unstable")]
             Component::ScrollArea => scroll_area::CSS,
-            #[cfg(feature = "unstable")]
-            Component::Center => center::CSS,
-            #[cfg(feature = "unstable")]
-            Component::Spacer => spacer::CSS,
             Component::Spinner => spinner::CSS,
             #[cfg(feature = "unstable")]
             Component::Indicator => indicator::CSS,
@@ -767,8 +729,6 @@ impl Component {
             Component::Tree => tree::CSS,
             #[cfg(feature = "unstable")]
             Component::Collapsible => collapsible::CSS,
-            #[cfg(feature = "unstable")]
-            Component::HoverCard => hover_card::CSS,
             Component::CheckboxGroup => checkbox_group::CSS,
             Component::Number => number::CSS,
             Component::Search => search::CSS,
@@ -901,13 +861,9 @@ pub const COMPONENT_CSS: &[&str] = &[
     #[cfg(feature = "unstable")]
     toggle_group::CSS,
     #[cfg(feature = "unstable")]
-    context_menu::CSS,
-    #[cfg(feature = "unstable")]
     input_otp::CSS,
     drawer::CSS,
     palette::CSS,
-    #[cfg(feature = "unstable")]
-    marquee::CSS,
     variant::CSS,
     heading::CSS,
     text::CSS,
@@ -928,10 +884,6 @@ pub const COMPONENT_CSS: &[&str] = &[
     aspect_ratio::CSS,
     #[cfg(feature = "unstable")]
     scroll_area::CSS,
-    #[cfg(feature = "unstable")]
-    center::CSS,
-    #[cfg(feature = "unstable")]
-    spacer::CSS,
     spinner::CSS,
     #[cfg(feature = "unstable")]
     indicator::CSS,
@@ -947,8 +899,6 @@ pub const COMPONENT_CSS: &[&str] = &[
     tree::CSS,
     #[cfg(feature = "unstable")]
     collapsible::CSS,
-    #[cfg(feature = "unstable")]
-    hover_card::CSS,
     checkbox_group::CSS,
     number::CSS,
     search::CSS,
@@ -1694,10 +1644,7 @@ mod tests {
             "radio",
             "Calendar's switch picks one day; Menu adds a radio item posting to its action",
         ),
-        (
-            "text",
-            "Form adds a text field (name, label); Marquee adds a line of text",
-        ),
+        ("text", "Form adds a text field (name, label)"),
         (
             "email",
             "Form's field adders take the field's name and label, then Input's arguments",
@@ -1773,7 +1720,7 @@ mod tests {
         ),
         (
             "item",
-            "an item is what its component lists: a titled section, a term, a marquee entry",
+            "an item is what its component lists: a titled section, a term",
         ),
         (
             "group",
@@ -1967,7 +1914,6 @@ mod tests {
             "Section::label",
             "a region's name, as `.label(..)` names a button",
         ),
-        ("Marquee::duration", "a custom property in `style`"),
         (
             "InputOtp::length",
             "the number of digits, which sets `maxlength`",
@@ -1978,13 +1924,6 @@ mod tests {
         ("RecordPage::edit", "the edit link's `href`"),
         ("RecordPage::back", "the back link's `href`"),
         ("RecordPage::delete", "the delete form's `action`"),
-        ("OnboardingPage::skip", "the Skip link's `href`"),
-        (
-            "SchedulePage::prev",
-            "the previous period's link, its `href`",
-        ),
-        ("SchedulePage::next", "the next period's link, its `href`"),
-        ("SchedulePage::today", "the Today link's `href`"),
         (
             "ToggleGroup::option",
             "an adder: the option's `value` and text",
@@ -2598,11 +2537,9 @@ mod tests {
             ("nav_menu", nav_menu::CSS),
             ("description_list", description_list::CSS),
             ("toggle_group", toggle_group::CSS),
-            ("context_menu", context_menu::CSS),
             ("input_otp", input_otp::CSS),
             ("drawer", drawer::CSS),
             ("palette", palette::CSS),
-            ("marquee", marquee::CSS),
             ("variant", variant::CSS),
             ("heading", heading::CSS),
             ("text", text::CSS),
@@ -2616,8 +2553,6 @@ mod tests {
             ("inset", inset::CSS),
             ("aspect_ratio", aspect_ratio::CSS),
             ("scroll_area", scroll_area::CSS),
-            ("center", center::CSS),
-            ("spacer", spacer::CSS),
             ("spinner", spinner::CSS),
             ("indicator", indicator::CSS),
             ("banner", banner::CSS),
@@ -2628,7 +2563,6 @@ mod tests {
             ("timeline", timeline::CSS),
             ("tree", tree::CSS),
             ("collapsible", collapsible::CSS),
-            ("hover_card", hover_card::CSS),
             ("checkbox_group", checkbox_group::CSS),
             ("number", number::CSS),
             ("search", search::CSS),
@@ -2641,13 +2575,7 @@ mod tests {
             ("record_page", blocks::record_page::CSS),
             ("dashboard_page", blocks::dashboard_page::CSS),
             ("error_page", blocks::error_page::CSS),
-            ("pricing_page", blocks::pricing_page::CSS),
-            ("inbox_page", blocks::inbox_page::CSS),
-            ("invoice_page", blocks::invoice_page::CSS),
             ("list_page", blocks::list_page::CSS),
-            ("onboarding_page", blocks::onboarding_page::CSS),
-            ("billing_page", blocks::billing_page::CSS),
-            ("schedule_page", blocks::schedule_page::CSS),
         ];
         // `stream::CSS` exists only with the `http` feature and sets no layout.
         let streamed = usize::from(cfg!(feature = "http"));
@@ -2664,11 +2592,6 @@ mod tests {
                 "the page frame: its container is the viewport (the drawer decides)",
             ),
             ("stack", "one column"),
-            ("center", "one centred column"),
-            (
-                "marquee",
-                "one looping row, or at rest a row that wraps by its own content",
-            ),
             ("sortable", "one column of rows at every width"),
             ("cluster", "wraps by its own content"),
             ("split", "wraps by flex-basis, no breakpoint"),
@@ -2677,10 +2600,6 @@ mod tests {
             ("counter", "one row that wraps: − value +"),
             ("auth_page", "one centred column of width min(24rem, 100%)"),
             ("error_page", "one centred column"),
-            (
-                "pricing_page",
-                "auto-fit cards of min(16rem, 100%): as many across as fit",
-            ),
             (
                 "select",
                 "a column of the filter row and the select; the row wraps",
@@ -2874,18 +2793,6 @@ mod tests {
             [
                 ui.collapsible("More", maud::html! {}).render(),
                 ui.collapsible("More", maud::html! {}).name("g").render(),
-            ]
-        }),
-        ("HoverCard", "href", |ui| {
-            [
-                ui.hover_card("Ada", maud::html! {}).render(),
-                ui.hover_card("Ada", maud::html! {}).href("/ada").render(),
-            ]
-        }),
-        ("HoverCard", "id", |ui| {
-            [
-                ui.hover_card("Ada", maud::html! {}).render(),
-                ui.hover_card("Ada", maud::html! {}).id("card").render(),
             ]
         }),
         ("Avatar", "src", |ui| {
@@ -3317,12 +3224,6 @@ mod tests {
                     .render(),
             ]
         }),
-        ("Marquee", "duration", |ui| {
-            [
-                ui.marquee("M").text("a").render(),
-                ui.marquee("M").text("a").duration(20).render(),
-            ]
-        }),
         ("Meter", "low", |ui| {
             [
                 ui.meter(5, 0, 10).render(),
@@ -3464,60 +3365,6 @@ mod tests {
                 ui.error_page(404).home("/dashboard").render(),
             ]
         }),
-        ("OnboardingPage", "href", |ui| {
-            [
-                ui.onboarding_page("O").at(1).step("A").step("B").render(),
-                (ui.onboarding_page("O").at(1).step("A").href("/a").step("B")).render(),
-            ]
-        }),
-        ("OnboardingPage", "skip", |ui| {
-            [
-                ui.onboarding_page("O").render(),
-                ui.onboarding_page("O").skip("/app").render(),
-            ]
-        }),
-        ("BillingPage", "href", |ui| {
-            [
-                ui.billing_page("B").invoice("I", "d", "a").render(),
-                ui.billing_page("B")
-                    .invoice("I", "d", "a")
-                    .href("/i")
-                    .render(),
-            ]
-        }),
-        ("SchedulePage", "prev", |ui| {
-            [
-                ui.schedule_page("S").render(),
-                ui.schedule_page("S").prev("/p").render(),
-            ]
-        }),
-        ("SchedulePage", "next", |ui| {
-            [
-                ui.schedule_page("S").render(),
-                ui.schedule_page("S").next("/n").render(),
-            ]
-        }),
-        ("SchedulePage", "today", |ui| {
-            [
-                ui.schedule_page("S").render(),
-                ui.schedule_page("S").today("/t").render(),
-            ]
-        }),
-        ("SchedulePage", "datetime", |ui| {
-            [
-                ui.schedule_page("S").day("D").render(),
-                ui.schedule_page("S")
-                    .day("D")
-                    .datetime("2026-11-16")
-                    .render(),
-            ]
-        }),
-        ("SchedulePage", "href", |ui| {
-            [
-                ui.schedule_page("S").day("D").event("9", "E").render(),
-                (ui.schedule_page("S").day("D").event("9", "E").href("/e")).render(),
-            ]
-        }),
         ("RecordPage", "edit", |ui| {
             [
                 ui.record_page("R").render(),
@@ -3546,27 +3393,6 @@ mod tests {
             [
                 ui.error_summary(&[("a", "A is needed")]).render(),
                 ui.error_summary(&[("a", "A is needed")]).id("x").render(),
-            ]
-        }),
-        ("ContextMenu", "action", |ui| {
-            [
-                ui.context_menu("C").link("A", "/a").render(),
-                ui.context_menu("C")
-                    .link("A", "/a")
-                    .action("Go", "/go")
-                    .render(),
-            ]
-        }),
-        ("ContextMenu", "disabled", |ui| {
-            [
-                ui.context_menu("C").action("Go", "/go").render(),
-                ui.context_menu("C").action("Go", "/go").disabled().render(),
-            ]
-        }),
-        ("ContextMenu", "id", |ui| {
-            [
-                ui.context_menu("C").render(),
-                ui.context_menu("C").id("more").render(),
             ]
         }),
         ("InputOtp", "length", |ui| {

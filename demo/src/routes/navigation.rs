@@ -1,5 +1,5 @@
 //! Navigation: command palette, drawer, breadcrumbs, sidebar, pagination, steps, timeline,
-//! tree, collapsible and hover card.
+//! tree and collapsible.
 
 use crate::site::{COMPONENTS, page};
 use axum::{
@@ -49,11 +49,6 @@ pub(crate) const PAGES: &[super::Simple] = &[
         "/collapsible",
         collapsible,
         "The two with `name` share a group: opening one closes the other.",
-    ),
-    (
-        "/hover-card",
-        hover_card,
-        "Where the browser has interest invokers the cards open on hover and focus; elsewhere a click opens them. See [/caps](/caps).",
     ),
 ];
 
@@ -249,17 +244,6 @@ fn collapsible(ui: &Ui) -> Markup {
         Collapsible("Show 3 more", html! { ul { li { "Cascade layers" } li { "Container queries" } li { "Anchor positioning" } } });
         Collapsible("Shipping", html! { p { "Two to four working days." } }) ghost name="faq";
         Collapsible("Returns", html! { p { "Thirty days, no questions." } }) ghost name="faq";
-        // end code
-    }
-}
-
-/// A profile card on a button and a preview card on a link.
-fn hover_card(ui: &Ui) -> Markup {
-    lui! {
-        p { "Written by" }
-        // code: /hover-card
-        HoverCard("@ada", html! { strong { "Ada Lovelace" } br; "Wrote the first program, for an engine that was never built." });
-        HoverCard("Release notes", html! { strong { "Version 0.2" } br; "Typed variants, a layered stylesheet, eight new components." }) href="/timeline";
         // end code
     }
 }

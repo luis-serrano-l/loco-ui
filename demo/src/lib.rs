@@ -26,7 +26,7 @@ use tower_http::compression::{
 };
 
 /// Every demo path the no-script test and the screenshot test visit.
-pub const PATHS: [&str; 113] = [
+pub const PATHS: [&str; 103] = [
     "/",
     // The landing page's tabs, so the static export has them.
     "/?tab.server=0",
@@ -64,17 +64,12 @@ pub const PATHS: [&str; 113] = [
     "/description-list",
     "/toggle-group?align=center&style=bold",
     "/otp",
-    "/context-menu",
     "/blocks/shell",
     "/blocks/auth",
     "/blocks/settings",
     "/blocks/record",
     "/blocks/dashboard",
     "/blocks/error",
-    "/blocks/pricing",
-    "/blocks/inbox",
-    "/blocks/inbox/2",
-    "/blocks/invoice",
     "/counter",
     "/inputs",
     "/table?sort.files=-size&q.files=a&per.files=5&page.files=2&cols.files=name,size",
@@ -86,7 +81,6 @@ pub const PATHS: [&str; 113] = [
     "/nav",
     "/dashboard?orders=none",
     "/palette?q=ta",
-    "/marquee",
     "/modes?forced=1",
     "/table/rows?sort.kinds=-name",
     "/typography",
@@ -103,7 +97,6 @@ pub const PATHS: [&str; 113] = [
     "/timeline",
     "/tree?open.files=2",
     "/collapsible",
-    "/hover-card",
     "/sidebar/work/notes",
     "/checkbox-group?topics%5B%5D=rust",
     "/number?qty=3",
@@ -136,9 +129,6 @@ pub const PATHS: [&str; 113] = [
     "/button?themes=both&stage=narrow",
     "/blocks/list",
     "/blocks/list?status=open&q=a",
-    "/blocks/onboarding",
-    "/blocks/billing",
-    "/blocks/schedule",
     "/resizable",
     "/resizable?size.files=70",
 ];

@@ -58,11 +58,9 @@ Start a handler from `ui: Ui` (an Axum extractor, or `Ui::from_request(path, que
 - [Navigation menu](nav_menu.md): A site's top navigation: a row of links, some of which open a panel of more links.
 - [Description list](description_list.md): Terms and what they are: a record's fields, a summary before confirming, key facts.
 - [Toggle group](toggle_group.md): A row of pressable options, one picked (alignment) or several (bold, italic), part of the form around it.
-- [Context menu](context_menu.md): Actions on one thing (a file, a card, a row) from a small "more" button in its corner: the popover menu the way a right-click menu would offer it.
 - [One-time code](input_otp.md): The box for a code sent by text or email: one field, drawn as a row of cells, that the phone's keyboard offers to fill from the message.
 - [Drawer](drawer.md): Site navigation that is a sidebar on a wide screen and a drawer sliding in from the edge on a narrow one, from the same markup: a menu button opens it, Escape, a click outside or the close button shuts it.
 - [Command palette](palette.md): A search box that jumps anywhere: open it from a button or with an access key, type, pick a suggestion, press Enter.
-- [Marquee](marquee.md): A row that scrolls sideways on its own and loops: customer logos, a line of testimonials, the tags of a changelog.
 - [Heading](heading.md): A section title at one of nine sizes, its level chosen apart from its size so the outline stays right when the look calls for a small `<h1>` or a large `<h3>`.
 - [Text](text.md): A run of text at a size, weight and colour from the type scale: a caption, a lede, a muted hint, a status in the danger colour, a file name cut short with an ellipsis.
 - [Link](link.md): A styled `<a>`: in running text, in a footer, in a table cell, or out to another site with an arrow and a hint that it opens a new tab.
@@ -75,8 +73,6 @@ Start a handler from `ui: Ui` (an Axum extractor, or `Ui::from_request(path, que
 - [Inset](inset.md): Content that reaches the edges of the card it sits in: a cover picture across the top, a map, a table with no margin around it.
 - [Aspect ratio](aspect_ratio.md): A box that keeps its width-to-height ratio at every width: a video, a map, a picture whose file may not have loaded yet, so nothing below it jumps when it does.
 - [Scroll area](scroll_area.md): A box of a set height whose content scrolls inside it: a long list in a sidebar, a log, a changelog in a card.
-- [Center](center.md): Its content in the middle of the space it is given, across and down: an empty state in a panel, a spinner in a card, a sign-in form on a page.
-- [Spacer](spacer.md): An empty part of a row or column that takes the room left over, pushing what follows it to the far end: the account menu to the right of a toolbar, a footer to the bottom of a sidebar.
 - [Spinner](spinner.md): A small turning ring that says something is on its way: a panel streaming in, a search waiting on the server, a busy button (which draws this same ring).
 - [Indicator](indicator.md): A count or a dot pinned to the corner of what it wraps: unread messages on an inbox button, a status dot on an avatar, new items on a tab.
 - [Banner](banner.md): A full-width bar across the top of the page for news that concerns the whole site: a release, planned downtime, a trial running out.
@@ -87,7 +83,6 @@ Start a handler from `ui: Ui` (an Axum extractor, or `Ui::from_request(path, que
 - [Timeline](timeline.md): What happened, in order: a vertical line with a dot (or an icon) per event, each with when it happened, a title and a line of description.
 - [Tree](tree.md): Nested navigation: folders that open and close, each node a link or a heading, the node of the current page marked and its folders open.
 - [Collapsible](collapsible.md): One section that shows and hides under a button: "Show 3 more", advanced options, the rest of a long message.
-- [Hover card](hover_card.md): A preview card that shows while the pointer rests on a link or it has focus: who a user is behind their @name, what a linked page holds.
 - [Checkbox group](checkbox_group.md): Several choices under one legend, any number of them ticked: the topics of a newsletter, the days a shop opens.
 - [Number](number.md): A number field with its unit beside it and buttons that step it: a quantity, a price, a weight.
 - [Search](search.md): A search box for a page's results: a GET form in a `<search>` landmark, the query in the URL (`?q=`), so the answer is a page that can be bookmarked, shared and reloaded.
@@ -99,14 +94,8 @@ Start a handler from `ui: Ui` (an Axum extractor, or `Ui::from_request(path, que
 - [DashboardPage](dashboard_page.md): A page of numbers: a title and a line, a row of stats that wraps to the width available, and whatever goes under them (a table, a chart, recent activity).
 - [ErrorPage](error_page.md): The page for an HTTP error: the status, what happened in a sentence, and a way home, in the site's look instead of the framework's plain text.
 - [RecordPage](record_page.md): One record: its title, its fields as a description list in a card, and the actions on it (edit, delete) beside the title.
-- [PricingPage](pricing_page.md): A title, a line, and the plans side by side: each a card with its name, price, who it is for, what it includes and a button.
-- [InboxPage](inbox_page.md): A list and the item open beside it: messages, tickets, orders.
-- [InvoicePage](invoice_page.md): A bill to read, pay or print: its title and status, who it is from and to, the dates, the lines with their quantities and amounts, the totals, a note and the actions.
 - [SettingsPage](settings_page.md): A page of settings in sections: each has a title and a line on the left and its form on the right (stacked on narrow screens), with a list of the sections at the top that jumps to each.
 - [ListPage](list_page.md): The index page of a resource: a title with its actions, a search box and filter links, how many there are, the list itself (a table, cards, an empty state) and what goes under it (the page links).
-- [OnboardingPage](onboarding_page.md): The first-run page of an app: where the person is ("Step 2 of 3"), a title and a line, the steps as a row, the current step's form in a card, and a way to skip.
-- [BillingPage](billing_page.md): An account's billing: the plan it is on and what it costs, how much of each allowance is used, the payment method, and the past invoices.
-- [SchedulePage](schedule_page.md): An agenda: the period shown with links to the one before, the one after and today, then each day with its events in time order, and room beside it for a month calendar.
 
 ## Optional
 

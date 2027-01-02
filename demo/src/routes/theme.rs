@@ -163,9 +163,8 @@ fn css(chosen: &Chosen) -> String {
 /// declares the tokens again; `color-scheme` picks the side of each `light-dark()`. Type,
 /// motion, effects and stacking are left out: the builder does not change them.
 fn scoped(chosen: &Chosen, scheme: &str) -> String {
-    const KEPT: [&str; 10] = [
-        "text-", "leading-", "z-", "duration", "ease", "shimmer", "glow", "beam", "marquee",
-        "overlay",
+    const KEPT: [&str; 9] = [
+        "text-", "leading-", "z-", "duration", "ease", "shimmer", "glow", "beam", "overlay",
     ];
     let declarations = chosen.tokens.declarations();
     let mut out: String = (declarations.split(';'))

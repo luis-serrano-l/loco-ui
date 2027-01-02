@@ -63,7 +63,7 @@ for, with an optional arrow.
   whatever the caps say: `anchor-name` on the button, `position-anchor` and `position-area`
   on the panel for `.side(..)` and `.align(..)`, and `position-try-fallbacks: flip-block,
   flip-inline` (Chrome 128, Firefox 147, Safari 26) so a panel that would leave the
-  viewport opens on the other side. `crate::popover::Menu` and the context menu take
+  viewport opens on the other side. `crate::popover::Menu` takes
   the same fallbacks; `crate::tooltip::Tooltip` takes the same `Side`.
 - `@starting-style` (Chrome 117, Firefox 129, Safari 17.5) and `transition-behavior:
   allow-discrete` for the fade in and out.

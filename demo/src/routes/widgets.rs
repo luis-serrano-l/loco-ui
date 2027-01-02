@@ -1,4 +1,4 @@
-//! Widgets: calendar, upload, kanban, sortable list and marquee.
+//! Widgets: calendar, upload, kanban and sortable list.
 
 use crate::site::page;
 use axum::{
@@ -15,44 +15,13 @@ use std::{
 };
 
 pub(crate) fn routes() -> Router {
-    super::pages(PAGES)
+    Router::new()
         .route("/calendar", get(calendar_page))
         .route("/upload", get(upload_page).post(upload_submit))
         .route("/upload/remove", post(upload_remove))
         .route("/upload/file/{n}", get(upload_file))
         .route("/kanban", get(kanban_page).post(kanban_move))
         .route("/sortable", get(sortable_page).post(sortable_move))
-}
-
-/// The pages that are their component and a note (`super::pages`).
-pub(crate) const PAGES: &[super::Simple] = &[(
-    "/marquee",
-    marquee,
-    "Point at a row, or tab into it, and it stops. With reduced motion asked for, or in a browser without `translate`, the items sit still and wrap.",
-)];
-
-/// Two looping rows: names, then quotes going the other way. Hover or focus stops them.
-fn marquee(ui: &Ui) -> Markup {
-    let logos = [
-        "Acme", "Globex", "Initech", "Umbrella", "Hooli", "Stark", "Wayne", "Tyrell",
-    ];
-    let quotes = [
-        ("Ada, CTO", "Every page works with script off."),
-        ("Grace, SRE", "One stylesheet, no bundler."),
-        ("Alan, founder", "Forms that post. Imagine that."),
-    ];
-    lui! {
-        // code: /marquee
-        Stack {
-            Marquee("Customers") { @for name in logos { text (name); } }
-            Marquee("What people say") reverse duration=30 {
-                @for (who, quote) in quotes {
-                    item() { Card description=(who) { p { (quote) } } }
-                }
-            }
-        }
-        // end code
-    }
 }
 
 /// The other pages' live components, which the index shows too (`site::preview`), with a

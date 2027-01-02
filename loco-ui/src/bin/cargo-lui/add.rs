@@ -39,7 +39,7 @@ use crate::{Options, edit::add_line, is_word};
 /// crate. `flash` is left out too: its cookie is named `lui-flash` like its class, and the
 /// copy's renamed class would rename the cookie the redirects set. `tests/install.rs` copies
 /// every one of these into a fresh Loco app and builds it.
-pub const COPYABLE: [&str; 22] = [
+pub const COPYABLE: [&str; 21] = [
     "accordion",
     "avatar",
     "badge",
@@ -47,7 +47,6 @@ pub const COPYABLE: [&str; 22] = [
     "card",
     "chart",
     "error_summary",
-    "marquee",
     "meter",
     "progress",
     "separator",

@@ -10,6 +10,22 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project us
 
 #### M58
 
+- **Breaking** (beta builders, behind `unstable`): eleven are deleted, with their CSS,
+  `Component` variants, words in `i18n::Text` and the `--lui-marquee-duration` token. 89
+  builders remain, 66 stable and 23 beta. What to write instead:
+  - `ui.center()`: `ui.stack().align(Align::Center).justify(Justify::Center)`.
+  - `ui.spacer()` in a row: `ui.cluster().between()`, or `.end()` for one item pushed
+    to the end.
+  - `ui.hover_card(..)`: `ui.popover(..)`, which opens on a click and so works on a touch
+    screen and from the keyboard.
+  - `ui.context_menu(..)`: `ui.menu(..)` on a button beside the item; without script the
+    two were the same markup.
+  - `ui.marquee(..)`: nothing in the crate; it was decoration. Its CSS is in git history.
+  - The blocks `pricing_page`, `inbox_page`, `invoice_page`, `onboarding_page`,
+    `billing_page` and `schedule_page`: each was one page of one app. Copy the file from
+    `loco-ui/src/blocks/` at commit `2117e96`, the last that has them, into your app.
+  `cargo lui add marquee` is gone with it.
+
 Five changes to stable builders, each with what to do about it.
 
 - **Breaking**: tabs and table write the narrow layout as the base and widen it with

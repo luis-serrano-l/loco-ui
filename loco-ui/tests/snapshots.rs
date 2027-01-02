@@ -131,16 +131,6 @@ const EXAMPLES: &[Example] = &[
             .placeholder("Type a language")
             .render()
     }),
-    example("ContextMenu", |ui| {
-        ui.context_menu("report.pdf")
-            .link("Open", "/files/1")
-            .shortcut("o")
-            .separator()
-            .action("Delete", "/files/1/delete")
-            .danger()
-            .body(html! { p { "report.pdf" } })
-            .render()
-    }),
     example("Counter", |ui| {
         ui.counter("/counter", 10)
             .min(0)
@@ -270,14 +260,6 @@ const EXAMPLES: &[Example] = &[
             .item("a", "Write the docs")
             .description("Due Friday")
             .item("b", "Ship the release")
-            .render()
-    }),
-    example("Marquee", |ui| {
-        ui.marquee("What people say")
-            .item(html! { blockquote { "Fast." } })
-            .item(html! { blockquote { "No script!" } })
-            .reverse()
-            .duration(20)
             .render()
     }),
     example("Meter", |ui| {
@@ -497,43 +479,6 @@ const EXAMPLES: &[Example] = &[
             .delete("/invoices/42/delete")
             .render()
     }),
-    example("PricingPage", |ui| {
-        ui.pricing_page("Pricing")
-            .description("Start free, upgrade when you grow.")
-            .tier("Hobby", "$0")
-            .period("/month")
-            .feature("One project")
-            .cta("Start", "/signup")
-            .tier("Pro", "$12")
-            .period("/month")
-            .blurb("For small teams.")
-            .feature("Ten projects")
-            .cta("Upgrade", "/signup?plan=pro")
-            .featured()
-            .render()
-    }),
-    on("InboxPage", ("/inbox/2", "", ""), |ui| {
-        ui.inbox_page("Inbox", "/inbox")
-            .item("Ada Lovelace", "/inbox/1")
-            .description("The notes on the engine")
-            .when("09:12")
-            .unread(true)
-            .item("Charles Babbage", "/inbox/2")
-            .description("Lunch on Friday?")
-            .when("Mon")
-            .body(html! { h2 { "Lunch on Friday?" } })
-            .render()
-    }),
-    example("InvoicePage", |ui| {
-        ui.invoice_page("Invoice INV-042")
-            .status(ui.badge("Paid").ok())
-            .from("Acme Ltd")
-            .to("Ada Lovelace")
-            .meta("Issued", "1 Oct 2026")
-            .line_item("Design review", "2", "$400.00", "$800.00")
-            .total("Total", "$800.00")
-            .render()
-    }),
     example("ListPage", |ui| {
         ui.list_page("Customers")
             .description("Everyone who bought something.")
@@ -543,46 +488,6 @@ const EXAMPLES: &[Example] = &[
             .badge(3)
             .count("3 customers")
             .body(html! { ul { li { "Ada" } } })
-            .render()
-    }),
-    example("OnboardingPage", |ui| {
-        ui.onboarding_page("Set up your workspace")
-            .description("About two minutes.")
-            .at(1)
-            .step("Profile")
-            .href("/welcome/1")
-            .step("Team")
-            .step("Invite")
-            .skip("/app")
-            .body(html! { p { "form" } })
-            .render()
-    }),
-    example("BillingPage", |ui| {
-        ui.billing_page("Billing")
-            .plan("Team", "$12 per seat / month")
-            .renews("Renews on 1 December 2026.")
-            .usage("Seats", 8, 10)
-            .method("Visa ending 4242", "/billing/card")
-            .invoice("INV-0042", "1 Oct 2026", "$96.00")
-            .href("/invoices/42")
-            .status(ui.badge("Paid").ok())
-            .render()
-    }),
-    example("SchedulePage", |ui| {
-        ui.schedule_page("Schedule")
-            .period("16 to 22 November 2026")
-            .prev("/schedule?week=46")
-            .next("/schedule?week=48")
-            .today("/schedule")
-            .day("Monday 16 November")
-            .datetime("2026-11-16")
-            .current()
-            .event("09:00", "Stand-up")
-            .description("15 minutes, room 2")
-            .event("14:00", "Release review")
-            .href("/events/7")
-            .tone(Tone::Warn)
-            .day("Tuesday 17 November")
             .render()
     }),
     example("Resizable", |ui| {
@@ -703,14 +608,6 @@ const EXAMPLES: &[Example] = &[
             .body(html! { p { "…" } })
             .render()
     }),
-    example("Center", |ui| {
-        ui.center()
-            .min_height("12rem")
-            .text_center()
-            .body(html! { p { "Nothing here yet" } })
-            .render()
-    }),
-    example("Spacer", |ui| ui.spacer().min("2rem").render()),
     example("Spinner", |ui| {
         ui.spinner().size(3).label("Loading results").render()
     }),
@@ -799,12 +696,6 @@ const EXAMPLES: &[Example] = &[
             .open(true)
             .ghost()
             .name("settings")
-            .render()
-    }),
-    example("HoverCard", |ui| {
-        ui.hover_card("Release notes", html! { "What changed in 0.2." })
-            .href("/changelog")
-            .id("notes")
             .render()
     }),
     on("CheckboxGroup", ("/news", "topics%5B%5D=rust", ""), |ui| {

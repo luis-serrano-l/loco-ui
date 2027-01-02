@@ -101,13 +101,16 @@ loco-ui = { version = "0.2", features = ["axum", "unstable"] }
 Without it the builder, its `Component` variant, its CSS and its entry in `loco_ui::props()`
 are not compiled; the stylesheet is smaller by what they styled. With it everything is as
 before. `cargo-semver-checks` skips a feature of that name, so the tool now holds exactly the
-stable API to the rule. The 34 behind it: the layout wrappers `container`, `section`,
-`inset`, `center`, `spacer`, `aspect_ratio`, `scroll_area`; the text pieces `code_block`,
-`blockquote`, `prose`, `indicator`; `popover`, `hover_card`, `context_menu`, `collapsible`,
-`nav_menu`, `toggle_group`; `carousel`, `marquee`, `timeline`, `tree`, `resizable`, `chart`,
-`sortable`; the inputs `rating`, `tag_input`, `input_otp`; and the blocks `dashboard_page`,
-`pricing_page`, `inbox_page`, `invoice_page`, `onboarding_page`, `billing_page`,
-`schedule_page`.
+stable API to the rule. The 23 behind it: the layout wrappers `container`, `section`,
+`inset`, `aspect_ratio`, `scroll_area`; the text pieces `code_block`,
+`blockquote`, `prose`, `indicator`; `popover`, `collapsible`,
+`nav_menu`, `toggle_group`; `carousel`, `timeline`, `tree`, `resizable`, `chart`,
+`sortable`; the inputs `rating`, `tag_input`, `input_otp`; and the block `dashboard_page`.
+
+Eleven more were behind it until 0.3.0 and were deleted there: `center`, `spacer`,
+`hover_card`, `marquee`, `context_menu` and the blocks `pricing_page`, `inbox_page`,
+`invoice_page`, `onboarding_page`, `billing_page`, `schedule_page`. The changelog says what
+to write instead.
 
 ## What is never promised
 

@@ -174,7 +174,7 @@ impl Cap {
             Cap::StreamingDsd => "out-of-order streaming via declarative shadow DOM slots",
             Cap::BaseSelect => "<select> shows rich option content via <selectedcontent>",
             Cap::InterestInvokers => {
-                "hover cards open on hover and focus via interestfor; otherwise on click"
+                "a button's interestfor opens its popover on hover and focus; otherwise ignored"
             }
         }
     }

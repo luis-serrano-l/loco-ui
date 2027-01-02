@@ -384,7 +384,7 @@ document.addEventListener("keydown", function (e) {
 // returns focus to its summary, and hides a tooltip until its trigger loses focus.
 document.addEventListener("keydown", function (e) {
   if (e.key !== "Escape" || !e.target.closest) return;
-  var d = e.target.closest(".lui-popover-details[open],.lui-popover-card-details[open],.lui-palette-details[open],.lui-hover-card details[open]");
+  var d = e.target.closest(".lui-popover-details[open],.lui-popover-card-details[open],.lui-palette-details[open]");
   if (d) { d.removeAttribute("open"); d.querySelector("summary").focus(); return; }
   var tip = e.target.closest(".lui-tooltip") || document.querySelector(".lui-tooltip:hover");
   if (tip) tip.setAttribute("data-lui-dismissed", "");

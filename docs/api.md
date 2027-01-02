@@ -49,7 +49,7 @@ assert_eq!(a.into_string(), b.into_string());
   (`UiState::dialog_is`).
 - A form control's id is `f-` and the slug of its name without trailing dashes (`#f-email`,
   `#f-plan`; `user[email]` is `#f-user-email`, `tags[]` is `#f-tags`); the error summary links there, and `loco_ui::field_id(name)` gives it to your own code.
-- `.id(..)` overrides a derived id wherever there is one (Menu, ContextMenu, Palette, Dialog,
+- `.id(..)` overrides a derived id wherever there is one (Menu, Palette, Dialog,
   Drawer, Tooltip, Chart, Card, Button, Input, Form, Meter, Progress, Sidebar, NavMenu). Two
   components with the same label on one page need it, and so do two forms posting to the same
   action (a form's id comes from its action).
@@ -168,13 +168,13 @@ assert!(menu.into_string().contains(r#"action="/logout""#));
 | `multiple` | several may be chosen or open at once (the HTML attribute) | Accordion, Combobox, ToggleGroup, Input, Upload, Form |
 | `description` | a line of text under a title | Card, Alert, Chart, Accordion item, Stat, Kanban card, ErrorPage |
 | `help` | small print under a field | Input, Form, RadioGroup, Upload |
-| `body` | the main markup, what a `lui!` block holds; on Form, markup placed among the fields | Card, Alert, Dialog, Drawer, ContextMenu, Button, SelectOption, EmptyState, Stack, Cluster, Grid, the blocks, Form (an item) |
-| `action` | a button posting to a URL | Menu, ContextMenu, EmptyState |
-| `link` / `links` | a destination; `links` for many from data | Menu, ContextMenu, Breadcrumbs, Sidebar, NavMenu, Palette, EmptyState |
-| `group` | a heading over the entries after it | Form, Menu, ContextMenu, Sidebar, Palette (Select and Combobox: an `<optgroup>`) |
+| `body` | the main markup, what a `lui!` block holds; on Form, markup placed among the fields | Card, Alert, Dialog, Drawer, Button, SelectOption, EmptyState, Stack, Cluster, Grid, the blocks, Form (an item) |
+| `action` | a button posting to a URL | Menu, EmptyState |
+| `link` / `links` | a destination; `links` for many from data | Menu, Breadcrumbs, Sidebar, NavMenu, Palette, EmptyState |
+| `group` | a heading over the entries after it | Form, Menu, Sidebar, Palette (Select and Combobox: an `<optgroup>`) |
 | `option` | one choice with its value | ToggleGroup, RadioGroup |
 | `accesskey` | the access key (the HTML attribute) | Button, Palette |
-| `icon(..)` | an `Icon`, or a glyph or emoji as text | Alert, EmptyState, SelectOption, Accordion, Menu, ContextMenu, Sidebar, ToggleGroup |
+| `icon(..)` | an `Icon`, or a glyph or emoji as text | Alert, EmptyState, SelectOption, Accordion, Menu, Sidebar, ToggleGroup |
 | `icon_only` | a square button holding only an icon | Button |
 | `aria_label` | the accessible name (the HTML attribute) | Button |
 | `badge(..)` | a count or short text after an entry, any `Display` | Tabs, Sidebar |
@@ -374,7 +374,7 @@ reasons, plus the meter's minimum, which no rule flags.
 - `rows`: Table's rows from data; Pager's closure renders one page of them.
 - `value`: text on the text controls, a number on the slider. `values`: the POST body on
   Form and Wizard, a row's cells as text, a range pair's two numbers.
-- `item`: what the component lists (a titled section, a term and its detail, a marquee entry).
+- `item`: what the component lists (a titled section, a term and its detail).
 - `link`, `action`: EmptyState holds one of each; the menus add one per call.
 - `field`: RecordPage adds a field (label, value); ErrorSummary names one (name, label).
 - `body`: a component's main markup, set once; Form's is an item, markup placed among its
@@ -389,7 +389,6 @@ reasons, plus the meter's minimum, which no rule flags.
 - `label` (Combobox): a form control's name is its label; here it is visually hidden, so it is
   `aria-label`.
 - `length` (InputOtp): the number of digits, which sets `maxlength`.
-- `duration` (Marquee): a custom property in `style`.
 - `link` (Sidebar, NavMenu), `home` (ErrorPage), `edit`, `back`, `delete` (RecordPage): a link's
   `href` or a form's `action`.
 - `option`, `value` (ToggleGroup): the option's `value`; the option with this value is
@@ -443,7 +442,6 @@ work). The constructors changed outright (the crate is unpublished, and Rust can
 | `.command(label, href)`, `.commands(list)` | `.link(label, href)`, `.links(list)` | Palette |
 | `.progress(false)` | `.hide_progress()` | Wizard |
 | `.disabled(predicate)` | `.disabled_dates(predicate)` | Calendar, DatePicker |
-| `.items([MenuItem::link(..), ..])` | `.link(..)`, `.action(..)`, `.group(..)`, `.separator()` and the modifiers | ContextMenu |
 | `layout_with(&caps, title, theme, &tokens, body)` | `ui.page(title, body).tokens(&tokens)` | layout |
 | `.icon(Icon)` here, `.icon("📦")` there | `.icon(..)` takes either everywhere | Alert, EmptyState, SelectOption, Accordion, Menu, Sidebar, ToggleGroup |
 | `.badge(3)` on Tabs, `.badge("12")` on Sidebar | `.badge(..)` takes any `Display` on both | Tabs, Sidebar |

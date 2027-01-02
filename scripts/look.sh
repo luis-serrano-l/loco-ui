@@ -47,7 +47,6 @@ tag-input|/tag-input?tags%5B%5D=rust&tags%5B%5D=web|$origin/tag-input
 settings|/settings|$radix/switch
 dialog|/dialog?dialog=confirm|$radix/dialog
 popover|/popover|$radix/dropdown-menu
-context-menu|/context-menu|$radix/context-menu
 nav|/nav|$shadcn/sheet
 toast|/toast|$shadcn/sonner
 tabs|/tabs?tab.demo=1|$radix/tabs
@@ -65,20 +64,13 @@ card|/card|$radix/card
 layout|/layout|$radix/flex
 kanban|/kanban|https://www.diceui.com/docs/components/kanban
 sortable|/sortable|https://dioxuslabs.com/components/drag_and_drop_list
-marquee|/marquee|https://magicui.design/docs/components/marquee
 counter|/counter|
 stream|/stream|$radix/skeleton
 blocks-shell|/blocks/shell|$shadcn/sidebar
 blocks-auth|/blocks/auth|
 blocks-record|/blocks/record|
 blocks-error|/no-such-page|
-blocks-pricing|/blocks/pricing|
-blocks-inbox|/blocks/inbox/2|
-blocks-invoice|/blocks/invoice|
 blocks-list|/blocks/list|https://ui.shadcn.com/examples/tasks
-blocks-onboarding|/blocks/onboarding|
-blocks-billing|/blocks/billing|
-blocks-schedule|/blocks/schedule|
 resizable|/resizable|https://ui.shadcn.com/docs/components/resizable
 table-rows|/table/rows|https://www.tremor.so/docs/ui/table
 typography|/typography|$radix/heading
@@ -95,7 +87,6 @@ steps|/steps|$origin/stepper
 timeline|/timeline|https://originui.com/timeline
 tree|/tree?open.files=2|$origin/tree
 collapsible|/collapsible|$shadcn/collapsible
-hover-card|/hover-card|$radix/hover-card
 start|/start|https://ui.shadcn.com/docs/installation
 docs|/docs/theming|https://ui.shadcn.com/docs/theming
 find|/find?q=sort|

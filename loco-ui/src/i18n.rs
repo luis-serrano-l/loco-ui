@@ -212,8 +212,6 @@ pub enum Text {
     Optional,
     /// "There is a problem": error summary.
     Problem,
-    /// "More actions": context menu: its button.
-    MoreActions,
     /// "{} digits": one-time code: the pattern's hint.
     Digits,
     /// "Delete": record page.
@@ -412,8 +410,6 @@ pub enum Text {
     Slide,
     /// "completed": steps: read after a done step's title.
     Completed,
-    /// "More about {}": hover card: the button that opens the card by click.
-    MoreAbout,
     /// "Show password": a password field's reveal button.
     ShowPassword,
     /// "one:{} star|other:{} stars": rating, one choice's name.
@@ -430,34 +426,6 @@ pub enum Text {
     StartDate,
     /// "End date": date picker range, the last date's field.
     EndDate,
-    /// "Popular": pricing page: the featured tier's badge.
-    Popular,
-    /// "unread": inbox page: read after an unread item's title.
-    Unread,
-    /// "Item": invoice page: the lines' first column head.
-    Item,
-    /// "Quantity": invoice page: a column head.
-    Quantity,
-    /// "Price": invoice page: the unit price column head.
-    Price,
-    /// "Amount": invoice page: a column head.
-    Amount,
-    /// "From": invoice page: the sender's address heading.
-    Sender,
-    /// "Billed to": invoice page: the customer's address heading.
-    BilledTo,
-    /// "Current plan": billing page: the plan section's heading.
-    CurrentPlan,
-    /// "Usage": billing page: the allowances section's heading.
-    Usage,
-    /// "Payment method": billing page: the payment method section's heading.
-    PaymentMethod,
-    /// "Invoices": billing page: the past invoices section's heading.
-    Invoices,
-    /// "Today": schedule page: the link to the period that holds today.
-    Today,
-    /// "Nothing planned": schedule page: a day with no event.
-    NoEvents,
     /// "Make {} smaller": resizable panes: the link that takes a step off the first pane.
     MakeSmaller,
     /// "Make {} larger": resizable panes: the link that adds a step to the first pane.
@@ -477,7 +445,7 @@ const N: usize = Text::ALL.len();
 
 impl Text {
     /// Every text, in table order.
-    pub const ALL: [Text; 203] = [
+    pub const ALL: [Text; 187] = [
         Text::Next,
         Text::Previous,
         Text::Back,
@@ -552,7 +520,6 @@ impl Text {
         Text::Step,
         Text::Optional,
         Text::Problem,
-        Text::MoreActions,
         Text::Digits,
         Text::Delete,
         Text::SignOut,
@@ -652,7 +619,6 @@ impl Text {
         Text::SlideOf,
         Text::Slide,
         Text::Completed,
-        Text::MoreAbout,
         Text::ShowPassword,
         Text::Stars,
         Text::RatingOf,
@@ -661,20 +627,6 @@ impl Text {
         Text::WeekNumber,
         Text::StartDate,
         Text::EndDate,
-        Text::Popular,
-        Text::Unread,
-        Text::Item,
-        Text::Quantity,
-        Text::Price,
-        Text::Amount,
-        Text::Sender,
-        Text::BilledTo,
-        Text::CurrentPlan,
-        Text::Usage,
-        Text::PaymentMethod,
-        Text::Invoices,
-        Text::Today,
-        Text::NoEvents,
         Text::MakeSmaller,
         Text::MakeLarger,
         Text::TrendUp,
@@ -788,7 +740,6 @@ const ENGLISH: [&str; N] = [
     "Step {}",
     "(optional)",
     "There is a problem",
-    "More actions",
     "{} digits",
     "Delete",
     "Sign out",
@@ -888,7 +839,6 @@ const ENGLISH: [&str; N] = [
     "Slide {} of {}",
     "slide",
     "completed",
-    "More about {}",
     "Show password",
     "one:{} star|other:{} stars",
     "{} out of {}",
@@ -897,20 +847,6 @@ const ENGLISH: [&str; N] = [
     "Week {}",
     "Start date",
     "End date",
-    "Popular",
-    "unread",
-    "Item",
-    "Quantity",
-    "Price",
-    "Amount",
-    "From",
-    "Billed to",
-    "Current plan",
-    "Usage",
-    "Payment method",
-    "Invoices",
-    "Today",
-    "Nothing planned",
     "Make {} smaller",
     "Make {} larger",
     "up",

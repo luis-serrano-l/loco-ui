@@ -182,18 +182,6 @@ impl<'a> MenuItem<'a> {
         Self::new(Kind::Action(action), text)
     }
 
-    /// A heading over the items after it.
-    #[cfg_attr(not(feature = "unstable"), allow(dead_code))] // only the context menu adds one yet
-    pub(crate) const fn group(text: &'a str) -> Self {
-        Self::new(Kind::Heading, text)
-    }
-
-    /// A rule between groups.
-    #[cfg_attr(not(feature = "unstable"), allow(dead_code))] // only the context menu adds one yet
-    pub(crate) const fn separator() -> Self {
-        Self::new(Kind::Separator, "")
-    }
-
     /// The name of the setter that adds an item of this kind, for the modifiers' check.
     pub(crate) const fn adder(&self) -> &'static str {
         match self.kind {

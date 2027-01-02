@@ -84,11 +84,9 @@ and always gets the fallback in the last column.
 | Navigation menu | 114 | 125 | 17 | a &lt;details> dropdown without popover; a centred panel without anchor positioning |
 | Description list | 117 | 110 | 16 | without container queries the terms stay above their details; without subgrid the term column is a fixed 10rem |
 | Toggle group | 86 | 85 | 15.4 | none needed |
-| Context menu | 114 | 125 | 17 | that of the popover menu: a &lt;details> dropdown |
 | One-time code | 84 | not yet | 12.1 | a plain spaced-out field; without autocomplete the code is typed or pasted |
 | Drawer | 135 | 144 | 26.2 | link to #id and a :target rule; open from the server |
 | Command palette | 118 | 125 | 17 | a &lt;details> disclosure with the same form |
-| Marquee | 120 | 112 | 15.5 | at rest: the items wrap and the copy is hidden, without translate or under reduced motion |
 | Heading | 133 | not yet | 18.2 | untrimmed line box without text-box; greedy line breaks without balance |
 | Text | 1 | 7 | 1.3 | none needed |
 | Link | 87 | 70 | 12.1 | none needed |
@@ -101,8 +99,6 @@ and always gets the fallback in the last column.
 | Inset | 90 | 81 | 16 | overflow: hidden cuts the same corners |
 | Aspect ratio | 88 | 89 | 15 | the box takes its content's height |
 | Scroll area | 133 | not yet | not yet | no edge shadows without scroll-state(): the scrollbar alone shows there is more |
-| Center | 59 | 45 | 11 | none needed |
-| Spacer | 29 | 28 | 9 | an empty block outside a flex container |
 | Spinner | 74 | 63 | 10.1 | none needed |
 | Indicator | 104 | 72 | 14.1 | none needed |
 | Banner | 1 | 1 | 1 | none needed |
@@ -113,7 +109,6 @@ and always gets the fallback in the last column.
 | Timeline | 105 | 121 | 15.4 | none needed |
 | Tree | 49 | 49 | 9.1 | none needed: &lt;details> works everywhere |
 | Collapsible | 131 | 143 | 18.4 | opens and closes at once without ::details-content |
-| Hover card | 142 | not yet | not yet | without interestfor a click opens the card (popovertarget); without popover a &lt;details> |
 | Checkbox group | 105 | 121 | 15.4 | none needed: native checkboxes; a ticked card shows no ring without :has() |
 | Number | 105 | 121 | 15.4 | none needed: a native number field; a stepper posts the stepped value |
 | Search | 118 | 118 | 17 | none needed: an unknown &lt;search> is a block holding the same GET form |

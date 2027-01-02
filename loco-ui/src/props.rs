@@ -497,15 +497,6 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::sortable::Sortable::KEYS,
         status: Status::Beta,
     },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "marquee",
-        builder: "Marquee",
-        calls: &["ui.marquee(label: &str)"],
-        props: crate::marquee::Marquee::PROPS,
-        keys: crate::marquee::Marquee::KEYS,
-        status: Status::Beta,
-    },
     Component {
         module: "meter",
         builder: "Meter",
@@ -718,33 +709,6 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::blocks::record_page::RecordPage::KEYS,
         status: Status::Stable,
     },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "blocks/pricing_page",
-        builder: "PricingPage",
-        calls: &["ui.pricing_page(title: &str)"],
-        props: crate::blocks::pricing_page::PricingPage::PROPS,
-        keys: crate::blocks::pricing_page::PricingPage::KEYS,
-        status: Status::Beta,
-    },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "blocks/inbox_page",
-        builder: "InboxPage",
-        calls: &["ui.inbox_page(title: &str, href: &str)"],
-        props: crate::blocks::inbox_page::InboxPage::PROPS,
-        keys: crate::blocks::inbox_page::InboxPage::KEYS,
-        status: Status::Beta,
-    },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "blocks/invoice_page",
-        builder: "InvoicePage",
-        calls: &["ui.invoice_page(title: &str)"],
-        props: crate::blocks::invoice_page::InvoicePage::PROPS,
-        keys: crate::blocks::invoice_page::InvoicePage::KEYS,
-        status: Status::Beta,
-    },
     Component {
         module: "blocks/settings_page",
         builder: "SettingsPage",
@@ -752,15 +716,6 @@ pub(crate) const COMPONENTS: &[Component] = &[
         props: crate::blocks::settings_page::SettingsPage::PROPS,
         keys: crate::blocks::settings_page::SettingsPage::KEYS,
         status: Status::Stable,
-    },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "context_menu",
-        builder: "ContextMenu",
-        calls: &["ui.context_menu(label: &str)"],
-        props: crate::context_menu::ContextMenu::PROPS,
-        keys: crate::context_menu::ContextMenu::KEYS,
-        status: Status::Beta,
     },
     Component {
         module: "description_list",
@@ -917,24 +872,6 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::scroll_area::ScrollArea::KEYS,
         status: Status::Beta,
     },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "center",
-        builder: "Center",
-        calls: &["ui.center()"],
-        props: crate::center::Center::PROPS,
-        keys: crate::center::Center::KEYS,
-        status: Status::Beta,
-    },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "spacer",
-        builder: "Spacer",
-        calls: &["ui.spacer()"],
-        props: crate::spacer::Spacer::PROPS,
-        keys: crate::spacer::Spacer::KEYS,
-        status: Status::Beta,
-    },
     Component {
         module: "spinner",
         builder: "Spinner",
@@ -1021,15 +958,6 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::collapsible::Collapsible::KEYS,
         status: Status::Beta,
     },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "hover_card",
-        builder: "HoverCard",
-        calls: &["ui.hover_card(trigger: &str, body: Markup)"],
-        props: crate::hover_card::HoverCard::PROPS,
-        keys: crate::hover_card::HoverCard::KEYS,
-        status: Status::Beta,
-    },
     Component {
         module: "checkbox_group",
         builder: "CheckboxGroup",
@@ -1089,33 +1017,6 @@ pub(crate) const COMPONENTS: &[Component] = &[
         keys: crate::blocks::list_page::ListPage::KEYS,
         status: Status::Stable,
     },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "blocks/onboarding_page",
-        builder: "OnboardingPage",
-        calls: &["ui.onboarding_page(title: &str)"],
-        props: crate::blocks::onboarding_page::OnboardingPage::PROPS,
-        keys: crate::blocks::onboarding_page::OnboardingPage::KEYS,
-        status: Status::Beta,
-    },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "blocks/billing_page",
-        builder: "BillingPage",
-        calls: &["ui.billing_page(title: &str)"],
-        props: crate::blocks::billing_page::BillingPage::PROPS,
-        keys: crate::blocks::billing_page::BillingPage::KEYS,
-        status: Status::Beta,
-    },
-    #[cfg(feature = "unstable")]
-    Component {
-        module: "blocks/schedule_page",
-        builder: "SchedulePage",
-        calls: &["ui.schedule_page(title: &str)"],
-        props: crate::blocks::schedule_page::SchedulePage::PROPS,
-        keys: crate::blocks::schedule_page::SchedulePage::KEYS,
-        status: Status::Beta,
-    },
 ];
 
 /// A modifier after the wrong item panics in a debug build, naming the builder and the method;
@@ -1131,14 +1032,6 @@ mod misfires {
     )]
     fn menu() {
         let _ = Ui::default().menu("m").link("a", "/a").separator().danger();
-    }
-
-    #[test]
-    #[should_panic(
-        expected = "ContextMenu::icon() applies to a link or an action, but the last item was a group"
-    )]
-    fn context_menu() {
-        let _ = Ui::default().context_menu("c").group("g").icon("x");
     }
 
     #[test]

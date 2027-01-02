@@ -4055,7 +4055,7 @@ pushed, published or posted without the owner's yes.
   are tested and need no nightly. Not done here: the manifests still say 0.2.0 although
   the tool and the changelog both say the next release breaks; which version is published
   first is the owner's (BLOCKED.md).
-- [ ] auto, then Yours · Shrink the surface. 54 of 100 builders are beta. For each:
+- [x] auto, then Yours · Shrink the surface. 54 of 100 builders are beta. For each:
   graduate it (reviewer plus browser measurement, as M57 did), move it behind a cargo
   feature, or delete it. auto: the list with a recommendation per builder, the graduations
   and the feature. Yours: which are deleted; nothing is deleted before you answer.
@@ -4084,6 +4084,14 @@ pushed, published or posted without the owner's yes.
   One reviewer fix was undone by it: a banner named "Announcement" instead of by its text
   fails axe's `landmark-unique` with two banners on a page. Not done here: the same in
   Chrome, which needs `chromedriver`; CI's Chrome job runs it on the next push.
+  Done: the owner answered on 2027-01-01, delete all eleven, the six blocks included
+  (not copy-only). Gone: the five modules and six block files, their `Component`
+  variants, CSS, `props()` and `spec::SPECS` entries, snapshots, demo pages and Blitz
+  tests, sixteen words from `i18n::Text` that only they used, `marquee` from
+  `cargo lui add`, the `--lui-marquee-duration` token, and `MenuItem::group` and
+  `::separator`, which only the context menu called. 89 builders remain: 66 stable, 23
+  behind `unstable`. `Cap::InterestInvokers` stays in the caps crate (a stable enum) for
+  `Button::interestfor`. The changelog says what to write in place of each.
 - [ ] auto, then Yours · A live demo with a real server. The Pages export disables every
   form, so a visitor never sees a round trip. auto: a deployable build of the demo and of
   `examples/loco-app` (Dockerfile, health check, reset of seeded data). Yours: the deploy.

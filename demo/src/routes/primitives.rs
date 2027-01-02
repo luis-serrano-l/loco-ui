@@ -193,7 +193,7 @@ fn code_blocks(ui: &Ui) -> Markup {
         // code: /code-block
         CodeBlock(CARGO_TOML) language="toml" title="Cargo.toml" copy;
         CodeBlock(MAIN_RS) language="rust" copy;
-        CodeBlock("cargo lui add heading text link kbd code blockquote prose container section inset aspect-ratio scroll-area center spacer spinner indicator");
+        CodeBlock("cargo lui add heading text link kbd code blockquote prose container section inset aspect-ratio scroll-area spinner indicator");
         // end code
     }
 }
@@ -229,9 +229,9 @@ fn containers(ui: &Ui) -> Markup {
                 Inset top { AspectRatio ratio=(16, 9) { (tile("Inset top, 16 / 9")) } }
                 Text("A cover reaching the card's edges.") as_p size=2 muted;
             }
-            Card { Center min_height="9rem" text_center { Heading("Centred") as_h=2 size=3; Text("both ways") muted; } }
+            Card { Stack align="center" justify="center" gap=1 { Heading("Centred") as_h=2 size=3; Text("both ways") muted; } }
         }
-        Cluster padding=2 { Button("Back"); Spacer; Button("Next") primary; }
+        Cluster padding=2 justify="between" { Button("Back"); Button("Next") primary; }
         Stack align="center" justify="center" padding=4 gap=2 { (tile("align=center")) (tile("padding=4")) }
         // end code
     }

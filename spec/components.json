@@ -1877,47 +1877,6 @@
       ]
     },
     {
-      "name": "Context menu",
-      "module": "context_menu",
-      "look": "Radix Themes ContextMenu",
-      "responsive": "content",
-      "features": [
-        { "name": "popover", "baseline": { "chrome": "114", "firefox": "125", "safari": "17" } },
-        { "name": "popovertarget", "baseline": { "chrome": "114", "firefox": "125", "safari": "17" } }
-      ],
-      "fallback": "that of the popover menu: a <details> dropdown",
-      "needs_js": "partial",
-      "needs_js_note": "opening on right-click or a long press needs script",
-      "builders": [
-        {
-          "builder": "ContextMenu",
-          "lui": "ContextMenu",
-          "status": "beta",
-          "calls": ["ui.context_menu(label: &str)"],
-          "props": [
-            { "name": "link", "kind": "item", "args": "text: &'a str, href: &'a str", "default": "", "attr": "", "doc": "A link." },
-            { "name": "action", "kind": "item", "args": "text: &'a str, action: &'a str", "default": "", "attr": "action", "doc": "A `<form method=\"post\">` button posting to `action`." },
-            { "name": "group", "kind": "item", "args": "text: &'a str", "default": "", "attr": "", "doc": "A heading over the items after it." },
-            { "name": "separator", "kind": "item", "args": "", "default": "", "attr": "", "doc": "A rule between groups." },
-            { "name": "icon", "kind": "modifier", "applies_to": ["link", "action"], "args": "icon: impl Into<Glyph<'a>>", "default": "", "attr": "", "doc": "An icon, or a glyph or emoji, before the item's text (decorative, hidden from assistive tech)." },
-            { "name": "shortcut", "kind": "modifier", "applies_to": ["link", "action"], "args": "keys: &'a str", "default": "", "attr": "", "doc": "A shortcut shown after the item's text, as `<kbd>`." },
-            { "name": "disabled", "kind": "modifier", "applies_to": ["link", "action"], "args": "", "default": "", "attr": "disabled", "doc": "The item is shown but not usable." },
-            { "name": "danger", "kind": "modifier", "applies_to": ["link", "action"], "args": "", "default": "", "attr": "", "doc": "The item is destructive." },
-            { "name": "body", "kind": "value", "args": "body: Markup", "default": "", "attr": "", "doc": "The thing the actions are on." },
-            { "name": "id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "id", "doc": "The menu's id instead of `ctx-<label>`." }
-          ],
-          "keys": [
-            { "keys": "Enter / Space", "does": "Opens the row's actions menu from its button.", "script": false },
-            { "keys": "Tab / Shift+Tab", "does": "Moves to the next or previous item in the open menu.", "script": false },
-            { "keys": "ArrowDown / ArrowUp", "does": "Moves to the next or previous item, wrapping at the ends.", "script": true },
-            { "keys": "Enter", "does": "Follows the focused link or sends the focused action.", "script": false },
-            { "keys": "Space", "does": "Ticks the focused checkbox or radio item.", "script": false },
-            { "keys": "Escape", "does": "Closes the menu and returns focus to its button. Without popover support the script closes it; without the script either, its button does.", "script": false }
-          ]
-        }
-      ]
-    },
-    {
       "name": "One-time code",
       "module": "input_otp",
       "look": "shadcn Input OTP, Origin UI",
@@ -2029,37 +1988,6 @@
             { "keys": "ArrowDown / ArrowUp", "does": "Moves through the command names the browser suggests for the typed text.", "script": false },
             { "keys": "Enter", "does": "Searches for the typed command, or follows the focused command link.", "script": false },
             { "keys": "Escape", "does": "Closes the suggestions, then the palette. Without popover support the script closes it; without the script either, its button does.", "script": false }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Marquee",
-      "module": "marquee",
-      "look": "Magic UI Marquee",
-      "responsive": "content",
-      "features": [
-        { "name": "inert", "baseline": { "chrome": "102", "firefox": "112", "safari": "15.5" } },
-        { "name": "translate", "baseline": { "chrome": "104", "firefox": "72", "safari": "14.1" } },
-        { "name": "animation-play-state", "baseline": { "chrome": "43", "firefox": "16", "safari": "9" } },
-        { "name": "mask-image", "baseline": { "chrome": "120", "firefox": "53", "safari": "15.4" } }
-      ],
-      "fallback": "at rest: the items wrap and the copy is hidden, without translate or under reduced motion",
-      "needs_js": "no",
-      "builders": [
-        {
-          "builder": "Marquee",
-          "lui": "Marquee",
-          "status": "beta",
-          "calls": ["ui.marquee(label: &str)"],
-          "props": [
-            { "name": "text", "kind": "item", "args": "text: &'a str", "default": "", "attr": "", "doc": "One item of plain text." },
-            { "name": "item", "kind": "item", "args": "markup: Markup", "default": "", "attr": "", "doc": "One item of markup: a logo, a quote, a card." },
-            { "name": "reverse", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Scroll towards the end of the line instead of the start." },
-            { "name": "duration", "kind": "number", "args": "seconds: u32", "default": "40", "attr": "style", "doc": "Seconds for one full loop (`--lui-marquee-duration`)." }
-          ],
-          "keys": [
-            { "keys": "Tab / Shift+Tab", "does": "Pauses the row while focus is on a link or button inside it.", "script": false }
           ]
         }
       ]
@@ -2402,54 +2330,6 @@
       ]
     },
     {
-      "name": "Center",
-      "module": "center",
-      "look": "Radix Themes Flex align=center justify=center",
-      "responsive": "content",
-      "features": [
-        { "name": "place-items: center", "baseline": { "chrome": "59", "firefox": "45", "safari": "11" } }
-      ],
-      "fallback": "none needed",
-      "needs_js": "no",
-      "builders": [
-        {
-          "builder": "Center",
-          "lui": "Center",
-          "status": "beta",
-          "calls": ["ui.center()"],
-          "props": [
-            { "name": "body", "kind": "value", "args": "markup: Markup", "default": "", "attr": "", "doc": "What is centred." },
-            { "name": "min_height", "kind": "value", "args": "height: &'a str", "default": "", "attr": "", "doc": "At least this tall (a CSS length), so there is room to centre in." },
-            { "name": "text_center", "kind": "switch", "args": "", "default": "off", "attr": "", "doc": "Centre the lines of text too." }
-          ],
-          "keys": []
-        }
-      ]
-    },
-    {
-      "name": "Spacer",
-      "module": "spacer",
-      "look": "Radix Themes Box flexGrow=1",
-      "responsive": "content",
-      "features": [
-        { "name": "flex: 1 1 auto", "baseline": { "chrome": "29", "firefox": "28", "safari": "9" } }
-      ],
-      "fallback": "an empty block outside a flex container",
-      "needs_js": "no",
-      "builders": [
-        {
-          "builder": "Spacer",
-          "lui": "Spacer",
-          "status": "beta",
-          "calls": ["ui.spacer()"],
-          "props": [
-            { "name": "min", "kind": "value", "args": "length: &'a str", "default": "", "attr": "", "doc": "The least room it keeps (a CSS length), even when the row is full." }
-          ],
-          "keys": []
-        }
-      ]
-    },
-    {
       "name": "Spinner",
       "module": "spinner",
       "look": "Radix Themes Spinner",
@@ -2751,38 +2631,6 @@
           ],
           "keys": [
             { "keys": "Enter / Space", "does": "Opens or closes the panel, closing any other open one with the same name.", "script": false }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Hover card",
-      "module": "hover_card",
-      "look": "Radix Themes HoverCard",
-      "responsive": "-",
-      "features": [
-        { "name": "interestfor", "baseline": { "chrome": "142", "firefox": "no", "safari": "no" } },
-        { "name": "popover=\"hint\"", "baseline": { "chrome": "133", "firefox": "no", "safari": "no" } },
-        { "name": "popovertarget", "baseline": { "chrome": "114", "firefox": "125", "safari": "17" } },
-        { "name": "position-area", "baseline": { "chrome": "125", "firefox": "147", "safari": "26" } }
-      ],
-      "fallback": "without interestfor a click opens the card (popovertarget); without popover a <details>",
-      "needs_js": "no",
-      "builders": [
-        {
-          "builder": "HoverCard",
-          "lui": "HoverCard",
-          "status": "beta",
-          "calls": ["ui.hover_card(trigger: &str, body: Markup)"],
-          "props": [
-            { "name": "href", "kind": "value", "args": "href: &'a str", "default": "", "attr": "href", "doc": "The trigger is a link to `href` instead of a button." },
-            { "name": "id", "kind": "value", "args": "id: &'a str", "default": "", "attr": "id", "doc": "The card's id, `lui-hover-card-<slug of the trigger>` by default." }
-          ],
-          "keys": [
-            { "keys": "Tab / Shift+Tab", "does": "Shows the card while its trigger has focus, where the browser has interest invokers.", "script": false },
-            { "keys": "Enter / Space", "does": "Opens or closes the card from its button where the browser has no interest invokers.", "script": false },
-            { "keys": "Enter", "does": "Follows the trigger link when the card has one.", "script": false },
-            { "keys": "Escape", "does": "Closes the card. Without popover support the script closes it; without the script either, its button does.", "script": false }
           ]
         }
       ]

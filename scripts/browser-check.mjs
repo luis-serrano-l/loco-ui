@@ -680,7 +680,7 @@ try {
   // because it shows every component's preview on one page, and /stream's skip link sits in
   // the shadow root the page streams into, where axe does not take it for a skip link.
   // Entry transitions (M30 motion) are jumped to their end first, so contrast is read on the
-  // settled page, not mid-fade; long or looping animations (toast timers, marquee) are left.
+  // settled page, not mid-fade; long or looping animations (toast timers, the beam) are left.
   // A scroll-driven one (.reveal(), where the browser has view timelines) is cancelled: it
   // has no end to jump to, and without it the tile is as it is once scrolled into view.
   function audit(source, done) {
@@ -797,8 +797,6 @@ try {
     ["/popover", "main button[popovertarget=lui-menu-account]", "#lui-menu-account", "menu"],
     ["/dialog", "main button[commandfor=filters][command=show-modal]", "#filters", "drawer"],
     ["/popover-card", "main button[popovertarget=share]", "#share", "popover card"],
-    ["/context-menu", "main button[popovertarget=ctx-report-pdf]", "#ctx-report-pdf", "context menu"],
-    ["/hover-card", "main button[popovertarget=lui-hover-card-ada]", "#lui-hover-card-ada", "hover card"],
     ["/palette", "main .lui-palette-open", "#cmd", "command palette"],
   ];
   const isOpen = (sel) => js("var e = document.querySelector(arguments[0]); return e.localName === 'dialog' ? e.open : e.matches(':popover-open')", sel);

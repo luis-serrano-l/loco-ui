@@ -1,6 +1,6 @@
 # Card
 
-`loco_ui::card` · demo: `/marquee`
+`loco_ui::card` · demo: `/card`
 
 ## Constructors
 
@@ -37,6 +37,7 @@
 | `.lui-card-heading` |  |
 | `.lui-card-title` | `--lui-text-3` |
 | `.lui-card-description` | `--lui-muted`, `--lui-text-2` |
+| `.lui-card-action` |  |
 | `.lui-card-classic` | `--lui-shadow-md`, `--lui-highlight` |
 | `.lui-card-ghost` |  |
 | `.lui-card-body` |  |

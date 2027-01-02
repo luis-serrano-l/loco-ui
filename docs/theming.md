@@ -148,7 +148,7 @@ every surface in both schemes clears 4.5:1.
 | `--lui-gradient-primary` | brand 9 → 11 / 9 → 8, `in oklch` | Primary fills, as `background-image` over `background-color: var(--lui-primary)`, so Chrome before 111 keeps the flat fill. White text clears 4.5:1 over both stops (tested). |
 | `--lui-gradient-ring` | brand 11 → 8 | The 1px border of a focused outline button, inside `@supports`. |
 | `--lui-shimmer`, `--lui-shimmer-surface`, `--lui-glow`, `--lui-beam` | `layout::EFFECTS` | Not `Tokens` fields: the opt-in effects (`.shimmer()`, `.glow()`, `.beam()`), each colour in `light-dark()`. |
-| `--lui-shimmer-duration`, `--lui-beam-duration`, `--lui-marquee-duration` | `2.5s`, `6s`, `40s` | Not `Tokens` fields: one sweep, one lap of the beam, one loop of `ui.marquee`. |
+| `--lui-shimmer-duration`, `--lui-beam-duration` | `2.5s`, `6s` | Not `Tokens` fields: one sweep, one lap of the beam. |
 | `--lui-duration-fast` / `--lui-duration` / `--lui-duration-slow` | `150ms` / `200ms` / `250ms` | How long menus, dialogs, toasts and sheets take to come and go. `prefers-reduced-motion: reduce` zeroes them (and every other transition and animation). |
 | `--lui-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | The curve of fades and of the sheet's slide. |
 | `--lui-ease-spring` | `linear(…)`, else `ease-out` | Not a field: a damped spring (about 5% overshoot) for the scale and rise of dialogs, menus and toasts, under `@supports (transition-timing-function: linear(0, 1))`. |

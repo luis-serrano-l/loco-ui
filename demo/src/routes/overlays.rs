@@ -24,11 +24,6 @@ pub(crate) const PAGES: &[super::Simple] = &[
         "Links, a heading, a disabled item, a submenu that is another popover, and a `<form method=\"post\">` action. Click outside or press Escape to close; the second menu opens end-aligned.",
     ),
     (
-        "/context-menu",
-        context_menu,
-        "A right-click cannot be caught without script, so the menu hangs on a button in the corner.",
-    ),
-    (
         "/popover-card",
         popover_card,
         "Each panel is a `popover` placed by anchor positioning; one that would leave the window flips to the other side. Without the popover attribute it is a `<details>` disclosure.",
@@ -134,23 +129,6 @@ async fn popover_view(ui: Ui, Form(form): Form<ViewForm>) -> Redirect {
         (Some(_), _) => ui.redirect("/popover?density=comfortable"),
         (None, Some(_)) => ui.redirect("/popover?grid=on"),
         (None, None) => ui.redirect("/popover?grid=off"),
-    }
-}
-
-/// Actions on one thing, behind a "more" button in its corner.
-fn context_menu(ui: &Ui) -> Markup {
-    lui! {
-        div style="max-width: 24rem" {
-            // code: /context-menu
-            ContextMenu("report.pdf") {
-                link "Open" "/table";
-                link "Download" "/table.csv";
-                separator();
-                action "Delete" "/blocks/record/delete" danger;
-                body { p { strong { "report.pdf" } } p class="lui-note" { "2.4 MB · edited yesterday" } }
-            }
-            // end code
-        }
     }
 }
 

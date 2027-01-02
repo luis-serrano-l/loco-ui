@@ -109,7 +109,7 @@ const DETAILS_NAME: Feature = f("<details name", b("120", "130", "17.2"));
 const DETAILS_CONTENT: Feature = f("::details-content", b("131", "143", "18.4"));
 const PREFERS_COLOR_SCHEME: Feature = f("prefers-color-scheme", b("76", "67", "12.1"));
 /// The showpiece effects (M30): what `.shimmer()`, `.beam()`, `.glow()`, `.gradient_border()`,
-/// `.reveal()` and the marquee need; each is at rest without it.
+/// and `.reveal()` need; each is at rest without it.
 const TRANSLATE: Feature = f("translate", b("104", "72", "14.1"));
 const MASK_COMPOSITE: Feature = f("mask-composite", b("120", "53", "15.4"));
 const COLOR_MIX: Feature = f("color-mix()", b("111", "113", "16.2"));
@@ -819,18 +819,6 @@ pub const SPECS: &[ComponentSpec] = &[
         ),
     },
     ComponentSpec {
-        name: "Context menu",
-        module: "context_menu",
-        look: "Radix Themes ContextMenu",
-        responsive: Responsive::Content,
-        features: &[
-            f("popover", b("114", "125", "17")),
-            f("popovertarget", b("114", "125", "17")),
-        ],
-        fallback: "that of the popover menu: a <details> dropdown",
-        needs_js: NeedsJs::Partial("opening on right-click or a long press needs script"),
-    },
-    ComponentSpec {
         name: "One-time code",
         module: "input_otp",
         look: "shadcn Input OTP, Origin UI",
@@ -877,20 +865,6 @@ pub const SPECS: &[ComponentSpec] = &[
         needs_js: NeedsJs::Partial(
             "arrow keys through live results and a global Ctrl+K need script",
         ),
-    },
-    ComponentSpec {
-        name: "Marquee",
-        module: "marquee",
-        look: "Magic UI Marquee",
-        responsive: Responsive::Content,
-        features: &[
-            f("inert", b("102", "112", "15.5")),
-            TRANSLATE,
-            f("animation-play-state", b("43", "16", "9")),
-            f("mask-image", b("120", "53", "15.4")),
-        ],
-        fallback: "at rest: the items wrap and the copy is hidden, without translate or under reduced motion",
-        needs_js: NeedsJs::No,
     },
     ComponentSpec {
         name: "Heading",
@@ -1032,24 +1006,6 @@ pub const SPECS: &[ComponentSpec] = &[
         needs_js: NeedsJs::No,
     },
     ComponentSpec {
-        name: "Center",
-        module: "center",
-        look: "Radix Themes Flex align=center justify=center",
-        responsive: Responsive::Content,
-        features: &[f("place-items: center", b("59", "45", "11"))],
-        fallback: "none needed",
-        needs_js: NeedsJs::No,
-    },
-    ComponentSpec {
-        name: "Spacer",
-        module: "spacer",
-        look: "Radix Themes Box flexGrow=1",
-        responsive: Responsive::Content,
-        features: &[f("flex: 1 1 auto", b("29", "28", "9"))],
-        fallback: "an empty block outside a flex container",
-        needs_js: NeedsJs::No,
-    },
-    ComponentSpec {
         name: "Spinner",
         module: "spinner",
         look: "Radix Themes Spinner",
@@ -1177,20 +1133,6 @@ pub const SPECS: &[ComponentSpec] = &[
             DETAILS_CONTENT,
         ],
         fallback: "opens and closes at once without ::details-content",
-        needs_js: NeedsJs::No,
-    },
-    ComponentSpec {
-        name: "Hover card",
-        module: "hover_card",
-        look: "Radix Themes HoverCard",
-        responsive: Responsive::None,
-        features: &[
-            f("interestfor", b("142", "no", "no")),
-            f("popover=\"hint\"", b("133", "no", "no")),
-            f("popovertarget", b("114", "125", "17")),
-            f("position-area", b("125", "147", "26")),
-        ],
-        fallback: "without interestfor a click opens the card (popovertarget); without popover a <details>",
         needs_js: NeedsJs::No,
     },
     ComponentSpec {
@@ -1562,11 +1504,9 @@ mod tests {
         ("nav_menu", include_str!("nav_menu.rs")),
         ("description_list", include_str!("description_list.rs")),
         ("toggle_group", include_str!("toggle_group.rs")),
-        ("context_menu", include_str!("context_menu.rs")),
         ("input_otp", include_str!("input_otp.rs")),
         ("drawer", include_str!("drawer.rs")),
         ("palette", include_str!("palette.rs")),
-        ("marquee", include_str!("marquee.rs")),
         ("heading", include_str!("heading.rs")),
         ("text", include_str!("text.rs")),
         ("link", include_str!("link.rs")),
@@ -1579,8 +1519,6 @@ mod tests {
         ("inset", include_str!("inset.rs")),
         ("aspect_ratio", include_str!("aspect_ratio.rs")),
         ("scroll_area", include_str!("scroll_area.rs")),
-        ("center", include_str!("center.rs")),
-        ("spacer", include_str!("spacer.rs")),
         ("spinner", include_str!("spinner.rs")),
         ("indicator", include_str!("indicator.rs")),
         ("banner", include_str!("banner.rs")),
@@ -1591,7 +1529,6 @@ mod tests {
         ("timeline", include_str!("timeline.rs")),
         ("tree", include_str!("tree.rs")),
         ("collapsible", include_str!("collapsible.rs")),
-        ("hover_card", include_str!("hover_card.rs")),
         ("checkbox_group", include_str!("checkbox_group.rs")),
         ("number", include_str!("number.rs")),
         ("search", include_str!("search.rs")),

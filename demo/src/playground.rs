@@ -349,18 +349,6 @@ pub(crate) const ENTRIES: &[Entry] = &[
         },
     },
     Entry {
-        builder: "Marquee",
-        call: "Marquee(\"Customers\")",
-        props: &["reverse", "duration"],
-        rest: " { text \"Acme\"; text \"Globex\"; text \"Initech\"; text \"Umbrella\"; }",
-        build: |query| {
-            let builder = query.ui.marquee("Customers").text("Acme").text("Globex");
-            let builder = builder.text("Initech").text("Umbrella");
-            let builder = switch(builder, query.on("reverse"), |b| b.reverse());
-            with(builder, query.num("duration"), |b, v| b.duration(v)).render()
-        },
-    },
-    Entry {
         builder: "Range",
         call: "Range(\"volume\", \"Volume\")",
         props: &["value", "min", "max", "step"],

@@ -1,6 +1,6 @@
 # Stack
 
-`loco_ui::stack` · demo: `/marquee`
+`loco_ui::stack` · demo: `/card`
 
 ## Constructors
 

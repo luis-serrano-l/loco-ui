@@ -591,7 +591,7 @@ impl<'a> Button<'a> {
     }
 
     /// Show the popover with this id while the button or link has the pointer or focus
-    /// (`interestfor`, Chrome 142): a hover card. Check `Cap::InterestInvokers` first; a
+    /// (`interestfor`, Chrome 142). Check `Cap::InterestInvokers` first; a
     /// browser without it ignores the attribute.
     pub fn interestfor(mut self, id: &'a str) -> Self {
         self.attrs.interestfor = Some(id);

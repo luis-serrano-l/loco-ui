@@ -821,9 +821,10 @@ byte-identical.
 
 The showpiece setters (`.shimmer()` on buttons and badges; `.beam()`, `.glow()`,
 `.gradient_border()` and `.reveal()` on cards; `.gradient_border()` on inputs; `.reveal()` on
-stat tiles; `ui.marquee(..)`) are proved at rest in Blitz by
-`showpieces_rest_without_their_features` (`tests/shots/showpieces-rest.png`,
-`marquee-rest.png`). What Blitz does with them:
+stat tiles) are proved at rest in Blitz by
+`showpieces_rest_without_their_features` (`tests/shots/showpieces-rest.png`). `ui.marquee`
+was removed in 0.3.0; what this section says of it is kept as history. What Blitz does with
+them:
 
 | Gap | Upstream |
 |---|---|
@@ -1089,7 +1090,8 @@ is not drawn only because it sits behind the motion query.
   real test rather than a proxy. Without it the hover card is `popover="auto"` opened by
   click through `popovertarget`: on a link trigger a small chevron button follows the link,
   since a link cannot target a popover.
-- **The hover card is phrasing content.** Its root and card are `<span>`s so it can sit in a
+- **The hover card is phrasing content.** (The hover card was removed in 0.3.0; this and
+  the entry above are kept as history.) Its root and card are `<span>`s so it can sit in a
   sentence; a body with block elements (`<p>`, `<div>`) inside a `<p>` would end the
   paragraph. The `<details>` fallback (no `popover`) is flow content and should not sit in a
   `<p>` either.

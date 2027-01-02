@@ -603,7 +603,7 @@ impl Density {
 /// the dark scheme).
 pub const EFFECTS: &str = "--lui-shimmer: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.3)); --lui-shimmer-surface: light-dark(color-mix(in srgb, var(--lui-brand-9) 18%, transparent), rgb(255 255 255 / 0.1));
   --lui-glow: light-dark(color-mix(in srgb, var(--lui-brand-9) 22%, transparent), color-mix(in srgb, var(--lui-brand-9) 40%, transparent)); --lui-beam: light-dark(var(--lui-brand-9), var(--lui-brand-11));
-  --lui-shimmer-duration: 2.5s; --lui-beam-duration: 6s; --lui-marquee-duration: 40s;";
+  --lui-shimmer-duration: 2.5s; --lui-beam-duration: 6s;";
 
 /// An app's own look: [`Tokens`], extra CSS and its own header, that every [`Ui::page`](crate::Ui::page)
 /// applies, so pages an app does not write (the account pages `cargo lui auth` writes, the

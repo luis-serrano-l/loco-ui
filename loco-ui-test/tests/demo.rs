@@ -1198,7 +1198,6 @@ async fn showpieces_rest_without_their_features() {
         }
         Input("key", "API key") gradient_border placeholder="sk-live-...";
         div class="lui-stat-grid" { Stat("Visitors", "12,480") delta="+8.2%" reveal; }
-        Marquee("Customers") { text "Acme"; text "Globex"; text "Initech"; text "Umbrella"; }
     };
     let mut page = Page::from_html(ui.page("Showpieces", body).into_string());
     shot(&mut page, "showpieces-rest");
@@ -1225,18 +1224,6 @@ async fn showpieces_rest_without_their_features() {
     assert!(page.is_visible(".lui-badge-shimmer"));
     assert!(page.is_visible("input.lui-input-gradient-border"));
     assert_eq!(opacity(&page, ".lui-stat-reveal"), 1.0);
-
-    let mut page = Page::render(demo::router(), "/marquee", MODERN).await;
-    shot(&mut page, "marquee-rest");
-    assert_eq!(page.count(".lui-stage .lui-marquee"), 2);
-    assert!(page.is_visible(".lui-marquee-item"));
-    let first = page.bbox(".lui-marquee-item").unwrap();
-    let row = page.bbox(".lui-marquee").unwrap();
-    assert!(
-        first.x >= row.x - 1.0,
-        "the loop starts at rest, the first item at the start: {first:?} in {row:?}"
-    );
-    assert_eq!(page.text(".lui-marquee-item").as_deref(), Some("Acme"));
 }
 
 #[tokio::test]
@@ -1466,7 +1453,7 @@ async fn a_whole_app_flow_with_no_script() {
 /// Each block lays out as a page: its parts are there and visible without script.
 #[tokio::test]
 async fn blocks_lay_out() {
-    let checks: [(&str, &[&str]); 15] = [
+    let checks: [(&str, &[&str]); 8] = [
         (
             "/blocks/shell",
             &[
@@ -1513,32 +1500,6 @@ async fn blocks_lay_out() {
             &[".lui-error-page h1", ".lui-error-page-status"],
         ),
         (
-            "/blocks/pricing",
-            &[
-                ".lui-pricing-page h1",
-                ".lui-pricing-page-tier[data-featured] .lui-badge",
-                ".lui-pricing-page-features li",
-                ".lui-pricing-page-cta",
-            ],
-        ),
-        (
-            "/blocks/inbox",
-            &[".lui-inbox-list nav", ".lui-inbox-item[data-unread]"],
-        ),
-        (
-            "/blocks/inbox/2",
-            &[".lui-inbox-detail h2", ".lui-inbox-back"],
-        ),
-        (
-            "/blocks/invoice",
-            &[
-                ".lui-invoice h1",
-                ".lui-invoice-party address",
-                ".lui-invoice-line .lui-invoice-each",
-                ".lui-invoice-due th",
-            ],
-        ),
-        (
             "/blocks/list",
             &[
                 ".lui-list-page h1",
@@ -1546,33 +1507,6 @@ async fn blocks_lay_out() {
                 ".lui-list-page-filter[aria-current]",
                 ".lui-list-page-count",
                 ".lui-list-page-body table",
-            ],
-        ),
-        (
-            "/blocks/onboarding",
-            &[
-                ".lui-onboarding-progress",
-                ".lui-onboarding .lui-steps",
-                ".lui-onboarding .lui-card form",
-                ".lui-onboarding-skip",
-            ],
-        ),
-        (
-            "/blocks/billing",
-            &[
-                ".lui-billing-plan-name",
-                ".lui-billing-usage-item progress",
-                ".lui-billing-invoice a",
-                ".lui-billing-invoice-amount",
-            ],
-        ),
-        (
-            "/blocks/schedule",
-            &[
-                ".lui-schedule-nav a",
-                ".lui-schedule-day[aria-current] h2",
-                ".lui-schedule-event-time",
-                ".lui-schedule-empty",
             ],
         ),
     ];
@@ -1584,13 +1518,7 @@ async fn blocks_lay_out() {
         }
         match path {
             "/no-such-page" => shot(&mut page, "blocks-not-found"),
-            "/blocks/pricing" => shot(&mut page, "blocks-pricing"),
-            "/blocks/inbox/2" => shot(&mut page, "blocks-inbox"),
-            "/blocks/invoice" => shot(&mut page, "blocks-invoice"),
             "/blocks/list" => shot(&mut page, "blocks-list"),
-            "/blocks/onboarding" => shot(&mut page, "blocks-onboarding"),
-            "/blocks/billing" => shot(&mut page, "blocks-billing"),
-            "/blocks/schedule" => shot(&mut page, "blocks-schedule"),
             _ => {}
         }
     }
@@ -1752,12 +1680,6 @@ async fn typography_and_layout_primitives() {
     assert!(
         (inset.x - card.x).abs() < 2.0 && (inset.y - card.y).abs() < 2.0,
         "the inset meets the card's corner: {inset:?} {card:?}"
-    );
-    assert!(page.is_visible(".lui-stage .lui-center"));
-    let spacer = page.bbox(".lui-stage .lui-spacer").unwrap();
-    assert!(
-        spacer.width > 40.0,
-        "the spacer takes the free room: {spacer:?}"
     );
 
     let page = Page::render(demo::router(), "/scroll-area", MODERN).await;
@@ -1931,21 +1853,6 @@ async fn collapsible_starts_closed() {
     assert_eq!(page.count("details.lui-collapsible"), 3);
     assert!(page.is_visible("details.lui-collapsible > summary.lui-button"));
     assert!(!page.is_visible("details.lui-collapsible .lui-collapsible-body li"));
-}
-
-/// Hover card: with interest invokers the triggers carry `interestfor`; without them a
-/// button opens the same popover by click (M40b).
-#[tokio::test]
-async fn hover_card_falls_back_to_a_click() {
-    let modern = Page::render(demo::router(), "/hover-card", MODERN).await;
-    assert!(modern.exists("[interestfor='lui-hover-card-ada']"));
-    assert!(modern.exists("#lui-hover-card-ada[popover=hint]"));
-    assert!(!modern.is_visible("#lui-hover-card-ada"));
-    let cookie = "lui-cap-probed=1; lui-cap-popover=1";
-    let old = Page::render(demo::router(), "/hover-card", cookie).await;
-    assert!(!old.exists("[interestfor]"));
-    assert!(old.is_visible("button[popovertarget='lui-hover-card-release-notes']"));
-    assert!(old.exists("#lui-hover-card-ada[popover=auto]"));
 }
 
 /// `current_prefix`: on `/sidebar/work/notes` the sidebar's "Work" link is current (M40b).

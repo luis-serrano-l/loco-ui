@@ -24,22 +24,10 @@
 pub mod app_shell;
 pub mod auth_page;
 #[cfg(feature = "unstable")]
-pub mod billing_page;
-#[cfg(feature = "unstable")]
 pub mod dashboard_page;
 pub mod error_page;
-#[cfg(feature = "unstable")]
-pub mod inbox_page;
-#[cfg(feature = "unstable")]
-pub mod invoice_page;
 pub mod list_page;
-#[cfg(feature = "unstable")]
-pub mod onboarding_page;
-#[cfg(feature = "unstable")]
-pub mod pricing_page;
 pub mod record_page;
-#[cfg(feature = "unstable")]
-pub mod schedule_page;
 pub mod settings_page;
 
 #[cfg(feature = "axum")]
@@ -54,17 +42,5 @@ pub(crate) const CSS: &[&str] = &[
     #[cfg(feature = "unstable")]
     dashboard_page::CSS,
     error_page::CSS,
-    #[cfg(feature = "unstable")]
-    pricing_page::CSS,
-    #[cfg(feature = "unstable")]
-    inbox_page::CSS,
-    #[cfg(feature = "unstable")]
-    invoice_page::CSS,
     list_page::CSS,
-    #[cfg(feature = "unstable")]
-    onboarding_page::CSS,
-    #[cfg(feature = "unstable")]
-    billing_page::CSS,
-    #[cfg(feature = "unstable")]
-    schedule_page::CSS,
 ];

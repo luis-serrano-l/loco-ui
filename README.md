@@ -156,7 +156,7 @@ against the conventions and measured in a browser at 320 and 1280px before it wa
 
 46 more are stable, 66 in all, and those are what the crate gives you by default. A stable
 builder changes only in a breaking release, with a migration note in the changelog. The
-other 34 are beta: new, a setter may still be renamed, and they are compiled only when you
+other 23 are beta: new, a setter may still be renamed, and they are compiled only when you
 ask for them:
 
 ```toml
@@ -234,11 +234,9 @@ browser-compat-data; `no` means unshipped, so that browser gets the fallback.
 | Navigation menu | shadcn Navigation Menu | container | `popover`, `aria-current="page"` | 114 / 125 / 17; 1 / 1 / 1 | a <details> dropdown without popover; a centred panel without anchor positioning | Partly: opening a panel on hover needs script |
 | Description list | Radix Themes DataList | container | `<dl>`, `@container`, `subgrid` | 1 / 1 / 1; 105 / 110 / 16; 117 / 71 / 16 | without container queries the terms stay above their details; without subgrid the term column is a fixed 10rem | No |
 | Toggle group | Radix Themes SegmentedControl | content | `<fieldset>`, `:checked`, `:focus-visible` | 1 / 1 / 1; 1 / 1 / 1; 86 / 85 / 15.4 | none needed | Partly: applying a choice the moment it is pressed needs script (or the form's submit) |
-| Context menu | Radix Themes ContextMenu | content | `popover`, `popovertarget` | 114 / 125 / 17; 114 / 125 / 17 | that of the popover menu: a <details> dropdown | Partly: opening on right-click or a long press needs script |
 | One-time code | shadcn Input OTP, Origin UI | content | `autocomplete="one-time-code"`, `inputmode="numeric"`, `pattern` | 84 / no / 12; 66 / 95 / 12.1; 4 / 4 / 5 | a plain spaced-out field; without autocomplete the code is typed or pasted | No |
 | Drawer | shadcn Sheet and Drawer | viewport | `<dialog>`, `command="show-modal"`, `closedby`, `@starting-style`, `transition-behavior: allow-discrete`, `@media` | 37 / 98 / 15.4; 135 / 144 / 26.2; 134 / 141 / 26; 117 / 129 / 17.5; 117 / 129 / 17.4; 1 / 1 / 1 | link to #id and a :target rule; open from the server | No |
 | Command palette | shadcn Command | viewport | `popover`, `<datalist>`, `<search>`, `accesskey` | 114 / 125 / 17; 20 / 4 / 12.1; 118 / 118 / 17; 1 / 1 / 1 | a <details> disclosure with the same form | Partly: arrow keys through live results and a global Ctrl+K need script |
-| Marquee | Magic UI Marquee | content | `inert`, `translate`, `animation-play-state`, `mask-image` | 102 / 112 / 15.5; 104 / 72 / 14.1; 43 / 16 / 9; 120 / 53 / 15.4 | at rest: the items wrap and the copy is hidden, without translate or under reduced motion | No |
 | Heading | Radix Themes Heading | - | `<h1>`, `text-wrap: balance`, `text-box` | 1 / 1 / 1; 114 / 121 / 17.5; 133 / no / 18.2 | untrimmed line box without text-box; greedy line breaks without balance | No |
 | Text | Radix Themes Text | - | `text-overflow: ellipsis` | 1 / 7 / 1.3 | none needed | No |
 | Link | Radix Themes Link | - | `<a href>`, `text-underline-offset`, `target="_blank"` | 1 / 1 / 1; 87 / 70 / 12.1; 1 / 1 / 1 | none needed | No |
@@ -251,8 +249,6 @@ browser-compat-data; `no` means unshipped, so that browser gets the fallback.
 | Inset | Radix Themes Inset | - | `overflow: clip` | 90 / 81 / 16 | overflow: hidden cuts the same corners | No |
 | Aspect ratio | Radix Themes AspectRatio | content | `aspect-ratio`, `object-fit: cover` | 88 / 89 / 15; 32 / 36 / 10 | the box takes its content's height | No |
 | Scroll area | Radix Themes ScrollArea | content | `scrollbar-gutter: stable`, `scrollbar-width`, `scroll-state()` | 94 / 97 / 18.2; 121 / 64 / 18.2; 133 / no / no | no edge shadows without scroll-state(): the scrollbar alone shows there is more | No |
-| Center | Radix Themes Flex align=center justify=center | content | `place-items: center` | 59 / 45 / 11 | none needed | No |
-| Spacer | Radix Themes Box flexGrow=1 | content | `flex: 1 1 auto` | 29 / 28 / 9 | an empty block outside a flex container | No |
 | Spinner | Radix Themes Spinner | - | `@keyframes`, `prefers-reduced-motion` | 1 / 1 / 1; 74 / 63 / 10.1 | none needed | No |
 | Indicator | Origin UI notification badge | - | `inset-inline-end`, `translate` | 87 / 63 / 14.1; 104 / 72 / 14.1 | none needed | No |
 | Banner | Origin UI Banner | container | `<aside>`, `cookie`, `<form method="post">` | 1 / 1 / 1; 1 / 1 / 1; 1 / 1 / 1 | none needed | No |
@@ -263,7 +259,6 @@ browser-compat-data; `no` means unshipped, so that browser gets the fallback.
 | Timeline | Origin UI Timeline | content | `<ol>`, `<time datetime>`, `:has()` | 1 / 1 / 1; 62 / 22 / 7; 105 / 121 / 15.4 | none needed | No |
 | Tree | Origin UI Tree | content | `<details>`, `aria-current="page"`, `--lui-tree-depth` | 12 / 49 / 6; 1 / 1 / 1; 49 / 31 / 9.1 | none needed: <details> works everywhere | Partly: arrow keys between nodes (the WAI-ARIA tree pattern) need script |
 | Collapsible | shadcn/ui Collapsible | - | `<details>`, `<details name`, `::details-content` | 12 / 49 / 6; 120 / 130 / 17.2; 131 / 143 / 18.4 | opens and closes at once without ::details-content | No |
-| Hover card | Radix Themes HoverCard | - | `interestfor`, `popover="hint"`, `popovertarget`, `position-area` | 142 / no / no; 133 / no / no; 114 / 125 / 17; 125 / 147 / 26 | without interestfor a click opens the card (popovertarget); without popover a <details> | No |
 | Checkbox group | Radix Themes CheckboxGroup and CheckboxCards | container | `<fieldset>`, `appearance: none`, `:has()` | 1 / 1 / 1; 84 / 80 / 15.4; 105 / 121 / 15.4 | none needed: native checkboxes; a ticked card shows no ring without :has() | Partly: requiring at least one tick needs the server: HTML has no required for a group |
 | Number | Origin UI number inputs | content | `type="number"`, `formnovalidate`, `:has()` | 6 / 29 / 5.1; 4 / 4 / 5; 105 / 121 / 15.4 | none needed: a native number field; a stepper posts the stepped value | Partly: stepping in place without a round trip needs the enhancement script |
 | Search | Radix Themes TextField, shadcn search form | container | `<search>`, `type="search"`, `aria-controls` | 118 / 118 / 17; 5 / 4 / 5; 1 / 1 / 1 | none needed: an unknown <search> is a block holding the same GET form | Partly: searching as you type needs script |
